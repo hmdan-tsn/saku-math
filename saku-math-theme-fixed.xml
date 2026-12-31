@@ -1,685 +1,773 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:js='true' b:layoutsVersion='3' b:responsive='true' data-theme='dark' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<html b:css='false' b:defaultwidgetversion='2' b:js='true' b:layoutsVersion='3' b:responsive='true' data-theme='dark' expr:dir='data:blog.languageDirection' lang='id' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/gml/expr'>
 <head>
-<meta charset='UTF-8'/>
-<meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
-<meta content='#121214' name='theme-color'/>
-<b:include data='blog' name='all-head-content'/>
-<!-- SEO Title Dinamis -->
-<title>
-<b:if cond='data:view.isHomepage'>
-<data:blog.title/> — Belajar Matematika, PR Kelas &amp; Persiapan TKA
-<b:elseif cond='data:view.isSingleItem'/>
-<data:view.title/> | <data:blog.title/>
-<b:elseif cond='data:view.isLabelSearch'/>
-Materi &amp; Artikel: <data:view.search.label/> | <data:blog.title/>
-<b:elseif cond='data:view.isError'/>
-Halaman Tidak Ditemukan | <data:blog.title/>
-<b:else/>
-<data:view.title/> | <data:blog.title/>
-</b:if>
-</title>
-<!-- Google Fonts: Plus Jakarta Sans -->
-<link href='https://fonts.googleapis.com' rel='preconnect'/>
-<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-<link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
-<!-- ======================================================================
-GANTI "USERNAME_GITHUB" DENGAN USERNAME GITHUB KAMU
-(Misal: https://cdn.jsdelivr.net/gh/budi123/sakumath-theme@main/style.css?v=1.0)
-====================================================================== -->
-<link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/css/style.css' rel='stylesheet'/>
-<!-- Script AdSense Utama (Aktifkan / hapus komentar saat akun AdSense disetujui)
-<script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'></script>
--->
-<!-- Wajib ada untuk Blogger v3 -->
-<b:skin><![CDATA[
-/* Critical fallback sebelum style.css GitHub termuat */
-body { margin: 0; background: #08090c; color: #f4f4f6; font-family: 'Plus Jakarta Sans', sans-serif; }
-]]></b:skin>
-<!-- Tampilan Rapi di Editor Tata Letak (Layout) Blogger -->
-<b:template-skin><![CDATA[
-body#layout { padding: 16px; background: #f3f4f6; }
-body#layout .app-shell { max-width: 820px; margin: 0 auto; background: #ffffff; padding: 16px; border: 1px solid #d1d5db; }
-body#layout .bottom-nav, body#layout .fab-guru, body#layout .bottom-sheet, body#layout .sheet-backdrop { display: none !important; }
-body#layout .section { margin: 10px 0; padding: 10px; border: 1px dashed #9ca3af; background: #f9fafb; }
-body#layout #ad-home-mid, body#layout #ad-post-top, body#layout #ad-post-bottom, body#layout #ad-blog-feed {
-background: #fef9c3 !important; border: 1.5px dashed #eab308 !important;
-}
-]]></b:template-skin>
-<!-- JSON-LD SEO Schema Otomatis (WebSite & Article) -->
-<b:if cond='data:view.isHomepage'>
-<script type='application/ld+json'>
-{
-"@context": "https://schema.org",
-"@type": "WebSite",
-"name": "<data:blog.title.jsonEscaped/>",
-"url": "<data:blog.homepageUrl.jsonEscaped/>",
-"potentialAction": {
-"@type": "SearchAction",
-"target": "<data:blog.homepageUrl.jsonEscaped/>search?q={search_term_string}",
-"query-input": "required name=search_term_string"
-}
-}
-</script>
-</b:if>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, viewport-fit=cover' name='viewport'/>
+  <meta content='#121214' name='theme-color'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- SEO Title Dinamis -->
+  <title>
+    <b:if cond='data:view.isHomepage'>
+      <data:blog.title/> — Belajar Matematika, PR Kelas &amp; Persiapan TKA
+    <b:elseif cond='data:view.isSingleItem'/>
+      <data:view.title/> | <data:blog.title/>
+    <b:elseif cond='data:view.isLabelSearch'/>
+      Materi &amp; Artikel: <data:view.search.label/> | <data:blog.title/>
+    <b:elseif cond='data:view.isError'/>
+      Halaman Tidak Ditemukan | <data:blog.title/>
+    <b:else/>
+      <data:view.title/> | <data:blog.title/>
+    </b:if>
+  </title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
+
+  <!-- CSS Utama dari GitHub via jsDelivr (update tag ke @v1.0.4 setelah upload) -->
+  <link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.4/css/style.css' rel='stylesheet'/>
+
+  <!-- Script AdSense Utama (Hapus tanda komentar saat akun AdSense disetujui)
+  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'></script>
+  -->
+
+  <b:skin><![CDATA[
+    body { margin: 0; background: #08090c; color: #f4f4f6; font-family: 'Plus Jakarta Sans', sans-serif; }
+  ]]></b:skin>
+
+  <b:template-skin><![CDATA[
+    body#layout { padding: 16px; background: #f3f4f6; }
+    body#layout .app-shell { max-width: 820px; margin: 0 auto; background: #ffffff; padding: 16px; border: 1px solid #d1d5db; }
+    body#layout .desktop-switcher, body#layout .bottom-nav, body#layout .fab-guru, body#layout .bottom-sheet, body#layout .sheet-backdrop { display: none !important; }
+    body#layout .section { margin: 10px 0; padding: 10px; border: 1px dashed #9ca3af; background: #f9fafb; }
+    body#layout #ad-home-mid, body#layout #ad-post-top, body#layout #ad-post-bottom, body#layout #ad-blog-feed {
+      background: #fef9c3 !important; border: 1.5px dashed #eab308 !important;
+    }
+  ]]></b:template-skin>
+
+  <!-- JSON-LD SEO Schema -->
+  <b:if cond='data:view.isHomepage'>
+    <script type='application/ld+json'>
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "<data:blog.title.jsonEscaped/>",
+      "url": "<data:blog.homepageUrl.jsonEscaped/>",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "<data:blog.homepageUrl.jsonEscaped/>search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  </b:if>
 </head>
 <body>
-<!-- Kanvas Konfeti Kuis -->
-<canvas id='confetti-canvas'/>
-<!-- ======================================================================
-MAIN APP SHELL
-====================================================================== -->
-<div class='app-shell' id='app-shell'>
-<!-- 1. STICKY GLASS HEADER -->
-<header class='app-header'>
-<div class='hdr-left'>
-<button aria-label='Kembali' expr:class='data:view.isHomepage ? "icon-btn sm-hidden" : "icon-btn"' id='btn-header-back' type='button'>
-<svg fill='none' height='22' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='22'><path d='m15 18-6-6 6-6'/></svg>
-</button>
-<!-- Widget Header1 (Valid ID) -->
-<b:section id='header-sec' maxwidgets='1' showaddelement='no'>
-<b:widget id='Header1' locked='true' title='Saku Math (Header)' type='Header' version='2' visible='true'>
-<b:includable id='main'>
-<a class='brand-logo-link' expr:href='data:blog.homepageUrl' expr:title='data:title'>
-<svg fill='none' height='32' viewBox='0 0 36 36' width='32'>
-<path d='M18 3C10.268 3 4 9.044 4 16.5c0 4.02 1.823 7.632 4.716 10.105-.093 2.09-.985 4.492-2.208 5.95 2.75-.324 5.612-1.463 7.456-2.976A14.43 14.43 0 0 0 18 30c7.732 0 14-6.044 14-13.5S25.732 3 18 3Z' fill='var(--zen-gold)' stroke='#141416' stroke-width='1.8'/>
-<text fill='#141416' font-family='Plus Jakarta Sans, sans-serif' font-size='16' font-weight='800' text-anchor='middle' x='18' y='21.5'>S</text>
-</svg>
-<span class='brand-wordmark'><data:title/></span>
-</a>
-</b:includable>
-<b:includable id='behindImageStyle'/>
-<b:includable id='description'/>
-<b:includable id='image'/>
-<b:includable id='title'/>
-</b:widget>
-</b:section>
-</div>
-<div class='hdr-right'>
-<button aria-label='Cari materi, PR, atau blog' class='icon-btn' id='btn-open-search' type='button'>
-<svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-width='2.1' viewBox='0 0 24 24' width='20'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
-</button>
-<button aria-label='Bookmark tersimpan' class='icon-btn' id='btn-open-bookmark' type='button'>
-<svg fill='none' height='19' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.1' viewBox='0 0 24 24' width='19'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
-<span class='hdr-badge' id='hdr-bm-badge'>0</span>
-</button>
-<button aria-label='Ganti tema gelap atau terang' class='icon-btn' id='btn-theme-toggle' type='button'/>
-</div>
-<div class='lesson-progress-track'>
-<div class='lesson-progress-fill' id='lesson-progress-fill'/>
-</div>
-</header>
-<!-- 2. DYNAMIC APP OVERLAY CONTAINER (TAB PR / MATERI / BAHAS / BOOKMARK) -->
-<div class='sm-hidden' id='sm-app-view'/>
-<!-- 3. SSR MAIN CONTENT ROOT (100% TERBACA GOOGLEBOT) -->
-<main id='sm-ssr-root' style='flex:1;'>
-<!-- ================================================================
-A. LANDING PAGE KHUSUS HOMEPAGE (ZENIUS STYLE)
-================================================================ -->
-<b:if cond='data:view.isHomepage'>
-<!-- Widget HTML1: Hero Landing Page (Bisa diedit dari Tata Letak) -->
-<b:section id='hero-sec' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML1' locked='false' title='Hero Landing Page' type='HTML' version='2' visible='true'>
-<b:includable id='main'>
-<section class='sm-hero'>
-<div class='sm-hero-orb-1'/>
-<div class='sm-hero-orb-2'/>
-<span class='math-glyph g1'>∑</span>
-<span class='math-glyph g2'>π</span>
-<span class='math-glyph g3'>√x</span>
-<span class='math-glyph g4'>Δ</span>
-<div class='sm-hero-inner'>
-<b:if cond='data:content != ""'>
-<data:content/>
-<b:else/>
-<div class='sm-chip sm-chip-gold'>
-<span class='pulse-dot'/> Gratis · SD, SMP, SMA &amp; TKA
-</div>
-<h1>
-Belajar yang ngasah
+  <!-- Kanvas Konfeti Kuis -->
+  <canvas id='confetti-canvas'/>
 
-cara kamu <span class='rotating-word' id='hero-word'>mikir</span>
-</h1>
-<p>Dari konsep dasar, PR multi-kelas, pembahasan guru, sampai persiapan <strong>TKA</strong>. Semua tersusun rapi dalam folder interaktif — ringan di HP &amp; ramah SEO.</p>
-<div class='sm-hero-actions'>
-<button class='btn-zen' data-open-view='folders' type='button'>
-Lihat Semua Folder
-<svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-width='2.6' viewBox='0 0 24 24' width='16'><path d='M5 12h14M13 5l7 7-7 7'/></svg>
-</button>
-<button class='btn-outline-zen' data-open-view='pr' type='button'>
-Cek PR Kelas (<span id='sm-pr-active-count'>0</span>)
-</button>
-</div>
-</b:if>
-</div>
-</section>
-</b:includable>
-</b:widget>
-</b:section>
-<!-- Widget HTML2: Pinned Pengumuman / PR Aktif (Bisa di-Hide di Tata Letak) -->
-<b:section id='pinned-pr-sec' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML2' locked='false' title='Kotak Info PR Aktif (Pinned)' type='HTML' version='2' visible='true'>
-<b:includable id='main'>
-<section class='sm-sec reveal'>
-<div class='sm-pinned-pr'>
-<div style='min-width:0;'>
-<div style='display:flex;align-items:center;gap:7px;'>
-<span class='pulse-dot'/>
-<span style='font-size:0.68rem;font-weight:800;text-transform:uppercase;color:var(--zen-gold);'>Papan PR Kelas</span>
-</div>
-<b:if cond='data:content != ""'>
-<data:content/>
-<b:else/>
-<div class='sm-pinned-title'>Cek PR Terbaru &amp; Pembahasan Guru</div>
-<div class='sm-pinned-sub'>PR yang sudah dibahas otomatis pindah ke tab Bahas.</div>
-</b:if>
-</div>
-<button class='btn-zen btn-sm' data-open-view='pr' style='flex-shrink:0;' type='button'>Buka PR ›</button>
-</div>
-</section>
-</b:includable>
-</b:widget>
-</b:section>
-<!-- 4 Shortcut Utama -->
-<section class='sm-sec reveal'>
-<div class='sm-sec-head'>
-<h2 class='sm-sec-title'>Mau belajar apa hari ini?</h2>
-</div>
-<div class='sm-shortcuts'>
-<button class='sm-shortcut-card' data-open-view='pr' type='button'>
-<div class='sm-shortcut-top'>
-<span class='sm-shortcut-ico' style='background:var(--accent-orange-soft);color:var(--accent-orange);'>
-<svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
-</span>
-<span class='sm-chip sm-chip-gold'>PR</span>
-</div>
-<div class='sm-shortcut-title'>Daftar PR</div>
-<div class='sm-shortcut-sub'>Filter per kelas</div>
-</button>
-<button class='sm-shortcut-card' data-open-view='pembahasan' type='button'>
-<div class='sm-shortcut-top'>
-<span class='sm-shortcut-ico' style='background:var(--accent-green-soft);color:var(--accent-green);'>
-<svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>
-</span>
-<span class='sm-chip sm-chip-green'>BAHAS</span>
-</div>
-<div class='sm-shortcut-title'>Pembahasan PR</div>
-<div class='sm-shortcut-sub'>Kunci guru &amp; rumus</div>
-</button>
-<button class='sm-shortcut-card' data-open-view='folders' type='button'>
-<div class='sm-shortcut-top'>
-<span class='sm-shortcut-ico' style='background:var(--zen-gold-soft);color:var(--zen-gold);'>
-<svg fill='currentColor' height='20' viewBox='0 0 24 24' width='20'><path d='M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z'/></svg>
-</span>
-</div>
-<div class='sm-shortcut-title'>Folder Materi</div>
-<div class='sm-shortcut-sub'>SD · SMP · SMA</div>
-</button>
-<a class='sm-shortcut-card' expr:href='data:blog.homepageUrl + "search/label/TKA"'>
-<div class='sm-shortcut-top'>
-<span class='sm-shortcut-ico' style='background:var(--accent-purple-soft);color:var(--accent-purple);'>
-<svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 1.5M9 2h6'/></svg>
-</span>
-<span class='sm-chip sm-chip-purple'>TKA</span>
-</div>
-<div class='sm-shortcut-title'>Persiapan TKA</div>
-<div class='sm-shortcut-sub'>Latihan &amp; simulasi</div>
-</a>
-</div>
-</section>
-<!-- Marquee Topik Berjalan -->
-<section class='reveal' style='padding-top:22px;'>
-<div class='marquee-wrap'>
-<div class='marquee-track'>
-<span class='topic-pill' data-quick-search='Aljabar'>● Aljabar</span>
-<span class='topic-pill' data-quick-search='Pecahan'>● Pecahan</span>
-<span class='topic-pill' data-quick-search='Pythagoras'>● Pythagoras</span>
-<span class='topic-pill' data-quick-search='Kuadrat'>● Fungsi Kuadrat</span>
-<span class='topic-pill' data-quick-search='Logaritma'>● Logaritma</span>
-<span class='topic-pill' data-quick-search='TKA'>● Penalaran TKA</span>
-<span class='topic-pill' data-quick-search='Aljabar'>● Aljabar</span>
-<span class='topic-pill' data-quick-search='Pecahan'>● Pecahan</span>
-<span class='topic-pill' data-quick-search='Pythagoras'>● Pythagoras</span>
-<span class='topic-pill' data-quick-search='Kuadrat'>● Fungsi Kuadrat</span>
-</div>
-</div>
-</section>
-<!-- Widget LinkList1: Eksplor Folder Kuning (Diatur 100% dari Tata Letak!) -->
-<section class='reveal' id='sm-home-folders' style='padding-top:18px;'>
-<div class='sm-sec-head' style='padding:0 16px;'>
-<h2 class='sm-sec-title'>Eksplor semua materi</h2>
-<button class='sm-link-gold' data-open-view='folders' type='button'>Buka semua ›</button>
-</div>
-<b:section id='folder-menu-sec' maxwidgets='1' showaddelement='yes'>
-<b:widget id='LinkList1' locked='false' title='Folder Materi Utama (Format: Nama | Deskripsi)' type='LinkList' version='2' visible='true'>
-<b:includable id='main'>
-<div class='folder-list' id='sm-folder-links-source'>
-<b:if cond='data:links.notEmpty'>
-<b:loop values='data:links' var='link'>
-<a class='folder-row' expr:href='data:link.target'>
-<span class='folder-icon-wrap'>
-<svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg>
-</span>
-<span class='folder-meta'>
-<span class='folder-name'><data:link.name/></span>
-<span class='folder-desc'>Ketuk untuk membuka folder</span>
-</span>
-<svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-</a>
-</b:loop>
-<b:else/>
-<a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SD"'>
-<span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-<span class='folder-meta'><span class='folder-name'>SD</span><span class='folder-desc'>Kelas 1 – 6 · Konsep dasar berhitung &amp; pecahan</span></span>
-<svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-</a>
-<a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SMP"'>
-<span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-<span class='folder-meta'><span class='folder-name'>SMP</span><span class='folder-desc'>Kelas 7 – 9 · Aljabar, Pythagoras &amp; Kuadrat</span></span>
-<svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-</a>
-<a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SMA"'>
-<span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-<span class='folder-meta'><span class='folder-name'>SMA</span><span class='folder-desc'>Kelas 10 – 12 · Eksponen, Logaritma &amp; Fungsi</span></span>
-<svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-</a>
-<a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/TKA"'>
-<span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-<span class='folder-meta'><span class='folder-name'>Persiapan TKA</span><span class='folder-desc'>Penalaran Matematika &amp; Simulasi Ber-Timer</span></span>
-<svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-</a>
-</b:if>
-</div>
-</b:includable>
-<b:includable id='content'/>
-</b:widget>
-</b:section>
-</section>
-<!-- 5 Langkah Interaktif -->
-<section class='sm-sec reveal'>
-<h2 class='sm-sec-title' style='margin-bottom:4px;'>Cara mulainya gampang banget!</h2>
-<p style='font-size:0.76rem;color:var(--text-muted);margin:0 0 12px;'>Ketuk nomor langkah di bawah untuk melihat alur belajar di Saku Math.</p>
-<div class='sm-card'>
-<div class='sm-steps-grid'>
-<button class='sm-step-btn is-active' data-step='0' type='button'>1</button>
-<button class='sm-step-btn' data-step='1' type='button'>2</button>
-<button class='sm-step-btn' data-step='2' type='button'>3</button>
-<button class='sm-step-btn' data-step='3' type='button'>4</button>
-<button class='sm-step-btn' data-step='4' type='button'>5</button>
-</div>
-<div id='journey-panel'>
-<span class='sm-chip sm-chip-gold'>Step 1 · Pilih Jenjang</span>
-<h3 style='font-size:0.98rem;font-weight:800;margin:10px 0 4px;'>Pilih jenjang &amp; kelasmu</h3>
-<p style='font-size:0.8rem;color:var(--text-sub);margin:0;line-height:1.6;'>Mulai dari SD, SMP, SMA, hingga persiapan TKA. Semua tersusun rapi seperti folder di aplikasi.</p>
-</div>
-</div>
-</section>
-<!-- Statistik Count-Up -->
-<section class='sm-sec reveal'>
-<div class='sm-stats-grid'>
-<div class='sm-stat-card'>
-<div class='sm-stat-num' data-count='120' data-suffix='+' style='color:var(--zen-gold);'>120+</div>
-<div class='sm-stat-lbl'>Modul Konsep</div>
-</div>
-<div class='sm-stat-card'>
-<div class='sm-stat-num' data-count='500' data-suffix='+' style='color:var(--accent-teal);'>500+</div>
-<div class='sm-stat-lbl'>Bank Soal</div>
-</div>
-<div class='sm-stat-card'>
-<div class='sm-stat-num' data-count='100' data-suffix='%' style='color:var(--accent-purple);'>100%</div>
-<div class='sm-stat-lbl'>Gratis &amp; SEO</div>
-</div>
-</div>
-</section>
-<!-- SLOT ADSENSE #1: BERANDA TENGAH (HTML10 — Default Hidden, Nyalakan di Tata Letak) -->
-<b:section class='ad-slot' id='ad-home-mid' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML10' locked='false' title='[AdSense #1] Beranda Tengah' type='HTML' version='2' visible='false'>
-<b:includable id='main'>
-<b:if cond='data:content != ""'>
-<aside aria-label='Iklan Beranda' class='ad-slot-inner'>
-<span class='ad-slot-label'>Iklan</span>
-<div class='widget-content'><data:content/></div>
-</aside>
-</b:if>
-</b:includable>
-</b:widget>
-</b:section>
-</b:if>
-<!-- ================================================================
-B. SLOT ADSENSE #2: ATAS ARTIKEL (HTML11 — Default Hidden)
-================================================================ -->
-<b:if cond='data:view.isPost'>
-<b:section class='ad-slot' id='ad-post-top' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML11' locked='false' title='[AdSense #2] Atas Artikel' type='HTML' version='2' visible='false'>
-<b:includable id='main'>
-<b:if cond='data:content != ""'>
-<aside aria-label='Iklan Atas Artikel' class='ad-slot-inner'>
-<span class='ad-slot-label'>Iklan</span>
-<div class='widget-content'><data:content/></div>
-</aside>
-</b:if>
-</b:includable>
-</b:widget>
-</b:section>
-</b:if>
-<!-- ================================================================
-C. BLOG1 — KONTEN UTAMA SSR (POSTINGAN, LABEL, ARTIKEL & HALAMAN)
-================================================================ -->
-<b:section id='main-blog' maxwidgets='1' showaddelement='no'>
-<b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
-<b:includable id='main'>
-<!-- 1. TAMPILAN DAFTAR (HOMEPAGE / LABEL / SEARCH) -->
-<b:if cond='data:view.isMultipleItems'>
-<section class='sm-sec'>
-<div class='sm-sec-head'>
-<h2 class='sm-sec-title'>
-<b:if cond='data:view.isHomepage'>
-Blog, Materi &amp; Update Terbaru
-<b:elseif cond='data:view.isLabelSearch'/>
-Kategori: <data:view.search.label/>
-<b:elseif cond='data:view.isSearch'/>
-Hasil Pencarian: <data:view.search.query/>
-<b:else/>
-Arsip Postingan
-</b:if>
-</h2>
-<b:if cond='data:view.isHomepage'>
-<a class='sm-link-gold' expr:href='data:blog.homepageUrl + "search/label/Blog"'>Semua artikel ›</a>
-</b:if>
-</div>
-<b:if cond='data:posts.empty'>
-<div class='sm-card' style='text-align:center;padding:28px 16px;'>
-<div style='font-size:1.8rem;margin-bottom:6px;'>📚</div>
-<div style='font-weight:800;margin-bottom:4px;'>Belum ada postingan di sini</div>
-<p style='font-size:0.78rem;color:var(--text-muted);margin:0;'>Mulai buat postingan pertama di dasbor Blogger dan beri label <code>Blog</code>, <code>Materi</code>, atau <code>PR</code>.</p>
-</div>
-<b:else/>
-<div class='blog-list'>
-<b:loop values='data:posts' var='post'>
-<article class='blog-card'>
-<a expr:href='data:post.url'>
-<div class='blog-thumb-pad'>
-<div class='blog-thumb-wrap'>
-<b:if cond='data:post.featuredImage'>
-<img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' loading='lazy'/>
-<b:else/>
-<!-- Fallback Thumbnail SVG Tajam (0 KB Eksternal) -->
-<svg fill='none' viewBox='0 0 640 360' xmlns='http://www.w3.org/2000/svg'>
-<rect fill='#1e1b4b' height='360' width='640'/>
-<circle cx='520' cy='80' fill='#facc15' opacity='0.18' r='115'/>
-<circle cx='120' cy='300' fill='#14b8a6' opacity='0.22' r='125'/>
-<text fill='#facc15' font-family='Georgia,serif' font-size='44' font-weight='700' text-anchor='middle' x='320' y='195'>saku math</text>
-</svg>
-</b:if>
-<b:if cond='data:post.labels.notEmpty'>
-<span class='blog-thumb-badge'><data:post.labels.first.name/></span>
-</b:if>
-</div>
-</div>
-<div class='blog-card-body'>
-<div class='blog-meta-row'>
-<time><data:post.date/></time>
-<span style='color:var(--zen-gold);font-weight:800;'>Baca ›</span>
-</div>
-<h3 class='blog-card-title'><data:post.title/></h3>
-<p class='blog-card-excerpt'>
-<b:eval expr='snippet(data:post.body, { length: 130, links: false, linebreaks: false })'/>
-</p>
-<b:if cond='data:post.labels.notEmpty'>
-<div class='blog-tags'>
-<b:loop values='data:post.labels' var='label'>
-<span class='blog-tag'>#<data:label.name/></span>
-</b:loop>
-</div>
-</b:if>
-</div>
-</a>
-</article>
-</b:loop>
-</div>
-</b:if>
-</section>
-<!-- Navigasi Halaman (Older / Newer) -->
-<b:if cond='!data:view.isHomepage'>
-<div class='sm-pager'>
-<b:if cond='data:newerPageUrl'>
-<a class='btn-outline-zen btn-sm' expr:href='data:newerPageUrl'>‹ Lebih Baru</a>
-<b:else/>
-<span/>
-</b:if>
-<b:if cond='data:olderPageUrl'>
-<a class='btn-zen btn-sm' expr:href='data:olderPageUrl'>Lebih Lama ›</a>
-</b:if>
-</div>
-</b:if>
-<!-- 2. TAMPILAN DETAIL POSTINGAN (MATERI / PR / BLOG) -->
-<b:elseif cond='data:view.isPost'/>
-<b:loop values='data:posts' var='post'>
-<article class='sm-post-wrap anim-slide-right' itemscope='itemscope' itemtype='https://schema.org/Article'>
-<!-- Breadcrumb SEO -->
-<nav aria-label='Breadcrumb' class='sm-breadcrumb'>
-<a expr:href='data:blog.homepageUrl'>Home</a>
-<span>›</span>
-<b:if cond='data:post.labels.notEmpty'>
-<a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
-<span>›</span>
-</b:if>
-<span style='color:var(--zen-gold);'>Detail</span>
-</nav>
-<!-- Featured Image 16:9 -->
-<b:if cond='data:post.featuredImage'>
-<div class='blog-thumb-wrap' style='margin-bottom:14px;'>
-<img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 760, "16:9")' itemprop='image'/>
-<b:if cond='data:post.labels.notEmpty'>
-<span class='blog-thumb-badge'><data:post.labels.first.name/></span>
-</b:if>
-</div>
-</b:if>
-<h1 class='sm-post-title' itemprop='headline'><data:post.title/></h1>
-<div class='sm-post-meta'>
-<div>Oleh <strong itemprop='author' style='color:var(--text-main);'><data:post.author.name/></strong> · <time itemprop='datePublished'><data:post.date/></time></div>
-<b:if cond='data:post.labels.notEmpty'>
-<div class='blog-tags'>
-<b:loop values='data:post.labels' var='label'>
-<a class='blog-tag' expr:href='data:label.url'>#<data:label.name/></a>
-</b:loop>
-</div>
-</b:if>
-</div>
-<!-- Tombol Aksi Cepat -->
-<div class='sm-post-actions'>
-<button class='btn-outline-zen btn-sm' expr:data-cat='data:post.labels.notEmpty ? data:post.labels.first.name : "Artikel"' expr:data-title='data:post.title' id='sm-btn-bm' type='button'>☆ Simpan</button>
-<button class='btn-outline-zen btn-sm' id='sm-btn-copy' type='button'>🔗 Salin Link</button>
-<button class='btn-outline-zen btn-sm' id='sm-btn-print' type='button'>🖨 Cetak / PDF</button>
-</div>
-<!-- Host PR 2-in-1 (Otomatis aktif jika postingan punya .sm-pr-soal & .sm-pr-bahas) -->
-<b:with value='data:post.labels any (l => l.name == "PR-Dibahas")' var='isDiscussed'>
-<div expr:data-discussed='data:isDiscussed ? "true" : "false"' id='sm-pr-tabs-host'/>
-</b:with>
-<!-- Host Daftar Isi Otomatis (Auto-TOC untuk artikel dengan >= 3 H2) -->
-<div id='sm-auto-toc'/>
-<!-- Isi Postingan Utama (SSR Penuh) -->
-<div class='lesson-prose' id='sm-post-body' itemprop='articleBody'>
-<data:post.body/>
-</div>
-<!-- Navigasi Postingan Sebelumnya / Berikutnya (Bagus untuk Internal Linking SEO) -->
-<div class='sm-pager' style='padding:8px 0 0;'>
-<b:if cond='data:newerPageUrl'>
-<a class='btn-outline-zen btn-sm' expr:href='data:newerPageUrl'>‹ Materi Berikutnya</a>
-<b:else/>
-<span/>
-</b:if>
-<b:if cond='data:olderPageUrl'>
-<a class='btn-outline-zen btn-sm' expr:href='data:olderPageUrl'>Materi Sebelumnya ›</a>
-</b:if>
-</div>
-<!-- JSON-LD Article Schema -->
-<script type='application/ld+json'>
-{
-"@context": "https://schema.org",
-"@type": "Article",
-"headline": "<data:post.title.jsonEscaped/>",
-"author": { "@type": "Person", "name": "<data:post.author.name.jsonEscaped/>" },
-"datePublished": "<data:post.date.iso8601/>",
-"mainEntityOfPage": "<data:post.url.jsonEscaped/>"
-}
-</script>
-</article>
-</b:loop>
-<!-- 3. TAMPILAN HALAMAN STATIS (TENTANG / KONTAK / PRIVASI / DISCLAIMER) -->
-<b:elseif cond='data:view.isPage'/>
-<b:loop values='data:posts' var='post'>
-<article class='sm-post-wrap anim-slide-right'>
-<h1 class='sm-post-title'><data:post.title/></h1>
-<div class='lesson-prose' id='sm-post-body'>
-<data:post.body/>
-</div>
-</article>
-</b:loop>
-<!-- 4. HALAMAN 404 -->
-<b:else/>
-<section class='sm-sec' style='text-align:center;padding:42px 16px;'>
-<div style='font-size:2.4rem;font-weight:800;color:var(--zen-gold);'>404</div>
-<h1 style='font-size:1.15rem;margin:8px 0 6px;'>Halaman Tidak Ditemukan</h1>
-<p style='font-size:0.82rem;color:var(--text-muted);margin:0 0 18px;'>Mungkin alamatnya sudah dipindahkan atau dihapus.</p>
-<a class='btn-zen' expr:href='data:blog.homepageUrl'>Kembali ke Beranda</a>
-</section>
-</b:if>
-</b:includable>
-</b:widget>
-</b:section>
-<!-- ================================================================
-D. SLOT ADSENSE #3: BAWAH ARTIKEL & PEMBAHASAN PR (HTML12)
-================================================================ -->
-<b:if cond='data:view.isPost'>
-<b:section class='ad-slot' id='ad-post-bottom' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML12' locked='false' title='[AdSense #3] Bawah Artikel &amp; Pembahasan PR' type='HTML' version='2' visible='false'>
-<b:includable id='main'>
-<b:if cond='data:content != ""'>
-<aside aria-label='Iklan Bawah Artikel' class='ad-slot-inner'>
-<span class='ad-slot-label'>Iklan</span>
-<div class='widget-content'><data:content/></div>
-</aside>
-</b:if>
-</b:includable>
-</b:widget>
-</b:section>
-</b:if>
-<!-- ================================================================
-E. SLOT ADSENSE #4: IN-FEED ARSIP BLOG/LABEL (HTML13)
-================================================================ -->
-<b:if cond='data:view.isMultipleItems and !data:view.isHomepage'>
-<b:section class='ad-slot' id='ad-blog-feed' maxwidgets='1' showaddelement='yes'>
-<b:widget id='HTML13' locked='false' title='[AdSense #4] In-Feed Daftar Blog' type='HTML' version='2' visible='false'>
-<b:includable id='main'>
-<b:if cond='data:content != ""'>
-<aside aria-label='Iklan In-Feed' class='ad-slot-inner'>
-<span class='ad-slot-label'>Iklan</span>
-<div class='widget-content'><data:content/></div>
-</aside>
-</b:if>
-</b:includable>
-</b:widget>
-</b:section>
-</b:if>
-<!-- ================================================================
-F. DATA KELAS PR (WIDGET LINKLIST2 — ATUR DAFTAR KELAS DI TATA LETAK)
-================================================================ -->
-<div class='sm-hidden' id='sm-pr-classes-data'>
-<b:section id='pr-classes-sec' maxwidgets='1' showaddelement='yes'>
-<b:widget id='LinkList2' locked='false' title='Daftar Filter Kelas PR (Mis: Kelas 7, Kelas 8)' type='LinkList' version='2' visible='true'>
-<b:includable id='main'>
-<b:loop values='data:links' var='link'>
-<a expr:href='data:link.target'><data:link.name/></a>
-</b:loop>
-</b:includable>
-<b:includable id='content'/>
-</b:widget>
-</b:section>
-</div>
-<!-- ================================================================
-G. FOOTER + LINK HALAMAN WAJIB ADSENSE (WIDGET LINKLIST3)
-================================================================ -->
-<footer class='sm-footer'>
-<div style='font-weight:800;font-size:0.94rem;color:var(--text-main);'><data:blog.title/></div>
-<b:section id='footer-links' maxwidgets='1' showaddelement='yes'>
-<b:widget id='LinkList3' locked='false' title='Link Footer Wajib (Tentang, Kontak, Privasi, Disclaimer)' type='LinkList' version='2' visible='true'>
-<b:includable id='main'>
-<nav aria-label='Footer' class='sm-footer-links'>
-<b:if cond='data:links.notEmpty'>
-<b:loop values='data:links' var='link'>
-<a expr:href='data:link.target'><data:link.name/></a>
-</b:loop>
-<b:else/>
-<a expr:href='data:blog.homepageUrl + "p/tentang.html"'>Tentang</a>
-<a expr:href='data:blog.homepageUrl + "p/kontak.html"'>Kontak</a>
-<a expr:href='data:blog.homepageUrl + "p/kebijakan-privasi.html"'>Privasi</a>
-<a expr:href='data:blog.homepageUrl + "p/disclaimer.html"'>Disclaimer</a>
-</b:if>
-</nav>
-</b:includable>
-<b:includable id='content'/>
-</b:widget>
-</b:section>
-<div>© <data:blog.title/> · Gratis Belajar Matematika &amp; TKA</div>
-</footer>
-</main><!-- /#sm-ssr-root -->
-<!-- 4. BOTTOM NAVIGATION BAR (5 TAB EFEKTIF) -->
-<nav aria-label='Navigasi Utama' class='bottom-nav'>
-<button expr:class='data:view.isHomepage ? "bnav-btn is-active" : "bnav-btn"' data-nav='home' type='button'>
-<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/></svg>
-<span>Home</span>
-</button>
-<button class='bnav-btn' data-nav='pr' type='button'>
-<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
-<span class='bnav-badge' id='nav-pr-badge'>0</span>
-<span>PR</span>
-</button>
-<button class='bnav-btn' data-nav='folders' type='button'>
-<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6L13 7.6a2 2 0 0 0 1.4.6H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z'/></svg>
-<span>Materi</span>
-</button>
-<button class='bnav-btn' data-nav='pembahasan' type='button'>
-<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>
-<span class='bnav-badge' id='nav-sol-badge'>0</span>
-<span>Bahas</span>
-</button>
-<button expr:class='data:view.search.label == "Blog" ? "bnav-btn is-active" : "bnav-btn"' data-nav='blog' type='button'>
-<svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/><path d='M10 6h8M10 10h8M10 14h5'/></svg>
-<span>Blog</span>
-</button>
-</nav>
-</div><!-- /.app-shell -->
-<!-- FLOATING GOLDEN BUTTON -->
-<button aria-label='Papan PR dan Akses Cepat' class='fab-guru' id='fab-guru' type='button'>
-<svg fill='currentColor' height='25' viewBox='0 0 24 24' width='25'>
-<path d='M4 4h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3.5V15H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z' opacity='0.9'/>
-<path d='M19 9h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-.5v3L16 19h-4a2.99 2.99 0 0 1-2.55-1.43A4.98 4.98 0 0 0 15 17a5 5 0 0 0 5-5V9h-1Z' opacity='0.58'/>
-</svg>
-</button>
-<!-- SHARED BOTTOM SHEET & TOAST -->
-<div class='sheet-backdrop' id='sheet-backdrop'/>
-<div aria-modal='true' class='bottom-sheet' id='bottom-sheet' role='dialog'>
-<div class='sheet-head'>
-<h3 class='sheet-title' id='sheet-title'>Menu</h3>
-<button aria-label='Tutup panel' class='icon-btn' id='btn-sheet-close' type='button'>
-<svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-width='2.4' viewBox='0 0 24 24' width='20'><path d='M18 6 6 18M6 6l12 12'/></svg>
-</button>
-</div>
-<div class='sheet-body' id='sheet-body'/>
-</div>
-<div class='toast' id='toast' role='status'/>
-<!-- KONFIGURASI DINAMIS BLOGGER -> APP.JS -->
-<script type='text/javascript'>
-window.SAKUMATH_CONFIG = {
-blogUrl: "<data:blog.homepageUrl.jsonEscaped/>",
-isHomepage: <b:if cond='data:view.isHomepage'>true<b:else/>false</b:if>,
-initialTab: "<b:if cond='data:view.isHomepage'>home<b:elseif cond='data:view.search.label == &quot;Blog&quot;'/>blog<b:else/>home</b:if>",
-quizUrl: "https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/js/quiz.js"
-};
-</script>
-<!-- APP.JS DARI GITHUB / JSDELIVR (GANTI USERNAME_GITHUB) -->
-<script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/js/app.js' type='text/javascript'/>
+  <!-- Desktop Width Switcher Pill (Muncul otomatis di layar >= 860px) -->
+  <div aria-label='Mode Lebar Tampilan' class='desktop-switcher' role='group'>
+    <button class='sw-btn is-active' id='sw-mobile' type='button'>HP (480px)</button>
+    <button class='sw-btn' id='sw-tablet' type='button'>Tab (780px)</button>
+  </div>
+
+  <!-- ======================================================================
+       MAIN APP SHELL
+       ====================================================================== -->
+  <div class='app-shell' id='app-shell'>
+
+    <!-- 1. STICKY GLASS HEADER -->
+    <header class='app-header'>
+      <div class='hdr-left'>
+        <button aria-label='Kembali' expr:class='data:view.isHomepage ? "icon-btn sm-hidden" : "icon-btn"' id='btn-header-back' type='button'>
+          <svg fill='none' height='22' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' viewBox='0 0 24 24' width='22'><path d='m15 18-6-6 6-6'/></svg>
+        </button>
+
+        <b:section id='header-sec' maxwidgets='1' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='Saku Math (Header)' type='Header' version='2' visible='true'>
+            <b:includable id='main'>
+              <a class='brand-logo-link' expr:href='data:blog.homepageUrl' expr:title='data:title'>
+                <span class='brand-bubble'>
+                  <svg fill='none' height='34' viewBox='0 0 36 36' width='34'>
+                    <path d='M18 3C10.268 3 4 9.044 4 16.5c0 4.02 1.823 7.632 4.716 10.105-.093 2.09-.985 4.492-2.208 5.95 2.75-.324 5.612-1.463 7.456-2.976A14.43 14.43 0 0 0 18 30c7.732 0 14-6.044 14-13.5S25.732 3 18 3Z' fill='var(--zen-gold)' stroke='#141416' stroke-width='1.8'/>
+                    <text fill='#141416' font-family='Plus Jakarta Sans, sans-serif' font-size='16' font-weight='800' text-anchor='middle' x='18' y='21.5'>S</text>
+                  </svg>
+                </span>
+                <span class='brand-wordmark'><data:title/></span>
+              </a>
+            </b:includable>
+            <b:includable id='behindImageStyle'/>
+            <b:includable id='description'/>
+            <b:includable id='image'/>
+            <b:includable id='title'/>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <div class='hdr-right'>
+        <button aria-label='Cari materi, PR, atau artikel' class='icon-btn' id='btn-open-search' type='button'>
+          <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-width='2.1' viewBox='0 0 24 24' width='20'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
+        </button>
+        <button aria-label='Bookmark tersimpan' class='icon-btn' id='btn-open-bookmark' type='button'>
+          <svg fill='none' height='19' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.1' viewBox='0 0 24 24' width='19'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
+          <span class='hdr-badge' id='hdr-bm-badge'>0</span>
+        </button>
+        <button aria-label='Ganti tema gelap atau terang' class='icon-btn' id='btn-theme-toggle' type='button'/>
+      </div>
+
+      <div class='lesson-progress-track'>
+        <div class='lesson-progress-fill' id='lesson-progress-fill'/>
+      </div>
+    </header>
+
+    <!-- 2. DYNAMIC APP OVERLAY CONTAINER -->
+    <div class='sm-hidden' id='sm-app-view'/>
+
+    <!-- 3. SSR MAIN CONTENT ROOT -->
+    <main id='sm-ssr-root' style='flex:1;'>
+
+      <!-- A. LANDING PAGE HOMEPAGE -->
+      <b:if cond='data:view.isHomepage'>
+
+        <!-- Widget HTML1: Hero Landing Page -->
+        <b:section id='hero-sec' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML1' locked='false' title='Hero Landing Page' type='HTML' version='2' visible='true'>
+            <b:includable id='main'>
+              <section class='sm-hero'>
+                <div class='sm-hero-orb-1'/>
+                <div class='sm-hero-orb-2'/>
+                <span class='math-glyph g1'>∑</span>
+                <span class='math-glyph g2'>π</span>
+                <span class='math-glyph g3'>√x</span>
+                <span class='math-glyph g4'>Δ</span>
+                <span class='math-glyph g5'>∫</span>
+                <div class='sm-hero-inner'>
+                  <b:if cond='data:content != ""'>
+                    <data:content/>
+                  <b:else/>
+                    <div class='sm-hero-badge'>
+                      <span class='pulse-dot'/> Gratis · SD, SMP, SMA &amp; TKA
+                    </div>
+                    <h1>
+                      Belajar yang ngasah<br/>
+                      cara kamu <span class='rotating-word' id='hero-word'>mikir</span>
+                    </h1>
+                    <p>Dari konsep dasar, PR kelas, pembahasan guru, sampai persiapan <strong>TKA</strong>. Semua tersusun rapi dalam folder interaktif — ringan di HP &amp; ramah SEO.</p>
+                    <div class='sm-hero-actions'>
+                      <button class='btn-zen' data-open-view='folders' type='button'>
+                        Lihat Semua Folder
+                        <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-width='2.6' viewBox='0 0 24 24' width='16'><path d='M5 12h14M13 5l7 7-7 7'/></svg>
+                      </button>
+                      <button class='btn-outline-zen' data-open-view='pr' type='button'>
+                        Cek PR Kelas (<span id='sm-pr-active-count'>0</span>)
+                      </button>
+                    </div>
+                  </b:if>
+                </div>
+              </section>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- Widget HTML2: Pinned PR Aktif -->
+        <b:section id='pinned-pr-sec' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML2' locked='false' title='Kotak Info PR Aktif (Pinned)' type='HTML' version='2' visible='true'>
+            <b:includable id='main'>
+              <section class='sm-sec reveal'>
+                <div class='sm-pinned-pr'>
+                  <div style='min-width:0;'>
+                    <div style='display:flex;align-items:center;gap:8px;margin-bottom:4px;'>
+                      <span class='pulse-dot'/>
+                      <span id='sm-pinned-status' style='font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--zen-gold);'>PR Aktif · Cek Tugas Kelas</span>
+                    </div>
+                    <b:if cond='data:content != ""'>
+                      <data:content/>
+                    <b:else/>
+                      <div class='sm-pinned-title' data-auto='1' id='sm-pinned-title'>Cek PR Terbaru &amp; Pembahasan Guru</div>
+                      <div class='sm-pinned-sub' data-auto='1' id='sm-pinned-sub'>PR yang sudah dibahas otomatis pindah ke tab Bahas</div>
+                    </b:if>
+                  </div>
+                  <button class='btn-zen btn-sm' data-open-view='pr' style='flex-shrink:0;' type='button'>Buka PR ›</button>
+                </div>
+              </section>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- 4 Shortcut Utama -->
+        <section class='sm-sec reveal'>
+          <div class='sm-sec-head'>
+            <h2 class='sm-sec-title'>Mau belajar apa hari ini?</h2>
+          </div>
+          <div class='sm-shortcuts'>
+            <button class='sm-shortcut-card' data-open-view='pr' type='button'>
+              <div class='sm-shortcut-top'>
+                <span class='sm-shortcut-ico' style='background:var(--accent-orange-soft);color:var(--accent-orange);'>
+                  <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
+                </span>
+                <span class='sm-chip sm-chip-gold-solid' id='sm-sc-pr-badge'>PR</span>
+              </div>
+              <div class='sm-shortcut-title'>Daftar PR</div>
+              <div class='sm-shortcut-sub'>Filter per kelas</div>
+            </button>
+
+            <button class='sm-shortcut-card' data-open-view='pembahasan' type='button'>
+              <div class='sm-shortcut-top'>
+                <span class='sm-shortcut-ico' style='background:var(--accent-green-soft);color:var(--accent-green);'>
+                  <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>
+                </span>
+                <span class='sm-chip sm-chip-green' id='sm-sc-sol-badge'>BAHAS</span>
+              </div>
+              <div class='sm-shortcut-title'>Pembahasan PR</div>
+              <div class='sm-shortcut-sub'>Kunci guru &amp; rumus</div>
+            </button>
+
+            <button class='sm-shortcut-card' data-open-view='folders' type='button'>
+              <div class='sm-shortcut-top'>
+                <span class='sm-shortcut-ico' style='background:var(--zen-gold-soft);color:var(--zen-gold);'>
+                  <svg fill='currentColor' height='20' viewBox='0 0 24 24' width='20'><path d='M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z'/></svg>
+                </span>
+              </div>
+              <div class='sm-shortcut-title'>Folder Materi</div>
+              <div class='sm-shortcut-sub'>SD · SMP · SMA</div>
+            </button>
+
+            <a class='sm-shortcut-card' expr:href='data:blog.homepageUrl + "search/label/TKA"'>
+              <div class='sm-shortcut-top'>
+                <span class='sm-shortcut-ico' style='background:var(--accent-purple-soft);color:var(--accent-purple);'>
+                  <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 1.5M9 2h6'/></svg>
+                </span>
+                <span class='sm-chip sm-chip-purple'>TKA</span>
+              </div>
+              <div class='sm-shortcut-title'>Latihan Timer</div>
+              <div class='sm-shortcut-sub'>Simulasi skor asli</div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Infinite 2-Row Topic Marquee (Persis Demo) -->
+        <section class='reveal' style='padding-top:24px;padding-bottom:8px;'>
+          <div class='marquee-wrap'>
+            <div class='marquee-track'>
+              <span class='topic-pill' data-quick-search='Aljabar'><span class='topic-dot'>●</span>Aljabar</span>
+              <span class='topic-pill' data-quick-search='Pecahan'><span class='topic-dot'>●</span>Pecahan</span>
+              <span class='topic-pill' data-quick-search='KPK'><span class='topic-dot'>●</span>KPK &amp; FPB</span>
+              <span class='topic-pill' data-quick-search='Kuadrat'><span class='topic-dot'>●</span>Fungsi Kuadrat</span>
+              <span class='topic-pill' data-quick-search='Pythagoras'><span class='topic-dot'>●</span>Pythagoras</span>
+              <span class='topic-pill' data-quick-search='Trigonometri'><span class='topic-dot'>●</span>Trigonometri</span>
+              <span class='topic-pill' data-quick-search='Statistika'><span class='topic-dot'>●</span>Statistika</span>
+              <span class='topic-pill' data-quick-search='Peluang'><span class='topic-dot'>●</span>Peluang</span>
+              <span class='topic-pill' data-quick-search='Aljabar'><span class='topic-dot'>●</span>Aljabar</span>
+              <span class='topic-pill' data-quick-search='Pecahan'><span class='topic-dot'>●</span>Pecahan</span>
+              <span class='topic-pill' data-quick-search='KPK'><span class='topic-dot'>●</span>KPK &amp; FPB</span>
+              <span class='topic-pill' data-quick-search='Kuadrat'><span class='topic-dot'>●</span>Fungsi Kuadrat</span>
+              <span class='topic-pill' data-quick-search='Pythagoras'><span class='topic-dot'>●</span>Pythagoras</span>
+              <span class='topic-pill' data-quick-search='Trigonometri'><span class='topic-dot'>●</span>Trigonometri</span>
+              <span class='topic-pill' data-quick-search='Statistika'><span class='topic-dot'>●</span>Statistika</span>
+              <span class='topic-pill' data-quick-search='Peluang'><span class='topic-dot'>●</span>Peluang</span>
+            </div>
+          </div>
+          <div class='marquee-wrap'>
+            <div class='marquee-track reverse'>
+              <span class='topic-pill' data-quick-search='TKA'><span class='topic-dot'>●</span>TKA SMA</span>
+              <span class='topic-pill' data-quick-search='Penalaran'><span class='topic-dot'>●</span>Penalaran Matematika</span>
+              <span class='topic-pill' data-quick-search='Barisan'><span class='topic-dot'>●</span>Barisan &amp; Deret</span>
+              <span class='topic-pill' data-quick-search='Eksponen'><span class='topic-dot'>●</span>Eksponen</span>
+              <span class='topic-pill' data-quick-search='Logaritma'><span class='topic-dot'>●</span>Logaritma</span>
+              <span class='topic-pill' data-quick-search='Geometri'><span class='topic-dot'>●</span>Geometri</span>
+              <span class='topic-pill' data-quick-search='Bilangan'><span class='topic-dot'>●</span>Bilangan Bulat</span>
+              <span class='topic-pill' data-quick-search='Tips'><span class='topic-dot'>●</span>Info Belajar</span>
+              <span class='topic-pill' data-quick-search='TKA'><span class='topic-dot'>●</span>TKA SMA</span>
+              <span class='topic-pill' data-quick-search='Penalaran'><span class='topic-dot'>●</span>Penalaran Matematika</span>
+              <span class='topic-pill' data-quick-search='Barisan'><span class='topic-dot'>●</span>Barisan &amp; Deret</span>
+              <span class='topic-pill' data-quick-search='Eksponen'><span class='topic-dot'>●</span>Eksponen</span>
+              <span class='topic-pill' data-quick-search='Logaritma'><span class='topic-dot'>●</span>Logaritma</span>
+              <span class='topic-pill' data-quick-search='Geometri'><span class='topic-dot'>●</span>Geometri</span>
+              <span class='topic-pill' data-quick-search='Bilangan'><span class='topic-dot'>●</span>Bilangan Bulat</span>
+              <span class='topic-pill' data-quick-search='Tips'><span class='topic-dot'>●</span>Info Belajar</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Widget LinkList1: Eksplor Folder Kuning -->
+        <section class='reveal' id='sm-home-folders' style='padding-top:20px;'>
+          <div class='sm-sec-head' style='padding:0 16px;'>
+            <h2 class='sm-sec-title'>Eksplor semua materi</h2>
+            <button class='sm-link-gold' data-open-view='folders' type='button'>Buka semua ›</button>
+          </div>
+          <b:section id='folder-menu-sec' maxwidgets='1' showaddelement='yes'>
+            <b:widget id='LinkList1' locked='false' title='Folder Materi Utama (Format: Nama | Deskripsi)' type='LinkList' version='2' visible='true'>
+              <b:includable id='main'>
+                <div class='folder-list' id='sm-folder-links-source'>
+                  <b:if cond='data:links.notEmpty'>
+                    <b:loop values='data:links' var='link'>
+                      <a class='folder-row' expr:href='data:link.target'>
+                        <span class='folder-icon-wrap'>
+                          <svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/><path d='M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z' fill='#fde047' opacity='0.55'/></svg>
+                        </span>
+                        <span class='folder-meta'>
+                          <span class='folder-name'><data:link.name/></span>
+                          <span class='folder-desc'>Ketuk untuk membuka folder</span>
+                        </span>
+                        <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
+                      </a>
+                    </b:loop>
+                  <b:else/>
+                    <a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SD"'>
+                      <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/><path d='M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z' fill='#fde047' opacity='0.55'/></svg></span>
+                      <span class='folder-meta'><span class='folder-name'>SD</span><span class='folder-desc'>Kelas 1 – 6 · Konsep dasar berhitung &amp; logika</span></span>
+                      <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
+                    </a>
+                    <a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SMP"'>
+                      <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/><path d='M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z' fill='#fde047' opacity='0.55'/></svg></span>
+                      <span class='folder-meta'><span class='folder-name'>SMP</span><span class='folder-desc'>Kelas 7 – 9 · Aljabar, Pythagoras &amp; Persamaan Kuadrat</span></span>
+                      <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
+                    </a>
+                    <a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/SMA"'>
+                      <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/><path d='M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z' fill='#fde047' opacity='0.55'/></svg></span>
+                      <span class='folder-meta'><span class='folder-name'>SMA</span><span class='folder-desc'>Kelas 10 – 12 · Eksponen, Logaritma, Fungsi &amp; Peluang</span></span>
+                      <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
+                    </a>
+                    <a class='folder-row' expr:href='data:blog.homepageUrl + "search/label/TKA"'>
+                      <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/><path d='M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z' fill='#fde047' opacity='0.55'/></svg></span>
+                      <span class='folder-meta'><span class='folder-name'>Persiapan TKA</span><span class='folder-desc'>Penalaran Matematika, Strategi 90 Detik &amp; Simulasi Timer</span></span>
+                      <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
+                    </a>
+                  </b:if>
+                </div>
+              </b:includable>
+              <b:includable id='content'/>
+            </b:widget>
+          </b:section>
+        </section>
+
+        <!-- 5 Langkah Interaktif -->
+        <section class='sm-sec reveal' style='padding-top:26px;'>
+          <h2 class='sm-sec-title' style='margin-bottom:4px;'>Cara mulainya gampang banget!</h2>
+          <p style='font-size:0.75rem;color:var(--text-muted);margin:0 0 14px;'>Ketuk nomor langkah di bawah untuk melihat alur belajar di Saku Math.</p>
+          <div class='sm-card'>
+            <div class='sm-steps-grid'>
+              <button class='sm-step-btn is-active' data-step='0' type='button'>1</button>
+              <button class='sm-step-btn' data-step='1' type='button'>2</button>
+              <button class='sm-step-btn' data-step='2' type='button'>3</button>
+              <button class='sm-step-btn' data-step='3' type='button'>4</button>
+              <button class='sm-step-btn' data-step='4' type='button'>5</button>
+            </div>
+            <div id='journey-panel'>
+              <span class='sm-chip sm-chip-gold'>Step 1 · Pilih Jenjang</span>
+              <h3 style='font-size:1rem;font-weight:800;margin:10px 0 4px;'>Pilih jenjang &amp; kelasmu</h3>
+              <p style='font-size:0.78rem;color:var(--text-sub);margin:0;line-height:1.6;'>Mulai dari SD, SMP, SMA, hingga persiapan TKA. Semua tersusun rapi seperti folder di aplikasi.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistik Count-Up -->
+        <section class='sm-sec reveal' style='padding-top:26px;'>
+          <div class='sm-stats-grid'>
+            <div class='sm-stat-card'>
+              <div class='sm-stat-num' data-count='120' data-suffix='+' style='color:var(--zen-gold);'>120+</div>
+              <div class='sm-stat-lbl'>Modul Konsep</div>
+            </div>
+            <div class='sm-stat-card'>
+              <div class='sm-stat-num' data-count='500' data-suffix='+' style='color:var(--accent-teal);'>500+</div>
+              <div class='sm-stat-lbl'>Bank Soal</div>
+            </div>
+            <div class='sm-stat-card'>
+              <div class='sm-stat-num' data-count='100' data-suffix='%' style='color:var(--accent-purple);'>100%</div>
+              <div class='sm-stat-lbl'>Gratis &amp; SEO</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLOT ADSENSE #1: BERANDA TENGAH (HTML10 — Default Hidden) -->
+        <b:section class='ad-slot' id='ad-home-mid' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML10' locked='false' title='[AdSense #1] Beranda Tengah' type='HTML' version='2' visible='false'>
+            <b:includable id='main'>
+              <b:if cond='data:content != ""'>
+                <aside aria-label='Iklan Beranda' class='ad-slot-inner'>
+                  <span class='ad-slot-label'>Iklan</span>
+                  <div class='widget-content'><data:content/></div>
+                </aside>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </b:if>
+
+      <!-- B. SLOT ADSENSE #2: ATAS ARTIKEL (HTML11 — Otomatis dipindah tepat sebelum isi artikel oleh app.js) -->
+      <b:if cond='data:view.isPost'>
+        <b:section class='ad-slot' id='ad-post-top' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML11' locked='false' title='[AdSense #2] Atas Artikel' type='HTML' version='2' visible='false'>
+            <b:includable id='main'>
+              <b:if cond='data:content != ""'>
+                <aside aria-label='Iklan Atas Artikel' class='ad-slot-inner'>
+                  <span class='ad-slot-label'>Iklan</span>
+                  <div class='widget-content'><data:content/></div>
+                </aside>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </b:if>
+
+      <!-- C. BLOG1 — KONTEN UTAMA SSR -->
+      <b:section id='main-blog' maxwidgets='1' showaddelement='no'>
+        <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
+          <b:includable id='main'>
+
+            <!-- 1. TAMPILAN DAFTAR (HOMEPAGE / LABEL / SEARCH) -->
+            <b:if cond='data:view.isMultipleItems'>
+
+              <!-- Sticky Category Pill Bar (otomatis terisi oleh app.js di halaman Label/Blog) -->
+              <b:if cond='!data:view.isHomepage'>
+                <div class='zen-pill-bar no-scrollbar sm-hidden' id='sm-blog-cat-bar'/>
+              </b:if>
+
+              <section class='sm-sec'>
+                <b:if cond='data:view.isLabelSearch and data:view.search.label == "Blog"'>
+                  <div style='margin-bottom:14px;'>
+                    <span class='sm-chip sm-chip-teal' style='margin-bottom:6px;'>SEO-Ready · Featured Thumbnail</span>
+                    <h1 style='font-size:1.25rem;font-weight:800;margin:0 0 4px;'>Blog, Info &amp; Tips</h1>
+                    <p style='font-size:0.75rem;color:var(--text-muted);margin:0;'>Tips belajar, info TKA, pengumuman kelas, dan artikel bebas yang mudah terindeks Google.</p>
+                  </div>
+                <b:else/>
+                  <div class='sm-sec-head'>
+                    <h2 class='sm-sec-title'>
+                      <b:if cond='data:view.isHomepage'>
+                        Blog, Info &amp; Tips Terbaru
+                      <b:elseif cond='data:view.isLabelSearch'/>
+                        Kategori: <data:view.search.label/>
+                      <b:elseif cond='data:view.isSearch'/>
+                        Hasil Pencarian: <data:view.search.query/>
+                      <b:else/>
+                        Arsip Postingan
+                      </b:if>
+                    </h2>
+                    <b:if cond='data:view.isHomepage'>
+                      <a class='sm-link-gold' expr:href='data:blog.homepageUrl + "search/label/Blog"'>Semua artikel ›</a>
+                    </b:if>
+                  </div>
+                </b:if>
+
+                <b:if cond='data:posts.empty'>
+                  <div class='sm-card' style='text-align:center;padding:28px 16px;'>
+                    <div style='font-size:1.8rem;margin-bottom:6px;'>📚</div>
+                    <div style='font-weight:800;margin-bottom:4px;'>Belum ada postingan di sini</div>
+                    <p style='font-size:0.78rem;color:var(--text-muted);margin:0;'>Mulai buat postingan pertama di dasbor Blogger dan beri label <code>Blog</code>, <code>Materi</code>, atau <code>PR</code>.</p>
+                  </div>
+                <b:else/>
+                  <div class='blog-list'>
+                    <b:loop values='data:posts' var='post'>
+                      <article class='blog-card'>
+                        <a expr:href='data:post.url'>
+                          <div class='blog-thumb-pad'>
+                            <div class='blog-thumb-wrap'>
+                              <b:if cond='data:post.featuredImage'>
+                                <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "16:9")' loading='lazy'/>
+                              <b:else/>
+                                <svg fill='none' viewBox='0 0 640 360' xmlns='http://www.w3.org/2000/svg'>
+                                  <defs>
+                                    <linearGradient id='smFallbackGrad' x1='0' x2='640' y1='0' y2='360' gradientUnits='userSpaceOnUse'>
+                                      <stop offset='0%' stop-color='#1e1b4b'/>
+                                      <stop offset='55%' stop-color='#312e81'/>
+                                      <stop offset='100%' stop-color='#0f766e'/>
+                                    </linearGradient>
+                                  </defs>
+                                  <rect fill='url(#smFallbackGrad)' height='360' width='640'/>
+                                  <circle cx='520' cy='70' fill='#facc15' opacity='0.16' r='120'/>
+                                  <circle cx='110' cy='310' fill='#14b8a6' opacity='0.22' r='130'/>
+                                  <text fill='#facc15' font-family='Georgia,serif' font-size='40' font-weight='700' text-anchor='middle' x='320' y='190'>saku math</text>
+                                </svg>
+                              </b:if>
+                              <b:if cond='data:post.labels.notEmpty'>
+                                <span class='blog-thumb-badge'><data:post.labels.first.name/></span>
+                              </b:if>
+                            </div>
+                          </div>
+                          <div class='blog-card-body'>
+                            <div class='blog-meta-row'>
+                              <time><data:post.date/></time>
+                              <span style='color:var(--zen-gold);font-weight:800;'>Baca ›</span>
+                            </div>
+                            <h3 class='blog-card-title'><data:post.title/></h3>
+                            <p class='blog-card-excerpt'>
+                              <b:eval expr='snippet(data:post.body, { length: 130, links: false, linebreaks: false })'/>
+                            </p>
+                            <b:if cond='data:post.labels.notEmpty'>
+                              <div class='blog-tags'>
+                                <b:loop values='data:post.labels' var='label'>
+                                  <span class='blog-tag'>#<data:label.name/></span>
+                                </b:loop>
+                              </div>
+                            </b:if>
+                          </div>
+                        </a>
+                      </article>
+                    </b:loop>
+                  </div>
+                </b:if>
+              </section>
+
+              <b:if cond='!data:view.isHomepage'>
+                <div class='sm-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='btn-outline-zen btn-sm' expr:href='data:newerPageUrl'>‹ Lebih Baru</a>
+                  <b:else/>
+                    <span/>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='btn-zen btn-sm' expr:href='data:olderPageUrl'>Lebih Lama ›</a>
+                  </b:if>
+                </div>
+              </b:if>
+
+            <!-- 2. TAMPILAN DETAIL POSTINGAN -->
+            <b:elseif cond='data:view.isPost'/>
+              <b:loop values='data:posts' var='post'>
+                <article class='sm-post-wrap anim-slide-right' itemscope='itemscope' itemtype='https://schema.org/Article'>
+                  <nav aria-label='Breadcrumb' class='sm-breadcrumb'>
+                    <a expr:href='data:blog.homepageUrl'>Home</a>
+                    <span>›</span>
+                    <b:if cond='data:post.labels.notEmpty'>
+                      <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                      <span>›</span>
+                    </b:if>
+                    <span style='color:var(--zen-gold);'>Detail</span>
+                  </nav>
+
+                  <b:if cond='data:post.featuredImage'>
+                    <div class='blog-thumb-wrap' style='margin-bottom:14px;'>
+                      <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 760, "16:9")' itemprop='image'/>
+                      <b:if cond='data:post.labels.notEmpty'>
+                        <span class='blog-thumb-badge'><data:post.labels.first.name/></span>
+                      </b:if>
+                    </div>
+                  </b:if>
+
+                  <h1 class='sm-post-title' itemprop='headline'><data:post.title/></h1>
+
+                  <div class='sm-post-meta'>
+                    <div>Oleh <strong itemprop='author' style='color:var(--text-main);'><data:post.author.name/></strong> · <time itemprop='datePublished'><data:post.date/></time></div>
+                    <b:if cond='data:post.labels.notEmpty'>
+                      <div class='blog-tags'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='blog-tag' expr:href='data:label.url'>#<data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                  </div>
+
+                  <div class='sm-post-actions'>
+                    <button class='btn-outline-zen btn-sm' expr:data-cat='data:post.labels.notEmpty ? data:post.labels.first.name : "Artikel"' expr:data-title='data:post.title' id='sm-btn-bm' type='button'>☆ Simpan</button>
+                    <button class='btn-outline-zen btn-sm' id='sm-btn-copy' type='button'>🔗 Salin Tautan</button>
+                    <button class='btn-outline-zen btn-sm' id='sm-btn-print' type='button'>🖨 Cetak / PDF</button>
+                  </div>
+
+                  <!-- Anchor untuk Slot AdSense #2 (HTML11) tepat sebelum artikel -->
+                  <div id='sm-ad-top-anchor'/>
+
+                  <!-- Host PR 2-in-1 -->
+                  <b:with value='data:post.labels any (l =&gt; l.name == "PR-Dibahas")' var='isDiscussed'>
+                    <div expr:data-discussed='data:isDiscussed ? "true" : "false"' id='sm-pr-tabs-host'/>
+                  </b:with>
+
+                  <!-- Auto-TOC -->
+                  <div id='sm-auto-toc'/>
+
+                  <!-- Isi Postingan Utama -->
+                  <div class='lesson-prose' id='sm-post-body' itemprop='articleBody'>
+                    <data:post.body/>
+                  </div>
+
+                  <!-- Tombol Tandai Selesai (Otomatis tampil untuk label Materi / PR) -->
+                  <b:with value='data:post.labels any (l =&gt; l.name == "PR")' var='isPrLbl'>
+                    <b:with value='data:post.labels any (l =&gt; l.name == "Materi" or l.name == "SD" or l.name == "SMP" or l.name == "SMA" or l.name == "TKA")' var='isMatLbl'>
+                      <div expr:data-is-materi='data:isMatLbl ? "true" : "false"' expr:data-is-pr='data:isPrLbl ? "true" : "false"' id='sm-lesson-done-host'/>
+                    </b:with>
+                  </b:with>
+
+                  <div class='sm-pager' style='padding:8px 0 0;'>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='btn-outline-zen btn-sm' expr:href='data:newerPageUrl'>‹ Materi Berikutnya</a>
+                    <b:else/>
+                      <span/>
+                    </b:if>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='btn-outline-zen btn-sm' expr:href='data:olderPageUrl'>Materi Sebelumnya ›</a>
+                    </b:if>
+                  </div>
+
+                  <script type='application/ld+json'>
+                  {
+                    "@context": "https://schema.org",
+                    "@type": "Article",
+                    "headline": "<data:post.title.jsonEscaped/>",
+                    "author": { "@type": "Person", "name": "<data:post.author.name.jsonEscaped/>" },
+                    "datePublished": "<data:post.date.iso8601/>",
+                    "mainEntityOfPage": "<data:post.url.jsonEscaped/>"
+                  }
+                  </script>
+                </article>
+              </b:loop>
+
+            <!-- 3. HALAMAN STATIS -->
+            <b:elseif cond='data:view.isPage'/>
+              <b:loop values='data:posts' var='post'>
+                <article class='sm-post-wrap anim-slide-right'>
+                  <h1 class='sm-post-title'><data:post.title/></h1>
+                  <div class='lesson-prose' id='sm-post-body'>
+                    <data:post.body/>
+                  </div>
+                </article>
+              </b:loop>
+
+            <!-- 4. HALAMAN 404 -->
+            <b:else/>
+              <section class='sm-sec' style='text-align:center;padding:42px 16px;'>
+                <div style='font-size:2.4rem;font-weight:800;color:var(--zen-gold);'>404</div>
+                <h1 style='font-size:1.15rem;margin:8px 0 6px;'>Halaman Tidak Ditemukan</h1>
+                <p style='font-size:0.82rem;color:var(--text-muted);margin:0 0 18px;'>Mungkin alamatnya sudah dipindahkan atau dihapus.</p>
+                <a class='btn-zen' expr:href='data:blog.homepageUrl'>Kembali ke Beranda</a>
+              </section>
+            </b:if>
+
+          </b:includable>
+        </b:widget>
+      </b:section>
+
+      <!-- D. SLOT ADSENSE #3: BAWAH ARTIKEL & PEMBAHASAN PR (HTML12) -->
+      <b:if cond='data:view.isPost'>
+        <b:section class='ad-slot' id='ad-post-bottom' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML12' locked='false' title='[AdSense #3] Bawah Artikel &amp; Pembahasan PR' type='HTML' version='2' visible='false'>
+            <b:includable id='main'>
+              <b:if cond='data:content != ""'>
+                <aside aria-label='Iklan Bawah Artikel' class='ad-slot-inner'>
+                  <span class='ad-slot-label'>Iklan</span>
+                  <div class='widget-content'><data:content/></div>
+                </aside>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </b:if>
+
+      <!-- E. SLOT ADSENSE #4: IN-FEED DAFTAR BLOG (HTML13 — Otomatis diselipkan setelah kartu pertama oleh app.js) -->
+      <b:if cond='data:view.isMultipleItems and !data:view.isHomepage'>
+        <b:section class='ad-slot' id='ad-blog-feed' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='HTML13' locked='false' title='[AdSense #4] In-Feed Daftar Blog' type='HTML' version='2' visible='false'>
+            <b:includable id='main'>
+              <b:if cond='data:content != ""'>
+                <aside aria-label='Iklan In-Feed' class='ad-slot-inner'>
+                  <span class='ad-slot-label'>Iklan</span>
+                  <div class='widget-content'><data:content/></div>
+                </aside>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </b:if>
+
+      <!-- F. DATA FILTER KELAS PR (LINKLIST2) -->
+      <div class='sm-hidden' id='sm-pr-classes-data'>
+        <b:section id='pr-classes-sec' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='LinkList2' locked='false' title='Daftar Filter Kelas PR (Mis: Kelas 7, Kelas 8)' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <b:loop values='data:links' var='link'>
+                <a expr:href='data:link.target'><data:link.name/></a>
+              </b:loop>
+            </b:includable>
+            <b:includable id='content'/>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <!-- G. FOOTER -->
+      <footer class='sm-footer'>
+        <div class='sm-footer-brand brand-wordmark' style='font-size:0.95rem;'><data:blog.title/></div>
+        <b:section id='footer-links' maxwidgets='1' showaddelement='yes'>
+          <b:widget id='LinkList3' locked='false' title='Link Footer Wajib (Tentang, Kontak, Privasi, Disclaimer)' type='LinkList' version='2' visible='true'>
+            <b:includable id='main'>
+              <nav aria-label='Footer' class='sm-footer-links'>
+                <b:if cond='data:links.notEmpty'>
+                  <b:loop values='data:links' var='link'>
+                    <a expr:href='data:link.target'><data:link.name/></a>
+                  </b:loop>
+                <b:else/>
+                  <a expr:href='data:blog.homepageUrl + "p/tentang.html"'>Tentang</a>
+                  <a expr:href='data:blog.homepageUrl + "p/kontak.html"'>Kontak</a>
+                  <a expr:href='data:blog.homepageUrl + "p/kebijakan-privasi.html"'>Privasi</a>
+                  <a expr:href='data:blog.homepageUrl + "p/disclaimer.html"'>Disclaimer</a>
+                </b:if>
+              </nav>
+            </b:includable>
+            <b:includable id='content'/>
+          </b:widget>
+        </b:section>
+        <div>© <data:blog.title/> · Gratis Belajar Matematika &amp; TKA</div>
+      </footer>
+    </main>
+
+    <!-- 4. BOTTOM NAVIGATION BAR -->
+    <nav aria-label='Navigasi Utama' class='bottom-nav'>
+      <button expr:class='data:view.isHomepage ? "bnav-btn is-active" : "bnav-btn"' data-nav='home' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M3 10.5 12 3l9 7.5'/><path d='M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/></svg>
+        <span>Home</span>
+      </button>
+      <button class='bnav-btn' data-nav='pr' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
+        <span class='bnav-badge' id='nav-pr-badge'>0</span>
+        <span>PR</span>
+      </button>
+      <button class='bnav-btn' data-nav='folders' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6L13 7.6a2 2 0 0 0 1.4.6H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z'/></svg>
+        <span>Materi</span>
+      </button>
+      <button class='bnav-btn' data-nav='pembahasan' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>
+        <span class='bnav-badge' id='nav-sol-badge'>0</span>
+        <span>Bahas</span>
+      </button>
+      <button expr:class='data:view.search.label == "Blog" ? "bnav-btn is-active" : "bnav-btn"' data-nav='blog' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/><path d='M10 6h8M10 10h8M10 14h5'/></svg>
+        <span>Blog</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FLOATING GOLDEN BUTTON -->
+  <button aria-label='Papan PR dan Pembahasan Cepat' class='fab-guru' id='fab-guru' type='button'>
+    <svg fill='currentColor' height='26' viewBox='0 0 24 24' width='26'>
+      <path d='M4 4h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3.5V15H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z' opacity='0.9'/>
+      <path d='M19 9h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-.5v3L16 19h-4a2.99 2.99 0 0 1-2.55-1.43A4.98 4.98 0 0 0 15 17a5 5 0 0 0 5-5V9h-1Z' opacity='0.58'/>
+    </svg>
+  </button>
+
+  <!-- SHARED BOTTOM SHEET & TOAST -->
+  <div class='sheet-backdrop' id='sheet-backdrop'/>
+  <div aria-modal='true' class='bottom-sheet' id='bottom-sheet' role='dialog'>
+    <div class='sheet-head'>
+      <h3 class='sheet-title' id='sheet-title'>Menu</h3>
+      <button aria-label='Tutup panel' class='icon-btn' id='btn-sheet-close' type='button'>
+        <svg fill='none' height='20' stroke='currentColor' stroke-linecap='round' stroke-width='2.4' viewBox='0 0 24 24' width='20'><path d='M18 6 6 18M6 6l12 12'/></svg>
+      </button>
+    </div>
+    <div class='sheet-body' id='sheet-body'/>
+  </div>
+  <div class='toast' id='toast' role='status'/>
+
+  <!-- KONFIGURASI DINAMIS BLOGGER -> APP.JS -->
+  <script type='text/javascript'>
+    window.SAKUMATH_CONFIG = {
+      blogUrl: "<data:blog.homepageUrl.jsonEscaped/>",
+      isHomepage: <b:if cond='data:view.isHomepage'>true<b:else/>false</b:if>,
+      initialTab: "<b:if cond='data:view.isHomepage'>home<b:elseif cond='data:view.search.label == &quot;Blog&quot;'/>blog<b:else/>home</b:if>",
+      quizUrl: "https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.4/js/quiz.js"
+    };
+  </script>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.4/js/app.js' type='text/javascript'/>
 </body>
 </html>
