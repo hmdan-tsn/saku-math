@@ -1,0 +1,3910 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Saku Math — Demo Interactive Learning App</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (modern, friendly, super crisp on mobile) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX for crisp mathematical formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — ZENIUS DARK (DEFAULT) & SOFT LIGHT MODE
+       ===================================================================== */
+    :root {
+      --bg-outer: #08090c;
+      --bg-app: #121214;
+      --bg-elevated: #18181b;
+      --bg-card: #1d1d21;
+      --bg-card-hover: #25252b;
+      --bg-glass: rgba(18, 18, 20, 0.86);
+      --border: #2a2a31;
+      --border-soft: #222228;
+
+      --text-main: #f4f4f6;
+      --text-sub: #b6b6c2;
+      --text-muted: #7f7f8f;
+
+      /* Signature Zenius Gold + Complementary EdTech Accents */
+      --zen-gold: #facc15;
+      --zen-gold-deep: #eab308;
+      --zen-gold-soft: rgba(250, 204, 21, 0.14);
+      --zen-gold-border: rgba(250, 204, 21, 0.36);
+
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: rgba(139, 92, 246, 0.15);
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.15);
+      --accent-orange: #f97316;
+      --accent-orange-soft: rgba(249, 115, 22, 0.15);
+      --accent-sky: #38bdf8;
+      --accent-sky-soft: rgba(56, 189, 248, 0.15);
+      --accent-green: #22c55e;
+      --accent-green-soft: rgba(34, 197, 94, 0.14);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.15);
+
+      --dot-color: rgba(250, 204, 21, 0.08);
+      --shell-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+      --header-h: 60px;
+      --bnav-h: 68px;
+      --shell-max: 480px;
+    }
+
+    [data-theme="light"] {
+      --bg-outer: #eaedf5;
+      --bg-app: #f7f8fc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f3f4fa;
+      --bg-glass: rgba(255, 255, 255, 0.9);
+      --border: #e3e6f0;
+      --border-soft: #eceff7;
+
+      --text-main: #181a25;
+      --text-sub: #474d66;
+      --text-muted: #707792;
+
+      --zen-gold: #f5b700;
+      --zen-gold-deep: #d99f00;
+      --zen-gold-soft: #fff8db;
+      --zen-gold-border: #fcd34d;
+
+      --accent-purple: #6d28d9;
+      --accent-purple-soft: #f3efff;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #e6f9f6;
+      --accent-orange: #ea580c;
+      --accent-orange-soft: #fff2e6;
+      --accent-sky: #0284c7;
+      --accent-sky-soft: #e9f5ff;
+      --accent-green: #16a34a;
+      --accent-green-soft: #e9f9ef;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fef2f2;
+
+      --dot-color: rgba(109, 40, 217, 0.09);
+      --shell-shadow: 0 24px 64px rgba(24, 26, 37, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      background-image: radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* =====================================================================
+       2. APP SHELL CONTAINER (MOBILE / TABLET FOCUS ON DESKTOP)
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: var(--shell-max);
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--bnav-h) + 18px);
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        box-shadow: var(--shell-shadow);
+      }
+    }
+
+    .app-shell.mode-tablet {
+      --shell-max: 780px;
+    }
+
+    /* Desktop viewport preview switcher pill */
+    .desktop-switcher {
+      display: none;
+    }
+    @media (min-width: 860px) {
+      .desktop-switcher {
+        position: fixed;
+        top: 16px;
+        right: 18px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      }
+    }
+    .sw-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sw-btn.is-active {
+      background: var(--zen-gold);
+      color: #141416;
+    }
+    .sw-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      margin: 0 2px;
+    }
+
+    /* Sticky Glass Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--bg-card-hover); }
+    .icon-btn:active { transform: scale(0.92); }
+    .hdr-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--zen-gold);
+      color: #141416;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      display: none;
+    }
+    .hdr-badge.is-show { display: inline-block; }
+
+    /* Brand Speech-Bubble Logo (Inspired by Zenius mark) */
+    .brand-logo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      padding: 4px 6px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+    .brand-bubble {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-wordmark {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .brand-wordmark span {
+      color: var(--zen-gold);
+    }
+
+    /* Reading progress bar */
+    .lesson-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .lesson-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--zen-gold), var(--accent-teal));
+      transition: width 0.08s linear;
+    }
+
+    /* =====================================================================
+       3. RICH ANIMATIONS & KEYFRAMES
+       ===================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-8deg); }
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 0.42; }
+      50% { transform: scale(1.18); opacity: 0.62; }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(240%) skewX(-18deg); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeScrollRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+    }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.03); }
+    }
+    @keyframes wordFlip {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-slide-right { animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-slide-left { animation: slideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-stagger {
+      opacity: 0;
+      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scroll reveal helper */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating math symbols in hero */
+    .math-glyph {
+      position: absolute;
+      font-weight: 800;
+      color: var(--zen-gold);
+      opacity: 0.16;
+      user-select: none;
+      pointer-events: none;
+      font-family: Georgia, serif;
+    }
+    .g1 { top: 14px; left: 16px; font-size: 28px; animation: floatSlow 5.5s ease-in-out infinite; }
+    .g2 { top: 38px; right: 20px; font-size: 32px; color: var(--accent-purple); opacity: 0.22; animation: floatAlt 6.4s ease-in-out infinite; }
+    .g3 { bottom: 48px; left: 26px; font-size: 24px; color: var(--accent-teal); opacity: 0.22; animation: floatAlt 4.8s ease-in-out infinite; }
+    .g4 { bottom: 26px; right: 30px; font-size: 26px; animation: floatSlow 7s ease-in-out infinite; }
+    .g5 { top: 52%; left: 50%; font-size: 40px; opacity: 0.06; animation: floatSlow 9s ease-in-out infinite; }
+
+    /* Shimmer primary CTA button */
+    .btn-zen {
+      position: relative;
+      overflow: hidden;
+      background: var(--zen-gold);
+      color: #141416;
+      font-weight: 800;
+      border: 0;
+      border-bottom: 3px solid var(--zen-gold-deep);
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-zen::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .btn-zen:hover { filter: brightness(1.04); }
+    .btn-zen:active { transform: translateY(2px); border-bottom-width: 1px; }
+
+    .btn-outline-zen {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+    .btn-outline-zen:hover {
+      border-color: var(--zen-gold-border);
+      background: var(--zen-gold-soft);
+    }
+    .btn-outline-zen:active { transform: scale(0.96); }
+
+    /* Infinite Marquee */
+    .marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 10px;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track.reverse {
+      animation: marqueeScrollRev 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .topic-pill:hover {
+      border-color: var(--zen-gold);
+      color: var(--zen-gold);
+      transform: translateY(-2px);
+    }
+
+    /* Rotating hero word */
+    .rotating-word {
+      display: inline-block;
+      color: var(--zen-gold);
+      animation: wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      position: relative;
+    }
+
+    /* Live pulse dot */
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--zen-gold);
+      display: inline-block;
+      animation: pulseDot 1.8s infinite;
+    }
+
+    /* =====================================================================
+       4. ZENIUS FOLDER ROWS (MATCHING REFERENCE SCREENSHOTS 1 & 2)
+       ===================================================================== */
+    .zen-pill-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px 10px;
+      position: sticky;
+      top: var(--header-h);
+      z-index: 30;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .crumb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .crumb-pill:hover {
+      border-color: var(--zen-gold-border);
+    }
+    .crumb-pill.is-active {
+      background: var(--zen-gold);
+      border-color: var(--zen-gold);
+      color: #141416;
+    }
+
+    .folder-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folder-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, padding-left 0.18s ease;
+      position: relative;
+    }
+    .folder-row:hover {
+      background: var(--bg-card-hover);
+      padding-left: 22px;
+    }
+    .folder-row:active {
+      background: var(--zen-gold-soft);
+    }
+    .folder-icon-wrap {
+      width: 44px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .folder-row:hover .folder-icon-wrap {
+      transform: scale(1.1) rotate(-3deg);
+    }
+    .folder-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .folder-row:hover .folder-chevron {
+      transform: translateX(4px);
+      color: var(--zen-gold);
+    }
+
+    /* Playlist Item */
+    .lesson-ep-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .lesson-ep-row:hover {
+      transform: translateY(-2px);
+      border-color: var(--zen-gold-border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+    .ep-num {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      width: 26px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .ep-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--zen-gold-soft);
+      color: var(--zen-gold);
+      transition: transform 0.16s ease;
+    }
+    .ep-play-btn.is-done {
+      background: var(--accent-green);
+      color: #ffffff;
+    }
+    .lesson-ep-row:hover .ep-play-btn {
+      transform: scale(1.1);
+    }
+
+    /* =====================================================================
+       5. BOTTOM NAVIGATION BAR (5 MENU EFEKTIF)
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--shell-max);
+      height: var(--bnav-h);
+      z-index: 45;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 4px env(safe-area-inset-bottom);
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-shell.mode-tablet ~ .bottom-nav,
+    .app-shell.mode-tablet .bottom-nav {
+      max-width: 780px;
+    }
+    .bnav-btn {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .bnav-btn svg {
+      width: 21px;
+      height: 21px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bnav-btn.is-active {
+      color: var(--zen-gold);
+    }
+    .bnav-btn.is-active svg {
+      transform: translateY(-2px) scale(1.08);
+    }
+    .bnav-btn.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--zen-gold);
+    }
+    .bnav-badge {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 17px);
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--zen-gold);
+      color: #141416;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      display: none;
+    }
+    .bnav-badge.is-show { display: inline-block; }
+
+    /* Floating Golden Chat / Tanya Guru FAB */
+    .fab-guru {
+      position: fixed;
+      bottom: calc(var(--bnav-h) + 14px);
+      right: max(14px, calc(50% - var(--shell-max) / 2 + 14px));
+      z-index: 42;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--zen-gold);
+      color: #2b2307;
+      box-shadow: 0 10px 26px rgba(250, 204, 21, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: badgeFloat 4.2s ease-in-out infinite;
+    }
+    .fab-guru:hover { transform: scale(1.1); }
+    .fab-guru:active { transform: scale(0.92); }
+
+    /* =====================================================================
+       6. BOTTOM SHEETS, TOAST & LESSON FORMATTING
+       ===================================================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+    .bottom-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: var(--shell-max);
+      max-height: 82dvh;
+      transform: translate(-50%, 104%);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+      z-index: 75;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bottom-sheet.is-open { transform: translate(-50%, 0); }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bnav-h) + 20px);
+      transform: translate(-50%, 16px);
+      background: #facc15;
+      color: #141416;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 92;
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Styled Lesson Body */
+    .lesson-prose h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 1.4em 0 0.55em;
+      padding-left: 11px;
+      border-left: 3.5px solid var(--zen-gold);
+    }
+    .lesson-prose p {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--text-sub);
+      margin: 0 0 1em;
+    }
+    .lesson-prose blockquote {
+      margin: 1.1em 0;
+      padding: 14px 16px;
+      border-radius: 0 14px 14px 0;
+      border-left: 4px solid var(--zen-gold);
+      background: var(--zen-gold-soft);
+      color: var(--text-main);
+    }
+    .lesson-prose details {
+      margin: 1em 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .lesson-prose details[open] {
+      border-color: var(--zen-gold-border);
+    }
+    .lesson-prose summary {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--zen-gold);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lesson-prose summary::-webkit-details-marker { display: none; }
+    .lesson-prose summary::after {
+      content: "+";
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .lesson-prose details[open] summary::after { content: "−"; }
+    .katex-display {
+      overflow-x: auto;
+      padding: 6px 2px;
+      margin: 0.8em 0 !important;
+    }
+
+    /* Blog Thumbnail Cards (16:9 Editorial Cover with smooth hover zoom) */
+    .blog-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-app);
+      border: 1px solid var(--border-soft);
+    }
+    .blog-thumb-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    article:hover .blog-thumb-wrap svg {
+      transform: scale(1.05);
+    }
+    .blog-thumb-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(18, 18, 22, 0.78);
+      color: #facc15;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    /* Toggle Switch */
+    .zen-switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--border);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+    .zen-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .zen-switch.is-on {
+      background: var(--zen-gold);
+    }
+    .zen-switch.is-on::after {
+      transform: translateX(18px);
+      background: #141416;
+    }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .seg-btn.is-active {
+      background: var(--zen-gold);
+      color: #141416;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.25);
+    }
+
+    /* =====================================================================
+       7. ADSENSE SLOT PLACEHOLDER (AUTO-COLLAPSE WHEN EMPTY / HIDDEN)
+       ===================================================================== */
+    .ad-slot {
+      width: 100%;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .ad-slot:empty {
+      display: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .ad-slot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .ad-slot-box {
+      position: relative;
+      min-height: 92px;
+      border-radius: 14px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--bg-card),
+        var(--bg-card) 10px,
+        var(--bg-elevated) 10px,
+        var(--bg-elevated) 20px
+      );
+      border: 1.5px dashed var(--border);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: border-color 0.2s ease;
+    }
+    .ad-slot-box:hover {
+      border-color: var(--zen-gold-border);
+    }
+    .ad-slot-box.is-infeed {
+      min-height: 112px;
+      border-radius: 16px;
+    }
+    .ad-slot-box.is-article {
+      min-height: 120px;
+    }
+    .ad-widget-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--zen-gold-soft);
+      color: var(--zen-gold);
+      border: 1px solid var(--zen-gold-border);
+    }
+    .ad-slot-hide-btn {
+      margin-top: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .ad-slot-hide-btn:hover {
+      color: var(--zen-gold);
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas for Quiz Celebration -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Desktop Width & AdSense Layout Preview Switcher (Hanya muncul di layar >= 860px) -->
+  <div class="desktop-switcher" role="group" aria-label="Mode Lebar & Tata Letak">
+    <button class="sw-btn is-active" id="sw-mobile" type="button">HP (480px)</button>
+    <button class="sw-btn" id="sw-tablet" type="button">Tab (780px)</button>
+    <span class="sw-sep" aria-hidden="true"></span>
+    <button class="sw-btn is-active" id="sw-ads" type="button">Slot Iklan</button>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APP SHELL
+       ===================================================================== -->
+  <div class="app-shell" id="app-shell">
+
+    <!-- STICKY HEADER -->
+    <header class="app-header">
+      <div class="flex items-center gap-1 min-w-0">
+        <button id="btn-header-back" class="icon-btn hidden" type="button" aria-label="Kembali">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="btn-brand-home" class="brand-logo-btn" type="button" aria-label="Ke Beranda Saku Math">
+          <span class="brand-bubble">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3C10.268 3 4 9.044 4 16.5c0 4.02 1.823 7.632 4.716 10.105-.093 2.09-.985 4.492-2.208 5.95 2.75-.324 5.612-1.463 7.456-2.976A14.43 14.43 0 0 0 18 30c7.732 0 14-6.044 14-13.5S25.732 3 18 3Z" fill="var(--zen-gold)" stroke="#141416" stroke-width="1.8"/>
+              <text x="18" y="21.5" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">S</text>
+            </svg>
+          </span>
+          <span class="brand-wordmark">saku<span>math</span></span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <button id="btn-open-search" class="icon-btn" type="button" aria-label="Cari materi, PR, atau artikel">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button id="btn-open-bookmark" class="icon-btn" type="button" aria-label="Bookmark tersimpan">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="hdr-badge" id="hdr-bm-badge">0</span>
+        </button>
+        <button id="btn-theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema gelap atau terang">
+          <!-- filled dynamically -->
+        </button>
+      </div>
+
+      <!-- Scroll Progress Bar (only active in Lesson Player & Blog Article) -->
+      <div class="lesson-progress-track">
+        <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- DYNAMIC VIEW CONTAINER -->
+    <main id="view-root" class="flex-1"></main>
+
+    <!-- BOTTOM NAVIGATION BAR (5 MENU EFEKTIF: HOME, PR, MATERI, PEMBAHASAN, BLOG) -->
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="bnav-btn is-active" data-nav="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="bnav-btn" data-nav="pr" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+        <span class="bnav-badge" id="nav-pr-badge">0</span>
+        <span>PR</span>
+      </button>
+      <button class="bnav-btn" data-nav="folders" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.6a2 2 0 0 1 1.4.6L13 7.6a2 2 0 0 0 1.4.6H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+        <span>Materi</span>
+      </button>
+      <button class="bnav-btn" data-nav="pembahasan" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="bnav-badge" id="nav-sol-badge">0</span>
+        <span>Bahas</span>
+      </button>
+      <button class="bnav-btn" data-nav="blog" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
+        <span>Blog</span>
+      </button>
+    </nav>
+
+  </div><!-- /.app-shell -->
+
+  <!-- FLOATING GOLDEN CHAT / TANYA GURU BUBBLE -->
+  <button class="fab-guru" id="fab-guru" type="button" aria-label="Papan PR & Pembahasan Cepat">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4 4h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H9l-4 3.5V15H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z" opacity="0.9"/>
+      <path d="M19 9h1a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-.5v3L16 19h-4a2.99 2.99 0 0 1-2.55-1.43A4.98 4.98 0 0 0 15 17a5 5 0 0 0 5-5V9h-1Z" opacity="0.58"/>
+    </svg>
+  </button>
+
+  <!-- SHARED BACKDROP & BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="bottom-sheet" id="bottom-sheet" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between px-5 py-3.5" style="border-bottom: 1px solid var(--border-soft);">
+      <h3 id="sheet-title" class="font-extrabold text-base m-0">Menu</h3>
+      <button id="btn-sheet-close" class="icon-btn" type="button" aria-label="Tutup panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="sheet-body" class="p-4 overflow-y-auto flex-1"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & INTERACTIVE LOGIC
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         A. SHARED SVG ASSETS (ZENIUS YELLOW FOLDER & CHEVRON)
+         ------------------------------------------------------------------- */
+      const FOLDER_SVG = `
+        <svg width="42" height="34" viewBox="0 0 44 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 7C2 4.79086 3.79086 3 6 3H15.1716C16.2324 3 17.2499 3.42143 18 4.17157L20.8284 7H38C40.2091 7 42 8.79086 42 11V14H2V7Z" fill="#eab308"/>
+          <rect x="2" y="9" width="40" height="24" rx="5" fill="#facc15"/>
+          <path d="M2 14C2 11.7909 3.79086 10 6 10H38C40.2091 10 42 11.7909 42 14V15H2V14Z" fill="#fde047" opacity="0.55"/>
+        </svg>
+      `;
+
+      const CHEVRON_SVG = `
+        <svg class="folder-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
+      `;
+
+      /* -------------------------------------------------------------------
+         A2. ADSENSE SLOT METADATA (TERHUBUNG KE WIDGET TATA LETAK BLOGGER)
+             Setiap slot bisa di-hide 1 klik dari Tata Letak -> matikan
+             "Tampilkan widget ini", dan otomatis 0px tanpa ruang kosong!
+         ------------------------------------------------------------------- */
+      const AD_SLOTS_META = {
+        home: {
+          widgetId: "HTML10",
+          name: "Beranda Tengah",
+          desc: "Tampil di antara Statistik & Blog Terbaru",
+          size: "Display Responsif (Auto / 320x100)",
+          cls: ""
+        },
+        postTop: {
+          widgetId: "HTML11",
+          name: "Atas Artikel Blog",
+          desc: "Setelah thumbnail & judul, sebelum paragraf pertama",
+          size: "In-Article / Display Responsif",
+          cls: "is-article"
+        },
+        postBottom: {
+          widgetId: "HTML12",
+          name: "Bawah Artikel & Pembahasan PR",
+          desc: "Setelah isi artikel / pembahasan guru (Aman dari klik tak sengaja)",
+          size: "Display Auto / Multiplex",
+          cls: "is-article"
+        },
+        infeed: {
+          widgetId: "HTML13",
+          name: "In-Feed Daftar Blog",
+          desc: "Menyatu di antara kartu artikel pada tab Blog",
+          size: "In-Feed Native Responsif",
+          cls: "is-infeed"
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         B1. CURRICULUM FOLDER TREE (ZENIUS-STYLE DRILL-DOWN HIERARCHY)
+         ------------------------------------------------------------------- */
+      const CURRICULUM = [
+        {
+          id: "sd",
+          name: "SD",
+          desc: "Kelas 1 – 6 · Konsep dasar berhitung & logika",
+          children: [
+            {
+              id: "sd-4",
+              name: "Kelas 4",
+              children: [
+                {
+                  id: "sd4-kpk",
+                  name: "Kelipatan dan Faktor Bilangan",
+                  lessons: [
+                    {
+                      id: "sd4-kpk-1",
+                      title: "Konsep Dasar: KPK & FPB dengan Pohon Faktor",
+                      type: "Konsep",
+                      duration: "5 mnt",
+                      bodyHtml: `
+                        <p>Sebelum menghafal cara menghitung <strong>KPK</strong> dan <strong>FPB</strong>, yuk pahami maknanya dulu: KPK mencari <em>waktu bertemu bersama lagi</em>, sedangkan FPB mencari <em>pembagian paling adil dan sama rata</em>.</p>
+                        <blockquote>
+                          <strong>Aturan Pohon Faktor:</strong><br/>
+                          • <strong>KPK:</strong> Ambil semua faktor prima, pilih <strong>pangkat terbesar</strong>.<br/>
+                          • <strong>FPB:</strong> Ambil faktor prima yang <strong>sama saja</strong>, pilih <strong>pangkat terkecil</strong>.
+                        </blockquote>
+                        <h2>Contoh Soal</h2>
+                        <p>Tentukan KPK dan FPB dari $12$ dan $18$.</p>
+                        $$12 = 2^2 \\times 3, \\qquad 18 = 2 \\times 3^2$$
+                        <details>
+                          <summary>Buka Pembahasan Langkah demi Langkah</summary>
+                          <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                            <p>• $\\text{KPK}(12, 18) = 2^2 \\times 3^2 = 4 \\times 9 = 36$.</p>
+                            <p>• $\\text{FPB}(12, 18) = 2 \\times 3 = 6$.</p>
+                          </div>
+                        </details>
+                      `
+                    },
+                    {
+                      id: "sd4-kpk-2",
+                      title: "Latihan Soal Cerita Jadwal Lampu & Paket Bingkisan",
+                      type: "Latihan",
+                      duration: "6 mnt",
+                      bodyHtml: `
+                        <p>Dua lampu hias menyala berkedip. Lampu merah menyala setiap $6$ detik dan lampu kuning setiap $8$ detik. Jika pukul $19.00$ menyala bersama, kapan menyala bersama lagi?</p>
+                        <details>
+                          <summary>Cek Kunci &amp; Pembahasan</summary>
+                          <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                            <p>Kata kunci <em>"menyala bersama lagi"</em> menandakan kita mencari <strong>KPK</strong> dari $6$ dan $8$:</p>
+                            $$6 = 2 \\times 3, \\quad 8 = 2^3 \\implies \\text{KPK} = 2^3 \\times 3 = 24\\text{ detik}$$
+                            <p>Jadi keduanya menyala bersama lagi pada pukul <strong>19.00.24</strong>.</p>
+                          </div>
+                        </details>
+                      `
+                    }
+                  ]
+                },
+                {
+                  id: "sd4-pecahan",
+                  name: "Pecahan",
+                  lessons: [
+                    {
+                      id: "sd4-pecahan-1",
+                      title: "Konsep Dasar: Penjumlahan Pecahan Beda Penyebut",
+                      type: "Konsep",
+                      duration: "4 mnt",
+                      bodyHtml: `
+                        <p>Bayangkan kamu memakan $\\frac{1}{2}$ potong pizza dan temanmu memberi $\\frac{1}{4}$ potong pizza lagi. Agar bisa dijumlahkan, ukuran potongannya (<strong>penyebut</strong>) harus disamakan dulu!</p>
+                        <blockquote>
+                          $$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$$
+                        </blockquote>
+                        <h2>Contoh Hitung Cepat</h2>
+                        <p>Hitung $\\frac{2}{3} + \\frac{1}{4}$:</p>
+                        $$\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$$
+                        <details>
+                          <summary>Coba Soal Mini: Berapa hasil $\\frac{3}{5} + \\frac{1}{2}$?</summary>
+                          <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                            <p>Samakan penyebut ke $10$: $\\frac{6}{10} + \\frac{5}{10} = \\frac{11}{10} = 1\\frac{1}{10}$.</p>
+                          </div>
+                        </details>
+                      `
+                    },
+                    {
+                      id: "sd4-pecahan-quiz",
+                      title: "Uji Cepat Pecahan & Hitung Dasar (Timer)",
+                      type: "Kuis",
+                      duration: "10 mnt",
+                      goToQuiz: true
+                    }
+                  ]
+                },
+                {
+                  id: "sd4-bangun",
+                  name: "Segitiga dan Jajargenjang",
+                  lessons: [
+                    {
+                      id: "sd4-bangun-1",
+                      title: "Kenapa Luas Segitiga = Setengah Alas × Tinggi?",
+                      type: "Konsep",
+                      duration: "4 mnt",
+                      bodyHtml: `
+                        <p>Jika sebuah persegi panjang dipotong diagonal tepat dari sudut ke sudut, terbentuk <strong>2 segitiga yang sama persis</strong>. Itulah kenapa rumus luas segitiga selalu memakai $\\frac{1}{2}$!</p>
+                        <blockquote>$$L_{\\triangle} = \\frac{1}{2} \\times a \\times t$$</blockquote>
+                        <details>
+                          <summary>Latihan Cepat: Alas 12 cm, Tinggi 7 cm</summary>
+                          <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                            <p>$L = \\frac{1}{2} \\times 12 \\times 7 = 6 \\times 7 = 42\\text{ cm}^2$.</p>
+                          </div>
+                        </details>
+                      `
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "sd-5",
+              name: "Kelas 5",
+              children: [
+                {
+                  id: "sd5-skala",
+                  name: "Perbandingan & Skala Peta",
+                  lessons: [
+                    {
+                      id: "sd5-skala-1",
+                      title: "Segitiga Ajaib JP, JS, dan Skala",
+                      type: "Konsep",
+                      duration: "5 mnt",
+                      bodyHtml: `
+                        <p>Ingat hubungan tiga besaran peta: <strong>Jarak Peta ($JP$)</strong>, <strong>Jarak Sebenarnya ($JS$)</strong>, dan <strong>Skala ($S$)</strong>.</p>
+                        <blockquote>$$S = \\frac{JP}{JS}, \\qquad JP = S \\times JS, \\qquad JS = \\frac{JP}{S}$$</blockquote>
+                        <p>Selalu samakan satuan ke sentimeter ($1\\text{ km} = 100.000\\text{ cm}$) sebelum membagi ya!</p>
+                      `
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "sd-6",
+              name: "Kelas 6",
+              children: [
+                {
+                  id: "sd6-lingkaran",
+                  name: "Lingkaran & Bangun Ruang",
+                  lessons: [
+                    {
+                      id: "sd6-lingkaran-1",
+                      title: "Kapan Pakai π = 22/7 vs 3,14?",
+                      type: "Konsep",
+                      duration: "4 mnt",
+                      bodyHtml: `
+                        <p>Gunakan $\\pi = \\frac{22}{7}$ jika jari-jari ($r$) atau diameter ($d$) merupakan <strong>kelipatan 7</strong> ($7, 14, 21, 28, \\dots$). Selain itu gunakan $\\pi = 3{,}14$.</p>
+                        <blockquote>$$K = 2\\pi r = \\pi d, \\qquad L = \\pi r^2$$</blockquote>
+                      `
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "smp",
+          name: "SMP",
+          desc: "Kelas 7 – 9 · Aljabar, Pythagoras & Persamaan Kuadrat",
+          children: [
+            {
+              id: "smp-7",
+              name: "Kelas 7",
+              children: [
+                {
+                  id: "smp7-aljabar",
+                  name: "Bentuk Aljabar & PLSV",
+                  lessons: [
+                    {
+                      id: "smp7-aljabar-1",
+                      title: "Memahami Variabel, Koefisien & Suku Sejenis",
+                      type: "Konsep",
+                      duration: "5 mnt",
+                      bodyHtml: `
+                        <p>Dalam Aljabar, huruf seperti $x$ atau $y$ hanyalah <strong>kotak kosong</strong> yang menyimpan angka. Kamu hanya boleh menjumlahkan <em>suku sejenis</em> (apel ditambah apel, bukan apel ditambah jeruk).</p>
+                        <blockquote>$$3x + 2y + 5x - y = (3+5)x + (2-1)y = 8x + y$$</blockquote>
+                        <details>
+                          <summary>Uji Pemahaman: Sederhanakan $4(x - 2) + 3x$</summary>
+                          <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                            <p>$4x - 8 + 3x = 7x - 8$.</p>
+                          </div>
+                        </details>
+                      `
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "smp-8",
+              name: "Kelas 8",
+              children: [
+                {
+                  id: "smp8-pytha",
+                  name: "Teorema Pythagoras",
+                  lessons: [
+                    {
+                      id: "smp8-pytha-1",
+                      title: "Membuktikan a² + b² = c² & Tripel Pythagoras",
+                      type: "Konsep",
+                      duration: "6 mnt",
+                      bodyHtml: `
+                        <p>Pada segitiga siku-siku, kuadrat sisi terpanjang (hipotenusa $c$) selalu sama dengan jumlah kuadrat kedua sisi siku-sikunya.</p>
+                        <blockquote>$$a^2 + b^2 = c^2$$</blockquote>
+                        <p>Hafalkan tripel dasar $(3,4,5)$, $(5,12,13)$, $(7,24,25)$, dan $(8,15,17)$ agar hitunganmu 3× lebih cepat!</p>
+                      `
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "smp-9",
+              name: "Kelas 9",
+              children: [
+                {
+                  id: "smp9-kuadrat",
+                  name: "Persamaan & Fungsi Kuadrat",
+                  lessons: [
+                    {
+                      id: "smp9-kuadrat-1",
+                      title: "Pemfaktoran Cepat & Rumus ABC",
+                      type: "Konsep",
+                      duration: "6 mnt",
+                      bodyHtml: `
+                        <p>Untuk mencari akar dari $ax^2 + bx + c = 0$, cari dua bilangan yang jika dikali hasilnya $a \\cdot c$ dan jika dijumlah hasilnya $b$, atau gunakan rumus ABC:</p>
+                        <blockquote>$$x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$</blockquote>
+                      `
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "sma",
+          name: "SMA",
+          desc: "Kelas 10 – 12 · Eksponen, Logaritma, Fungsi & Peluang",
+          children: [
+            {
+              id: "sma-10",
+              name: "Kelas 10",
+              children: [
+                {
+                  id: "sma10-eksponen",
+                  name: "Eksponen & Logaritma",
+                  lessons: [
+                    {
+                      id: "sma10-eks-1",
+                      title: "Jembatan Ajaib Eksponen ke Logaritma",
+                      type: "Konsep",
+                      duration: "6 mnt",
+                      bodyHtml: `
+                        <p>Logaritma sebenarnya hanyalah <strong>cara lain menanyakan pangkat</strong>. Jika $2^3 = 8$, maka \${}^{2}\\log 8 = 3$ (dibaca: 2 pangkat berapa supaya hasilnya 8?).</p>
+                        <blockquote>$$a^c = b \\iff {}^{a}\\log b = c$$</blockquote>
+                      `
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "sma-11",
+              name: "Kelas 11",
+              children: [
+                {
+                  id: "sma11-fungsi",
+                  name: "Fungsi Komposisi & Invers",
+                  lessons: [
+                    {
+                      id: "sma11-f-1",
+                      title: "Visualisasi Mesin Fungsi (f ∘ g)(x)",
+                      type: "Konsep",
+                      duration: "6 mnt",
+                      bodyHtml: `
+                        <p>Bayangkan $(f \\circ g)(x)$ seperti dua mesin pabrik berurutan: angka $x$ masuk dulu ke mesin belakang $g$, lalu hasilnya langsung diproses oleh mesin depan $f$.</p>
+                        <blockquote>$$(f \\circ g)(x) = f(g(x))$$</blockquote>
+                      `
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "tka",
+          name: "Persiapan TKA",
+          desc: "Penalaran Matematika, Strategi 90 Detik & Simulasi Timer",
+          children: [
+            {
+              id: "tka-paket",
+              name: "Paket Penalaran TKA",
+              lessons: [
+                {
+                  id: "tka-strat-1",
+                  title: "Strategi Membaca Soal Cerita TKA dalam 20 Detik",
+                  type: "Konsep",
+                  duration: "4 mnt",
+                  bodyHtml: `
+                    <p>Soal TKA sering terlihat panjang, padahal inti pertanyaannya selalu ada di <strong>kalimat terakhir</strong>. Biasakan baca kalimat terakhir dulu agar matamu langsung tahu data mana yang relevan!</p>
+                    <blockquote><strong>3 Langkah:</strong> Baca pertanyaan → Lingkari angka penting → Eliminasi opsi yang tidak masuk akal.</blockquote>
+                  `
+                },
+                {
+                  id: "tka-sim-1",
+                  title: "Mulai Simulasi Tryout Mini TKA (5 Soal · 10 Menit)",
+                  type: "Kuis",
+                  duration: "10 mnt",
+                  goToQuiz: true
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         B1b. INTERACTIVE QUIZ QUESTIONS (ZONA BEBAS IKLAN!)
+         ------------------------------------------------------------------- */
+      const QUIZ_QUESTIONS = [
+        {
+          q: "Sederhanakan bentuk aljabar berikut: $3(2x - 4) + 5x + 7 = \\dots$",
+          options: ["$11x - 5$", "$11x + 5$", "$11x - 19$", "$6x - 5$"],
+          correct: 0,
+          explain: "Kalikan $3$ ke dalam kurung: $3(2x - 4) = 6x - 12$. Lalu jumlahkan suku sejenis: $(6x + 5x) + (-12 + 7) = 11x - 5$."
+        },
+        {
+          q: "Jika $4x - 9 = 15$, maka nilai $2x + 1$ adalah $\\dots$",
+          options: ["$6$", "$12$", "$13$", "$15$"],
+          correct: 2,
+          explain: "Dari $4x - 9 = 15 \\implies 4x = 24 \\implies x = 6$. Maka $2x + 1 = 2(6) + 1 = 13$."
+        },
+        {
+          q: "Tangga sepanjang $10\\text{ m}$ bersandar pada dinding dengan jarak kaki tangga ke dinding $6\\text{ m}$. Tinggi dinding yang dicapai ujung tangga adalah $\\dots$",
+          options: ["$4\\text{ m}$", "$7\\text{ m}$", "$8\\text{ m}$", "$9\\text{ m}$"],
+          correct: 2,
+          explain: "Menggunakan Teorema Pythagoras: $t = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ m}$ (tripel $6, 8, 10$)."
+        },
+        {
+          q: "Nilai dari ${}^{2}\\log 32 + {}^{3}\\log 9$ adalah $\\dots$",
+          options: ["$5$", "$7$", "$8$", "$10$"],
+          correct: 1,
+          explain: "Karena $2^5 = 32$ dan $3^2 = 9$, maka ${}^{2}\\log 32 + {}^{3}\\log 9 = 5 + 2 = 7$."
+        },
+        {
+          q: "Diketahui barisan aritmatika $3, 7, 11, 15, \\dots$. Suku ke-10 ($U_{10}$) dari barisan tersebut adalah $\\dots$",
+          options: ["$35$", "$39$", "$41$", "$43$"],
+          correct: 1,
+          explain: "Diketahui $a = 3$ dan beda $b = 4$. Maka $U_{10} = a + 9b = 3 + 9(4) = 3 + 36 = 39$."
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         B2. MULTI-CLASS HOMEWORK (PR) DATA + PEMBAHASAN GURU
+         ------------------------------------------------------------------- */
+      const PR_LIST = [
+        {
+          id: "pr-7a-1",
+          kelas: "Kelas 7",
+          status: "aktif",
+          labelBlogger: "PR, PR-Kelas-7",
+          title: "PR #04 — Operasi Bentuk Aljabar & PLSV",
+          deadline: "Besok · 21.00 WIB",
+          discussedDate: "Menunggu dibahas di kelas",
+          urgent: true,
+          mode: "Kuis Interaktif",
+          hasQuiz: true,
+          summary: "Kerjakan 5 soal pilihan ganda interaktif langsung di HP. Nilai otomatis muncul beserta pembahasannya.",
+          instructionsHtml: `
+            <p>Halo anak-anak <strong>Kelas 7</strong>! Tugas minggu ini adalah mengecek pemahaman kalian pada bab <strong>Aljabar &amp; PLSV</strong>.</p>
+            <blockquote>
+              <strong>Ketentuan Pengumpulan:</strong> Kerjakan kuis interaktif di bawah ini maksimal 2 kali percobaan, lalu screenshot halaman skor akhir dan kirim ke grup kelas.
+            </blockquote>
+            <h2>Kisi-Kisi Singkat</h2>
+            <p>Pastikan kalian sudah memahami sifat distributif $a(b + c) = ab + ac$ dan cara memindahkan konstanta pada persamaan $ax + b = c$.</p>
+          `,
+          solutionHtml: `
+            <p>Berikut pembahasan resmi dari Guru untuk <strong>PR #04 Kelas 7</strong>. Cocokkan dengan langkah coretanmu di buku ya!</p>
+            <h2>Nomor 1 · Menyederhanakan Aljabar</h2>
+            <p>Soal: Sederhanakan bentuk $3(2x - 4) + 5x + 7$.</p>
+            <blockquote>
+              <strong>Langkah Penyelesaian:</strong>
+              $$3(2x - 4) + 5x + 7 = 6x - 12 + 5x + 7 = 11x - 5$$
+            </blockquote>
+            <h2>Nomor 2 · Persamaan Linear Satu Variabel</h2>
+            <p>Soal: Tentukan nilai $x$ dari $4x - 9 = 15$.</p>
+            <p>Tambahkan $9$ di kedua ruas sehingga $4x = 24$, lalu bagi kedua ruas dengan $4$: <strong>$x = 6$</strong>.</p>
+            <details open>
+              <summary>Catatan Guru · Kesalahan Paling Sering di Kelas</summary>
+              <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                <p>Banyak siswa lupa mengalikan tanda negatif saat membuka kurung seperti $-2(x - 3) = -2x + 6$ (bukan $-2x - 6$). Teliti tanda ya!</p>
+              </div>
+            </details>
+          `
+        },
+        {
+          id: "pr-8b-1",
+          kelas: "Kelas 8",
+          status: "dibahas",
+          labelBlogger: "PR, PR-Kelas-8, PR-Dibahas",
+          title: "PR #03 — Penerapan Teorema Pythagoras",
+          deadline: "Sudah dikumpulkan",
+          discussedDate: "Dibahas · 30 Des 2026",
+          urgent: false,
+          mode: "Tugas Buku Tulis",
+          hasQuiz: false,
+          summary: "3 soal cerita segitiga siku-siku (tangga tembok & lintasan kapal). Pembahasan resmi guru sudah dibuka!",
+          instructionsHtml: `
+            <p>Kerjakan soal berikut di <strong>buku latihan Matematika</strong> dengan langkah rapi, dikumpulkan saat jam pelajaran.</p>
+            <h2>Daftar Soal</h2>
+            <p><strong>1.</strong> Sebuah tangga panjangnya $10\\text{ m}$ disandarkan pada tembok. Jika jarak kaki tangga ke tembok $6\\text{ m}$, berapa tinggi tembok yang dicapai ujung tangga?</p>
+            <p><strong>2.</strong> Kapal berlayar ke utara sejauh $12\\text{ km}$, lalu belok ke timur sejauh $5\\text{ km}$. Tentukan jarak terpendek kapal dari titik awal!</p>
+          `,
+          solutionHtml: `
+            <p>PR ini sudah selesai kita bahas di kelas. Simpan pembahasan ini untuk persiapan Ulangan Harian &amp; UTS ya!</p>
+            <h2>Pembahasan Soal No. 1 (Tangga &amp; Tembok)</h2>
+            <p>Tangga adalah sisi miring ($c = 10\\text{ m}$) dan jarak ke tembok adalah alas ($a = 6\\text{ m}$).</p>
+            <blockquote>
+              $$t = \\sqrt{c^2 - a^2} = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ m}$$
+            </blockquote>
+            <h2>Pembahasan Soal No. 2 (Lintasan Kapal)</h2>
+            <p>Arah utara dan timur membentuk sudut siku-siku $90^\\circ$, sehingga jarak terpendek adalah sisi miring:</p>
+            $$d = \\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13\\text{ km}$$
+            <details open>
+              <summary>Trik Cepat dari Guru (Tripel Pythagoras)</summary>
+              <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                <p>Hafalkan 4 tripel dasar: $(3,4,5)$, $(5,12,13)$, $(7,24,25)$, dan $(8,15,17)$ beserta kelipatannya seperti $(6,8,10)$!</p>
+              </div>
+            </details>
+          `
+        },
+        {
+          id: "pr-10-1",
+          kelas: "Kelas 10",
+          status: "aktif",
+          labelBlogger: "PR, PR-Kelas-10",
+          title: "PR #05 — Eksponen, Logaritma & Barisan",
+          deadline: "Sabtu · 23.59 WIB",
+          discussedDate: "Dibuka setelah deadline",
+          urgent: true,
+          mode: "Kuis Interaktif",
+          hasQuiz: true,
+          summary: "Latihan evaluasi cepat persiapan ulangan harian Bab Eksponen & Barisan Aritmatika.",
+          instructionsHtml: `
+            <p>Tugas wajib untuk seluruh siswa <strong>Kelas 10</strong> sebagai pemanasan sebelum Ulangan Harian pekan depan.</p>
+            <blockquote>
+              <strong>Target KKM:</strong> Minimal skor <strong>80</strong>. Jika masih di bawah 80, pelajari pembahasannya lalu ulangi lagi!
+            </blockquote>
+            <h2>Rumus Pengingat</h2>
+            <p>Ingat hubungan $a^c = b \\iff {}^{a}\\log b = c$ serta rumus suku ke-$n$ barisan aritmatika $U_n = a + (n-1)b$.</p>
+          `,
+          solutionHtml: `
+            <h2>Pembahasan Inti PR #05 Kelas 10</h2>
+            <p><strong>1. Sifat Logaritma:</strong> \${}^{2}\\log 32 + {}^{3}\\log 9 = {}^{2}\\log 2^5 + {}^{3}\\log 3^2 = 5 + 2 = 7$.</p>
+            <p><strong>2. Barisan Aritmatika:</strong> Untuk barisan $3, 7, 11, 15, \\dots$, diketahui $a = 3$ dan $b = 4$, maka:</p>
+            <blockquote>$$U_{10} = 3 + (10 - 1)\\cdot 4 = 3 + 36 = 39$$</blockquote>
+            <p><strong>Catatan Guru:</strong> Jangan tertukar antara rumus suku ke-$n$ ($U_n$) dengan jumlah $n$ suku pertama ($S_n$).</p>
+          `
+        },
+        {
+          id: "pr-11-1",
+          kelas: "Kelas 11",
+          status: "dibahas",
+          labelBlogger: "PR, PR-Kelas-11, PR-Dibahas",
+          title: "PR #02 — Fungsi Komposisi & Persiapan TKA",
+          deadline: "Sudah dikumpulkan",
+          discussedDate: "Dibahas · 28 Des 2026",
+          urgent: false,
+          mode: "Tugas + Pembahasan",
+          hasQuiz: false,
+          summary: "2 soal penalaran HOTS fungsi komposisi $(f \\circ g)(x)$ — pembahasan lengkap dari guru sudah tersedia.",
+          instructionsHtml: `
+            <p>Kerjakan soal penalaran berikut untuk melatih ketelitian substitusi fungsi:</p>
+            <p><strong>1.</strong> Diketahui $f(x) = 2x - 3$ dan $g(x) = x^2 + 4$. Tentukan rumus $(f \\circ g)(x)$ dan nilai $(f \\circ g)(-2)$.</p>
+            <p><strong>2.</strong> Jika $(f \\circ g)(x) = 6x + 5$ dan $f(x) = 2x - 1$, tentukan fungsi $g(x)$!</p>
+          `,
+          solutionHtml: `
+            <p>Berikut kunci &amp; pembahasan langkah demi langkah <strong>PR #02 Kelas 11</strong>:</p>
+            <h2>Nomor 1 · Mencari $(f \\circ g)(x)$</h2>
+            <p>Substitusikan seluruh $g(x)$ ke dalam variabel $x$ milik $f(x)$:</p>
+            <blockquote>
+              $$(f \\circ g)(x) = f(g(x)) = 2(x^2 + 4) - 3 = 2x^2 + 5$$
+              <p style="margin:6px 0 0;">Untuk $x = -2$: $(f \\circ g)(-2) = 2(-2)^2 + 5 = 8 + 5 = 13$.</p>
+            </blockquote>
+            <h2>Nomor 2 · Mencari Fungsi Bagian Dalam $g(x)$</h2>
+            <p>Karena $f(g(x)) = 2g(x) - 1 = 6x + 5$, maka:</p>
+            $$2g(x) = 6x + 6 \\implies g(x) = 3x + 3$$
+            <details open>
+              <summary>Catatan Guru untuk Persiapan TKA</summary>
+              <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                <p>Di soal TKA, selalu cek apakah yang ditanya fungsi <strong>luar</strong> ($f$) atau fungsi <strong>dalam</strong> ($g$). Kalau ditanya fungsi dalam, langsung substitusi saja seperti No. 2—jauh lebih cepat tanpa perlu invers!</p>
+              </div>
+            </details>
+          `
+        },
+        {
+          id: "pr-7a-old",
+          kelas: "Kelas 7",
+          status: "dibahas",
+          labelBlogger: "PR, PR-Kelas-7, PR-Dibahas",
+          title: "PR #03 — Bilangan Bulat & Pecahan Campuran",
+          deadline: "Sudah dikumpulkan",
+          discussedDate: "Dibahas · 22 Des 2026",
+          urgent: false,
+          mode: "Tugas Buku Tulis",
+          hasQuiz: false,
+          summary: "Operasi hitung campuran bilangan negatif dan pecahan. Cocok buat review sebelum penilaian tengah semester.",
+          instructionsHtml: `
+            <p><strong>1.</strong> Hitung hasil dari $-12 + 4 \\times (-3) - (-10)$.</p>
+            <p><strong>2.</strong> Tentukan hasil paling sederhana dari $\\frac{3}{4} + \\frac{5}{6} - \\frac{1}{2}$.</p>
+          `,
+          solutionHtml: `
+            <h2>Nomor 1 · Urutan Operasi Hitung</h2>
+            <p>Dahulukan perkalian $4 \\times (-3) = -12$, lalu ubah $-(-10)$ menjadi $+10$:</p>
+            <blockquote>$$-12 + (-12) + 10 = -24 + 10 = -14$$</blockquote>
+            <h2>Nomor 2 · Menyamakan Penyebut dengan KPK</h2>
+            <p>KPK dari $4, 6,$ dan $2$ adalah $12$:</p>
+            $$\\frac{9}{12} + \\frac{10}{12} - \\frac{6}{12} = \\frac{13}{12} = 1\\frac{1}{12}$$
+          `
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         B2b. RUMUS SAKU (CHEAT SHEET CEPAT DI TAB PEMBAHASAN)
+         ------------------------------------------------------------------- */
+      const FORMULA_SHEETS = [
+        { jenjang: "SMP", title: "Teorema Pythagoras & Tripel", formula: "a^2 + b^2 = c^2", note: "Tripel cepat: (3,4,5), (5,12,13), (7,24,25), (8,15,17)." },
+        { jenjang: "SMP", title: "Rumus ABC Persamaan Kuadrat", formula: "x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}", note: "Diskriminan $D = b^2 - 4ac$ menentukan jumlah akar real." },
+        { jenjang: "SMA", title: "Barisan & Deret Aritmatika", formula: "U_n = a + (n-1)b, \\quad S_n = \\frac{n}{2}(a + U_n)", note: "$a$ = suku pertama, $b$ = beda tetap antar suku." },
+        { jenjang: "SMA", title: "Sifat Dasar Logaritma", formula: "{}^{a}\\log(b\\cdot c) = {}^{a}\\log b + {}^{a}\\log c", note: "Ingat syarat basis $a > 0, a \\neq 1$ dan numerus $b, c > 0$." },
+        { jenjang: "SD", title: "Hubungan KPK & FPB", formula: "\\text{KPK}(a,b) \\times \\text{FPB}(a,b) = a \\times b", note: "Sangat cepat untuk mengecek jawaban soal cerita jadwal & pembagian." }
+      ];
+
+      /* -------------------------------------------------------------------
+         B3. EDITORIAL SVG THUMBNAIL GENERATOR + SEO-FRIENDLY BLOG POSTS
+         ------------------------------------------------------------------- */
+      function makeBlogThumb(variant) {
+        if (variant === "tips") {
+          return `
+            <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="tg1" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e1b4b"/>
+                  <stop offset="55%" stop-color="#312e81"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#tg1)"/>
+              <circle cx="520" cy="70" r="120" fill="#facc15" opacity="0.16"/>
+              <circle cx="110" cy="310" r="130" fill="#14b8a6" opacity="0.2"/>
+              <g opacity="0.12" stroke="#ffffff" stroke-width="1.5">
+                <path d="M0 90H640M0 180H640M0 270H640M160 0V360M320 0V360M480 0V360"/>
+              </g>
+              <rect x="64" y="96" width="230" height="168" rx="22" fill="rgba(255,255,255,0.09)" stroke="rgba(250,204,21,0.45)" stroke-width="2"/>
+              <text x="90" y="152" fill="#facc15" font-family="Georgia,serif" font-size="38" font-weight="700">L = ½ a·t</text>
+              <rect x="90" y="176" width="160" height="10" rx="5" fill="rgba(255,255,255,0.35)"/>
+              <rect x="90" y="198" width="120" height="10" rx="5" fill="rgba(255,255,255,0.22)"/>
+              <rect x="90" y="222" width="94" height="22" rx="11" fill="#facc15"/>
+              <text x="137" y="237" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="800">PAHAM KONSEP</text>
+              <circle cx="468" cy="166" r="62" fill="#facc15" opacity="0.2"/>
+              <circle cx="468" cy="166" r="44" fill="#facc15"/>
+              <path d="M452 214h32v14a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8v-14Z" fill="#fde047"/>
+              <path d="M455 164l10 10 19-20" stroke="#141416" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="355" y="110" fill="#fde047" font-family="Georgia,serif" font-size="30" opacity="0.8">∑</text>
+              <text x="550" y="255" fill="#5eead4" font-family="Georgia,serif" font-size="34" opacity="0.85">π</text>
+            </svg>`;
+        }
+        if (variant === "tka") {
+          return `
+            <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="tg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#18181b"/>
+                  <stop offset="50%" stop-color="#3b0764"/>
+                  <stop offset="100%" stop-color="#9a3412"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#tg2)"/>
+              <circle cx="530" cy="280" r="145" fill="#f97316" opacity="0.22"/>
+              <circle cx="140" cy="70" r="110" fill="#a855f7" opacity="0.24"/>
+              <path d="M70 290 Q 210 60, 350 220 T 580 95" stroke="#facc15" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="212" cy="166" r="9" fill="#facc15" stroke="#18181b" stroke-width="3"/>
+              <circle cx="468" cy="186" r="9" fill="#38bdf8" stroke="#18181b" stroke-width="3"/>
+              <rect x="358" y="88" width="218" height="148" rx="22" fill="rgba(18,18,22,0.72)" stroke="rgba(250,204,21,0.5)" stroke-width="2"/>
+              <text x="384" y="132" fill="#facc15" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="800">STRATEGI 90 DETIK</text>
+              <text x="384" y="176" fill="#ffffff" font-family="Plus Jakarta Sans,sans-serif" font-size="36" font-weight="800">TKA 2026</text>
+              <rect x="384" y="196" width="150" height="10" rx="5" fill="#a855f7"/>
+              <text x="86" y="142" fill="#ffffff" opacity="0.7" font-family="Georgia,serif" font-size="30">f(x) = ax² + bx + c</text>
+            </svg>`;
+        }
+        if (variant === "update") {
+          return `
+            <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="tg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#064e3b"/>
+                  <stop offset="55%" stop-color="#0f766e"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="360" fill="url(#tg3)"/>
+              <circle cx="510" cy="95" r="120" fill="#facc15" opacity="0.18"/>
+              <rect x="145" y="56" width="350" height="248" rx="24" fill="rgba(15,23,42,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+              <rect x="255" y="40" width="130" height="32" rx="16" fill="#facc15"/>
+              <text x="320" y="61" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="800">INFO KELAS</text>
+              <circle cx="195" cy="126" r="15" fill="#22c55e"/>
+              <path d="M189 126l4 4 8-9" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="226" y="118" width="220" height="16" rx="8" fill="rgba(255,255,255,0.82)"/>
+              <circle cx="195" cy="184" r="15" fill="#facc15"/>
+              <rect x="226" y="176" width="180" height="16" rx="8" fill="rgba(255,255,255,0.55)"/>
+              <circle cx="195" cy="242" r="15" fill="#38bdf8"/>
+              <rect x="226" y="234" width="200" height="16" rx="8" fill="rgba(255,255,255,0.4)"/>
+            </svg>`;
+        }
+        return `
+          <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tg4" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#172554"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#tg4)"/>
+            <polygon points="320,66 470,280 170,280" fill="rgba(250,204,21,0.16)" stroke="#facc15" stroke-width="4"/>
+            <text x="320" y="218" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="40" font-weight="700">a² + b² = c²</text>
+          </svg>`;
+      }
+
+      const BLOG_POSTS = [
+        {
+          id: "blog-1",
+          category: "Tips Belajar",
+          thumb: "tips",
+          date: "31 Des 2026",
+          readTime: "4 mnt baca",
+          author: "Guru Saku Math",
+          title: "Cara Belajar Matematika Anti-Blank Saat Ujian: Pahami Konsep, Bukan Hafalan",
+          excerpt: "Sering lupa rumus pas duduk di ruang ujian? Ini 3 langkah sederhana agar pemahaman matematika nempel sampai lulus.",
+          tags: ["Tips Belajar", "Konsep", "Ujian"],
+          relatedFolder: ["sd", "sd-4"],
+          bodyHtml: `
+            <p>Pernah merasa sudah menghafal belasan rumus semalaman, tapi begitu melihat soal ujian yang sedikit diubah ceritanya langsung <em>blank</em>? Tenang, kamu tidak sendirian—masalahnya bukan di otakmu, tapi di <strong>strategi belajarnya</strong>.</p>
+            <blockquote>
+              <strong>Inti Utama:</strong> Hafalan punya tanggal kedaluwarsa, sedangkan pemahaman konsep bertahan seumur hidup dan kebal terhadap soal variasi.
+            </blockquote>
+            <h2>1. Selalu Tanya "Kenapa Rumusnya Begitu?"</h2>
+            <p>Misalnya saat belajar luas segitiga $L = \\frac{1}{2} \\times a \\times t$. Kalau kamu tahu segitiga adalah <strong>setengah dari persegi panjang</strong>, kamu tidak akan pernah tertukar lagi antara rumus luas dan keliling.</p>
+            <h2>2. Gunakan Metode "Tutup Pembahasan Dulu"</h2>
+            <p>Membaca kunci jawaban secara langsung memberi <em>ilusi paham</em>. Coba coret-coret dulu minimal 3 menit sebelum mengintip langkah penyelesaian. Di Saku Math, semua pembahasan sengaja dibuat sistem buka-tutup agar otakmu aktif berpikir.</p>
+            <h2>3. Rutin 15 Menit Lebih Baik daripada SKS 3 Jam</h2>
+            <p>Otak menyusun memori jangka panjang lewat pengulangan ringan. Cukup buka 1 folder materi atau cek 1 pembahasan PR setiap sore agar pemahamanmu terus terjaga.</p>
+            <h2>Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
+            <details>
+              <summary>Apakah rumus cepat tidak boleh dipakai sama sekali?</summary>
+              <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                <p>Boleh banget! Tapi pakai rumus cepat <strong>setelah</strong> paham asal-usul konsep dasarnya, supaya kamu tahu kapan rumus cepat itu berlaku dan kapan tidak berlaku.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Berapa soal minimal yang ideal dikerjakan per hari?</summary>
+              <div style="padding-top:8px;margin-top:6px;border-top:1px dashed var(--border);">
+                <p>Cukup 3–5 soal dengan tingkat kesulitan bertahap (mudah, sedang, dan 1 soal cerita penalaran).</p>
+              </div>
+            </details>
+          `
+        },
+        {
+          id: "blog-2",
+          category: "Info TKA",
+          thumb: "tka",
+          date: "29 Des 2026",
+          readTime: "5 mnt baca",
+          author: "Guru Saku Math",
+          title: "Panduan Lengkap Kisi-Kisi TKA Matematika Terbaru & Strategi Bagi Waktu",
+          excerpt: "Pahami bobot materi Aljabar, Geometri, dan Peluang yang paling sering keluar di soal penalaran TKA beserta trik manajemen waktunya.",
+          tags: ["TKA", "Kisi-Kisi", "SMA"],
+          relatedFolder: ["tka"],
+          bodyHtml: `
+            <p>Tes Kemampuan Akademik (<strong>TKA</strong>) Matematika tidak lagi sekadar menguji hitungan panjang, melainkan kemampuan <strong>memodelkan masalah nyata</strong> ke dalam bentuk matematika.</p>
+            <h2>3 Topik Prioritas yang Wajib Dikuasai</h2>
+            <p><strong>1. Aljabar &amp; Fungsi:</strong> Persamaan linear, fungsi kuadrat, barisan deret, dan komposisi fungsi.</p>
+            <p><strong>2. Geometri &amp; Pengukuran:</strong> Pythagoras, perbandingan segitiga, bangun ruang, dan sudut.</p>
+            <p><strong>3. Statistika &amp; Peluang:</strong> Membaca tabel/grafik, rata-rata gabungan, dan kaidah pencacahan.</p>
+            <blockquote>
+              <strong>Aturan 90 Detik:</strong> Jika dalam 90 detik belum menemukan ide awal pada satu soal TKA, tandai dan lompat dulu ke soal berikutnya agar waktumu tidak habis di satu nomor.
+            </blockquote>
+            <h2>Latihan Langsung di Saku Math</h2>
+            <p>Kamu bisa langsung melatih kecepatanmu melalui folder <strong>Persiapan TKA</strong> atau mempelajari ulang pembahasan PR di tab <strong>Bahas</strong>.</p>
+          `
+        },
+        {
+          id: "blog-3",
+          category: "Update Kelas",
+          thumb: "update",
+          date: "27 Des 2026",
+          readTime: "2 mnt baca",
+          author: "Guru Saku Math",
+          title: "Jadwal Pengumpulan PR Semester Baru & Lokasi Pembahasan Resmi Guru",
+          excerpt: "Info penting untuk Kelas 7, 8, 10, dan 11: PR yang sudah selesai dibahas kini otomatis pindah ke tab Bahas agar daftar PR tetap bersih.",
+          tags: ["Pengumuman", "PR", "Update"],
+          relatedFolder: ["smp"],
+          bodyHtml: `
+            <p>Selamat menyambut semester baru! Mulai minggu ini, seluruh daftar PR Matematika dipusatkan di tab <strong>PR</strong>, dan setiap PR yang sudah selesai dibahas di kelas akan dipindahkan pembahasannya ke tab <strong>Bahas</strong>.</p>
+            <h2>Cara Mengecek PR &amp; Pembahasan Kelasmu</h2>
+            <p>1. Ketuk ikon <strong>PR</strong> di bawah, lalu pilih filter kelasmu untuk melihat tugas yang masih aktif.</p>
+            <p>2. Setelah PR selesai dibahas di kelas, ketuk tab <strong>Bahas</strong> untuk membuka pembahasan lengkap langkah per langkah kapan saja menjelang ujian.</p>
+            <blockquote>
+              <strong>Tips:</strong> Gunakan tombol <strong>Simpan (Bookmark)</strong> di pojok kanan atas untuk menyimpan pembahasan soal tersulit agar gampang ditemukan malam sebelum ulangan!
+            </blockquote>
+          `
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+         C. STATE & LOCALSTORAGE
+         ------------------------------------------------------------------- */
+      const STORE_KEY = "sakumath_demo_state_v5";
+      const defaultAdVisibility = { home: true, postTop: true, postBottom: true, infeed: true };
+      const defaultState = {
+        theme: "dark",
+        doneIds: ["sd4-pecahan-1"],
+        donePrIds: [],
+        hideDiscussedPr: true,
+        discussedPrIds: ["pr-8b-1", "pr-11-1", "pr-7a-old"],
+        adVisibility: Object.assign({}, defaultAdVisibility),
+        bookmarks: [
+          { id: "sd4-pecahan-1", title: "Konsep Dasar: Penjumlahan Pecahan", pathLabel: "SD › Kelas 4 › Pecahan", type: "lesson", navPath: ["sd", "sd-4", "sd4-pecahan"] },
+          { id: "blog-1", title: "Cara Belajar Matematika Anti-Blank Saat Ujian", pathLabel: "Blog › Tips Belajar", type: "blog" }
+        ],
+        quizBest: null,
+        quizAttempts: 0,
+        lastRead: { id: "sd4-kpk-1", title: "Konsep Dasar: KPK & FPB", navPath: ["sd", "sd-4", "sd4-kpk"] }
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          const parsed = raw ? JSON.parse(raw) : null;
+          const merged = parsed && typeof parsed === "object"
+            ? Object.assign({}, defaultState, parsed)
+            : Object.assign({}, defaultState);
+          merged.adVisibility = Object.assign({}, defaultAdVisibility, merged.adVisibility || {});
+          return merged;
+        } catch (e) {
+          return Object.assign({}, defaultState, { adVisibility: Object.assign({}, defaultAdVisibility) });
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let currentTab = "home";
+      let folderPath = ["sd", "sd-4"];
+      let folderAnimDir = "anim-slide-right";
+      let activeLesson = null;
+      let activePr = null;
+      let activePrSubTab = "soal";
+      let activeBlogPost = null;
+      let selectedPrClass = "Semua";
+      let selectedSolClass = "Semua";
+      let activeSolSubTab = "pr";
+      let selectedBlogCat = "Semua";
+      let activeJourneyStep = 0;
+
+      function isPrDiscussed(pr) {
+        return state.discussedPrIds.includes(pr.id);
+      }
+
+      let quizState = { phase: "start", index: 0, answers: [], mode: "exam", seconds: 600, timer: null, title: "Tryout Mini TKA Matematika", linkedPrId: null, returnTab: "home" };
+
+      /* -------------------------------------------------------------------
+         D. HELPER UTILITIES
+         ------------------------------------------------------------------- */
+      const viewRoot = document.getElementById("view-root");
+      const btnHeaderBack = document.getElementById("btn-header-back");
+      const hdrBmBadge = document.getElementById("hdr-bm-badge");
+      const navPrBadge = document.getElementById("nav-pr-badge");
+      const navSolBadge = document.getElementById("nav-sol-badge");
+      const appShell = document.getElementById("app-shell");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2300);
+      }
+
+      function renderMath(el) {
+        if (!el || typeof window.renderMathInElement !== "function") return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+
+      function updateAdSwitcherUI() {
+        const anyOn = Object.values(state.adVisibility).some(Boolean);
+        const btn = document.getElementById("sw-ads");
+        if (btn) {
+          btn.classList.toggle("is-active", anyOn);
+          btn.textContent = anyOn ? "Slot Iklan: ON" : "Slot Iklan: OFF";
+        }
+      }
+
+      function renderAdSlot(slotKey) {
+        if (!state.adVisibility || !state.adVisibility[slotKey]) return "";
+        const meta = AD_SLOTS_META[slotKey];
+        if (!meta) return "";
+        return `
+          <aside class="ad-slot" data-ad-slot="${slotKey}" aria-label="Slot Iklan ${meta.name}">
+            <div class="ad-slot-label">Iklan · Slot AdSense</div>
+            <div class="ad-slot-box ${meta.cls}">
+              <span class="ad-widget-chip">Widget Blogger: ${meta.widgetId}</span>
+              <div class="text-xs font-extrabold" style="color:var(--text-main);">${meta.name}</div>
+              <div class="text-[10px]" style="color:var(--text-muted);">${meta.size}</div>
+              <button class="ad-slot-hide-btn" data-manage-ads="1" type="button">Atur / Sembunyikan di Tata Letak ›</button>
+            </div>
+          </aside>
+        `;
+      }
+
+      function bindAdManageButtons(scope) {
+        (scope || viewRoot).querySelectorAll("[data-manage-ads]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openAdLayoutSheet();
+          });
+        });
+      }
+
+      function refreshCurrentViewPreserveScroll() {
+        if (currentTab === "home") renderHome(true);
+        else if (currentTab === "blog") {
+          if (activeBlogPost) openBlogPost(activeBlogPost, true);
+          else renderBlog();
+        } else if (currentTab === "pr") {
+          if (activePr) renderPRDetail(activePr, activePrSubTab, true);
+          else renderPR();
+        } else if (currentTab === "pembahasan") {
+          if (activePr) renderPRDetail(activePr, activePrSubTab, true);
+          else renderPembahasan();
+        }
+      }
+
+      function openAdLayoutSheet() {
+        const keys = Object.keys(AD_SLOTS_META);
+        const activeCount = keys.filter(k => state.adVisibility[k]).length;
+        const allOn = activeCount === keys.length;
+
+        openSheet("Simulasi Tata Letak AdSense", `
+          <div class="rounded-2xl p-3.5 mb-3" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);">
+            <div class="text-[11px] font-extrabold mb-1" style="color:var(--zen-gold);">Simulasi Widget Tata Letak Blogger</div>
+            <p class="text-[11px] leading-relaxed m-0" style="color:var(--text-sub);">
+              Di Blogger nanti, cukup klik ikon pensil pada widget <strong>HTML10–HTML13</strong> lalu matikan <em>"Tampilkan widget ini"</em>. Slot otomatis <strong>hilang 0px</strong> tanpa ruang bolong!
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl mb-3" style="background:var(--bg-card);border:1px solid var(--border);">
+            <div>
+              <div class="text-xs font-extrabold">Semua Slot Iklan (${activeCount}/${keys.length} aktif)</div>
+              <div class="text-[11px]" style="color:var(--text-muted);">Matikan semua saat belum daftar AdSense</div>
+            </div>
+            <button id="ad-toggle-all" class="zen-switch ${allOn ? "is-on" : ""}" type="button" aria-label="Toggle semua slot iklan"></button>
+          </div>
+
+          <div class="flex flex-col gap-2 mb-3">
+            ${keys.map(k => {
+              const m = AD_SLOTS_META[k];
+              const isOn = !!state.adVisibility[k];
+              return `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl" style="background:var(--bg-card);border:1px solid ${isOn ? "var(--zen-gold-border)" : "var(--border)"};">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="ad-widget-chip">${m.widgetId}</span>
+                      <strong class="text-xs truncate">${m.name}</strong>
+                    </div>
+                    <div class="text-[10px]" style="color:var(--text-muted);">${m.desc}</div>
+                  </div>
+                  <button data-ad-toggle="${k}" class="zen-switch ${isOn ? "is-on" : ""}" type="button" aria-label="Toggle ${m.name}"></button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="rounded-xl p-3 text-[11px]" style="background:var(--accent-green-soft);border:1px solid rgba(34,197,94,0.3);color:var(--text-main);">
+            <strong>🛡️ Zona Bebas Iklan:</strong> Layar Kuis/Tryout aktif, Header, &amp; Bottom Nav sengaja <strong>tidak diberi iklan</strong> untuk menjaga fokus siswa &amp; mencegah pelanggaran klik tak sengaja AdSense.
+          </div>
+        `);
+
+        document.getElementById("ad-toggle-all").addEventListener("click", () => {
+          const next = !allOn;
+          keys.forEach(k => { state.adVisibility[k] = next; });
+          saveState();
+          updateAdSwitcherUI();
+          refreshCurrentViewPreserveScroll();
+          openAdLayoutSheet();
+          showToast(next ? "Semua slot AdSense ditampilkan" : "Semua slot AdSense disembunyikan (0px)");
+        });
+
+        sheetBody.querySelectorAll("[data-ad-toggle]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const k = btn.dataset.adToggle;
+            state.adVisibility[k] = !state.adVisibility[k];
+            saveState();
+            updateAdSwitcherUI();
+            refreshCurrentViewPreserveScroll();
+            openAdLayoutSheet();
+            showToast(`${AD_SLOTS_META[k].widgetId} ${state.adVisibility[k] ? "ditampilkan" : "disembunyikan"}`);
+          });
+        });
+      }
+
+      function updateNavBadge() {
+        const bmCount = state.bookmarks.length;
+        hdrBmBadge.textContent = bmCount > 9 ? "9+" : String(bmCount);
+        hdrBmBadge.classList.toggle("is-show", bmCount > 0);
+
+        const activePrCount = PR_LIST.filter(p => !isPrDiscussed(p) && !state.donePrIds.includes(p.id)).length;
+        navPrBadge.textContent = activePrCount > 9 ? "9+" : String(activePrCount);
+        navPrBadge.classList.toggle("is-show", activePrCount > 0);
+
+        const solCount = PR_LIST.filter(p => isPrDiscussed(p)).length;
+        navSolBadge.textContent = solCount > 9 ? "9+" : String(solCount);
+        navSolBadge.classList.toggle("is-show", solCount > 0);
+      }
+
+      function setActiveNav(tab) {
+        document.querySelectorAll(".bnav-btn").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.nav === tab);
+        });
+      }
+
+      function findNodeByPath(pathArr) {
+        let level = CURRICULUM;
+        const trail = [];
+        for (const id of pathArr) {
+          const found = level.find(n => n.id === id);
+          if (!found) break;
+          trail.push(found);
+          level = found.children || [];
+        }
+        return { trail, items: level };
+      }
+
+      function flattenAllLessons() {
+        const res = [];
+        function walk(nodes, pathIds, pathNames) {
+          for (const n of nodes) {
+            const pIds = pathIds.concat(n.id);
+            const pNames = pathNames.concat(n.name);
+            if (n.lessons) {
+              for (const l of n.lessons) {
+                res.push({ lesson: l, pathIds: pIds, pathLabel: pNames.join(" › ") });
+              }
+            }
+            if (n.children) walk(n.children, pIds, pNames);
+          }
+        }
+        walk(CURRICULUM, [], []);
+        return res;
+      }
+
+      /* -------------------------------------------------------------------
+         E. CONFETTI CANVAS ENGINE (FOR QUIZ VICTORY CELEBRATION)
+         ------------------------------------------------------------------- */
+      function fireConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#facc15", "#8b5cf6", "#14b8a6", "#f97316", "#38bdf8", "#f472b6"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 80,
+          y: canvas.height * 0.42,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() * -14) - 4,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        }));
+
+        let frames = 0;
+        function tick() {
+          frames++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.36;
+            p.rot += p.vrot;
+            p.alpha -= 0.0085;
+            if (p.alpha > 0 && p.y < canvas.height + 20) {
+              alive = true;
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, p.alpha);
+              ctx.translate(p.x, p.y);
+              ctx.rotate((p.rot * Math.PI) / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+              ctx.restore();
+            }
+          }
+          if (alive && frames < 180) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* -------------------------------------------------------------------
+         F. SHEET & THEME TOGGLE
+         ------------------------------------------------------------------- */
+      const sheetBackdrop = document.getElementById("sheet-backdrop");
+      const bottomSheet = document.getElementById("bottom-sheet");
+      const sheetTitle = document.getElementById("sheet-title");
+      const sheetBody = document.getElementById("sheet-body");
+
+      function openSheet(title, html) {
+        sheetTitle.textContent = title;
+        sheetBody.innerHTML = html;
+        sheetBackdrop.classList.add("is-open");
+        bottomSheet.classList.add("is-open");
+      }
+      function closeAllOverlays() {
+        sheetBackdrop.classList.remove("is-open");
+        bottomSheet.classList.remove("is-open");
+      }
+
+      document.getElementById("btn-sheet-close").addEventListener("click", closeAllOverlays);
+      sheetBackdrop.addEventListener("click", closeAllOverlays);
+
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        const btn = document.getElementById("btn-theme-toggle");
+        btn.innerHTML = t === "dark"
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        saveState();
+      }
+      document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+        showToast(state.theme === "dark" ? "Mode Gelap Zenius aktif" : "Mode Terang Soft aktif");
+      });
+
+      /* Desktop preview switcher */
+      const swMobile = document.getElementById("sw-mobile");
+      const swTablet = document.getElementById("sw-tablet");
+      const swAds = document.getElementById("sw-ads");
+      swMobile.addEventListener("click", () => {
+        appShell.classList.remove("mode-tablet");
+        swMobile.classList.add("is-active");
+        swTablet.classList.remove("is-active");
+      });
+      swTablet.addEventListener("click", () => {
+        appShell.classList.add("mode-tablet");
+        swTablet.classList.add("is-active");
+        swMobile.classList.remove("is-active");
+      });
+      swAds.addEventListener("click", () => openAdLayoutSheet());
+
+      /* -------------------------------------------------------------------
+         G. SCROLL REVEAL & COUNT-UP HELPERS
+         ------------------------------------------------------------------- */
+      function initReveals(forceShowAll = false) {
+        const els = viewRoot.querySelectorAll(".reveal");
+        if (forceShowAll || !("IntersectionObserver" in window)) {
+          els.forEach(el => {
+            el.classList.add("is-in");
+            el.querySelectorAll("[data-count]").forEach(numEl => {
+              numEl.textContent = (numEl.dataset.count || "0") + (numEl.dataset.suffix || "");
+            });
+          });
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              en.target.classList.add("is-in");
+              en.target.querySelectorAll("[data-count]").forEach(numEl => {
+                if (numEl.dataset.counted) return;
+                numEl.dataset.counted = "1";
+                const target = parseInt(numEl.dataset.count, 10);
+                const suffix = numEl.dataset.suffix || "";
+                let cur = 0;
+                const step = Math.max(1, Math.ceil(target / 34));
+                const iv = setInterval(() => {
+                  cur += step;
+                  if (cur >= target) { cur = target; clearInterval(iv); }
+                  numEl.textContent = cur + suffix;
+                }, 26);
+              });
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        els.forEach(el => io.observe(el));
+      }
+
+      /* -------------------------------------------------------------------
+         H. VIEW 1: ANIMATED LANDING PAGE (ZENIUS.NET VIBES + SLOT HTML10)
+         ------------------------------------------------------------------- */
+      const JOURNEY_STEPS = [
+        { num: 1, label: "Pilih Jenjang", title: "Pilih jenjang & kelasmu", desc: "Mulai dari SD, SMP, SMA, hingga persiapan TKA. Semua tersusun rapi seperti folder di aplikasi." },
+        { num: 2, label: "Buka Folder", title: "Masuk ke bab yang mau dipelajari", desc: "Struktur folder kuning minimalis bikin fokus — tanpa tumpukan artikel yang membingungkan." },
+        { num: 3, label: "Pahami Konsep", title: "Pelajari akar konsepnya", desc: "Penjelasan santai, rumus KaTeX tajam, dan pembahasan buka-tutup agar otak aktif berpikir dulu." },
+        { num: 4, label: "Cek PR & Bahas", title: "Kerjakan PR & pelajari pembahasannya", desc: "Semua PR aktif terpisah rapi per kelas, dan setelah dibahas guru otomatis pindah ke arsip Bahas." },
+        { num: 5, label: "Simulasi TKA", title: "Latihan ber-timer sebelum ujian!", desc: "Rasakan tekanan waktu asli, cek pembahasan lengkap langkah demi langkah, dan ulangi sampai paham." }
+      ];
+
+      let wordRotatorTimer = null;
+
+      function stopQuizTimer() {
+        if (quizState.timer) { clearInterval(quizState.timer); quizState.timer = null; }
+      }
+
+      function renderHome(skipAnimReset = false) {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        btnHeaderBack.classList.add("hidden");
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+        const step = JOURNEY_STEPS[activeJourneyStep];
+        const activePrs = PR_LIST.filter(p => !isPrDiscussed(p));
+        const discussedPrs = PR_LIST.filter(p => isPrDiscussed(p));
+        const homeAdHtml = renderAdSlot("home");
+
+        const marqueeItems1 = ["Aljabar", "Pecahan", "KPK & FPB", "Fungsi Kuadrat", "Pythagoras", "Trigonometri", "Statistika", "Peluang"];
+        const marqueeItems2 = ["TKA SMA", "Penalaran Matematika", "Barisan & Deret", "Eksponen", "Logaritma", "Geometri", "Bilangan Bulat", "Info Belajar"];
+
+        const buildMarquee = (items) =>
+          items.concat(items).map(t => `<span class="topic-pill" data-quick-search="${t}"><span style="color:var(--zen-gold)">●</span>${t}</span>`).join("");
+
+        viewRoot.innerHTML = `
+          <!-- 1. HERO LANDING SECTION -->
+          <section class="relative overflow-hidden px-4 pt-6 pb-7" style="border-bottom:1px solid var(--border-soft);">
+            <div style="position:absolute;top:-50px;left:-40px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle, rgba(250,204,21,0.28), transparent 70%);animation:orbPulse 6s ease-in-out infinite;pointer-events:none;"></div>
+            <div style="position:absolute;bottom:-60px;right:-40px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle, rgba(139,92,246,0.26), transparent 70%);animation:orbPulse 7.5s ease-in-out infinite 1s;pointer-events:none;"></div>
+
+            <span class="math-glyph g1">∑</span>
+            <span class="math-glyph g2">π</span>
+            <span class="math-glyph g3">√x</span>
+            <span class="math-glyph g4">Δ</span>
+            <span class="math-glyph g5">∫</span>
+
+            <div class="relative z-10 text-center">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);color:var(--zen-gold);">
+                <span class="pulse-dot"></span>
+                Gratis · SD, SMP, SMA &amp; TKA
+              </div>
+
+              <h1 class="text-3xl font-extrabold leading-tight tracking-tight m-0 mb-3" style="letter-spacing:-0.03em;">
+                Belajar yang ngasah<br/>
+                cara kamu <span id="hero-word" class="rotating-word">mikir</span>
+              </h1>
+
+              <p class="text-sm leading-relaxed m-0 mb-5 mx-auto" style="color:var(--text-sub);max-width:390px;">
+                Dari konsep dasar, PR kelas, pembahasan guru, sampai persiapan <strong>TKA</strong>. Semua tersusun rapi dalam folder interaktif — ringan di HP &amp; ramah SEO.
+              </p>
+
+              <div class="flex items-center justify-center gap-2.5 flex-wrap">
+                <button id="cta-open-folders" class="btn-zen px-5 py-3 text-sm" type="button">
+                  Lihat Semua Folder
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </button>
+                <button id="cta-open-pr" class="btn-outline-zen px-4 py-3 text-sm" type="button">
+                  Cek PR Kelas (${activePrs.length})
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. PINNED PR AKTIF -->
+          <section class="px-4 pt-5 reveal">
+            <div class="rounded-2xl p-4 flex items-center justify-between gap-3" style="background:var(--zen-gold-soft);border:1.5px solid var(--zen-gold-border);">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="pulse-dot"></span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color:var(--zen-gold);">PR Aktif · ${activePrs.length} Belum Dibahas</span>
+                </div>
+                <div class="text-sm font-extrabold leading-snug mb-0.5">${activePrs.length ? activePrs.map(p => p.kelas).join(" & ") : "Semua PR sudah dibahas!"}</div>
+                <div class="text-xs" style="color:var(--text-sub);">${discussedPrs.length} pembahasan PR lama tersedia di tab Bahas</div>
+              </div>
+              <button id="btn-open-pr" class="btn-zen px-3.5 py-2 text-xs flex-shrink-0" type="button">Buka PR ›</button>
+            </div>
+          </section>
+
+          <!-- 3. SHORTCUTS -->
+          <section class="px-4 pt-6 reveal">
+            <h2 class="text-base font-extrabold m-0 mb-3">Mau belajar apa hari ini?</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <button data-goto-tab="pr" class="text-left rounded-2xl p-3.5 cursor-pointer transition-transform hover:-translate-y-0.5" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);" type="button">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-orange-soft);color:var(--accent-orange);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+                  </span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--zen-gold);color:#141416;">${activePrs.length} AKTIF</span>
+                </div>
+                <div class="text-sm font-extrabold">Daftar PR</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">Filter per kelas</div>
+              </button>
+
+              <button data-goto-tab="pembahasan" class="text-left rounded-2xl p-3.5 cursor-pointer transition-transform hover:-translate-y-0.5" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);" type="button">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-green-soft);color:var(--accent-green);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--accent-green-soft);color:var(--accent-green);">${discussedPrs.length} RILIS</span>
+                </div>
+                <div class="text-sm font-extrabold">Pembahasan PR</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">Kunci guru &amp; rumus</div>
+              </button>
+
+              <button data-goto-folder="sd,sd-4" class="text-left rounded-2xl p-3.5 cursor-pointer transition-transform hover:-translate-y-0.5" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);" type="button">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--zen-gold-soft);color:var(--zen-gold);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+                  </span>
+                </div>
+                <div class="text-sm font-extrabold">Folder Materi</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">SD · SMP · SMA</div>
+              </button>
+
+              <button id="btn-home-tryout" class="text-left rounded-2xl p-3.5 cursor-pointer transition-transform hover:-translate-y-0.5" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);" type="button">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-purple-soft);color:var(--accent-purple);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+                  </span>
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--accent-purple-soft);color:var(--accent-purple);">TKA</span>
+                </div>
+                <div class="text-sm font-extrabold">Latihan Timer</div>
+                <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">Simulasi skor asli</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4. INFINITE ANIMATED TOPIC MARQUEE -->
+          <section class="pt-6 pb-2 reveal">
+            <div class="marquee-wrap mb-2.5">
+              <div class="marquee-track">${buildMarquee(marqueeItems1)}</div>
+            </div>
+            <div class="marquee-wrap">
+              <div class="marquee-track reverse">${buildMarquee(marqueeItems2)}</div>
+            </div>
+          </section>
+
+          <!-- 5. EKSPLOR FOLDER -->
+          <section class="pt-6 reveal">
+            <div class="flex items-center justify-between px-4 mb-2">
+              <h2 class="text-base font-extrabold m-0">Eksplor semua materi</h2>
+              <button data-goto-tab="folders" class="text-xs font-extrabold border-0 bg-transparent cursor-pointer" style="color:var(--zen-gold);" type="button">Buka semua ›</button>
+            </div>
+            <div class="folder-list" style="border-top:1px solid var(--border-soft);">
+              ${CURRICULUM.map((cat, idx) => `
+                <button class="folder-row anim-stagger" style="animation-delay:${idx * 55}ms;" data-goto-folder="${cat.id}" type="button">
+                  <span class="folder-icon-wrap">${FOLDER_SVG}</span>
+                  <span class="flex-1 min-w-0">
+                    <span class="block text-[15px] font-bold">${cat.name}</span>
+                    <span class="block text-xs" style="color:var(--text-muted);">${cat.desc}</span>
+                  </span>
+                  ${CHEVRON_SVG}
+                </button>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 6. INTERACTIVE 5 STEPS -->
+          <section class="px-4 pt-7 reveal">
+            <h2 class="text-base font-extrabold m-0 mb-1">Cara mulainya gampang banget!</h2>
+            <p class="text-xs m-0 mb-3.5" style="color:var(--text-muted);">Ketuk nomor langkah di bawah untuk melihat alur belajar di Saku Math.</p>
+            <div class="rounded-2xl p-4" style="background:var(--bg-card);border:1px solid var(--border);">
+              <div class="grid grid-cols-5 gap-1.5 mb-4">
+                ${JOURNEY_STEPS.map((s, i) => `
+                  <button data-step="${i}" class="py-2 rounded-xl text-xs font-extrabold border-0 cursor-pointer transition-all"
+                    style="${i === activeJourneyStep ? "background:var(--zen-gold);color:#141416;" : "background:var(--bg-app);color:var(--text-muted);"}"
+                    type="button">${s.num}</button>
+                `).join("")}
+              </div>
+              <div id="journey-panel" style="animation:fadeSlideUp 0.25s ease both;">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);">Step ${step.num} · ${step.label}</span>
+                <h3 class="text-base font-extrabold m-0 mt-2 mb-1">${step.title}</h3>
+                <p class="text-xs leading-relaxed m-0" style="color:var(--text-sub);">${step.desc}</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. STATS COUNTER -->
+          <section class="px-4 pt-7 reveal">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="rounded-2xl p-3.5 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-xl font-extrabold" style="color:var(--zen-gold);" data-count="120" data-suffix="+">0</div>
+                <div class="text-[11px] font-semibold mt-0.5" style="color:var(--text-muted);">Modul Konsep</div>
+              </div>
+              <div class="rounded-2xl p-3.5 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-xl font-extrabold" style="color:var(--accent-teal);" data-count="500" data-suffix="+">0</div>
+                <div class="text-[11px] font-semibold mt-0.5" style="color:var(--text-muted);">Bank Soal</div>
+              </div>
+              <div class="rounded-2xl p-3.5 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-xl font-extrabold" style="color:var(--accent-purple);" data-count="100" data-suffix="%">0</div>
+                <div class="text-[11px] font-semibold mt-0.5" style="color:var(--text-muted);">Gratis &amp; SEO</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7A. SLOT ADSENSE BERANDA TENGAH (WIDGET BLOGGER: HTML10) -->
+          ${homeAdHtml ? `<section class="px-4 pt-3 reveal">${homeAdHtml}</section>` : ""}
+
+          <!-- 7B. ARTIKEL & INFO TERBARU -->
+          <section class="px-4 pt-7 reveal">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-extrabold m-0">Blog, Info &amp; Tips Terbaru</h2>
+              <button data-goto-tab="blog" class="text-xs font-extrabold border-0 bg-transparent cursor-pointer" style="color:var(--zen-gold);" type="button">Semua artikel ›</button>
+            </div>
+            <div class="flex flex-col gap-3.5">
+              ${BLOG_POSTS.map(post => `
+                <article data-open-blog="${post.id}" class="rounded-2xl overflow-hidden cursor-pointer transition-transform hover:-translate-y-0.5" style="background:var(--bg-card);border:1px solid var(--border);">
+                  <div class="p-2.5 pb-0">
+                    <div class="blog-thumb-wrap">
+                      ${makeBlogThumb(post.thumb)}
+                      <span class="blog-thumb-badge">${post.category}</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="text-[11px] mb-1" style="color:var(--text-muted);">${post.date} · ${post.readTime}</div>
+                    <h3 class="text-sm font-extrabold leading-snug m-0 mb-1">${post.title}</h3>
+                    <p class="text-xs leading-relaxed m-0" style="color:var(--text-sub);">${post.excerpt}</p>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 8. FOOTER NOTE -->
+          <footer class="px-4 pt-8 pb-4 text-center text-xs reveal" style="color:var(--text-muted);">
+            <div class="font-extrabold text-sm mb-1" style="color:var(--text-main);">saku<span style="color:var(--zen-gold);">math</span></div>
+            <p class="m-0 mb-3">Demo Interaktif UI/UX sebelum implementasi ke template Blogger v3 + GitHub jsDelivr.</p>
+            <button id="btn-footer-ads" class="btn-outline-zen px-3.5 py-1.5 text-[11px]" type="button">
+              🎛️ Simulasi Tata Letak Slot AdSense
+            </button>
+          </footer>
+        `;
+
+        // Rotating hero words
+        const words = ["mikir", "bernalar", "jago TKA", "paham konsep"];
+        let wi = 0;
+        wordRotatorTimer = setInterval(() => {
+          const el = document.getElementById("hero-word");
+          if (!el) return;
+          wi = (wi + 1) % words.length;
+          el.style.animation = "none";
+          void el.offsetWidth;
+          el.textContent = words[wi];
+          el.style.animation = "wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both";
+        }, 2500);
+
+        // Wire Home events
+        document.getElementById("cta-open-folders").addEventListener("click", () => {
+          folderPath = ["sd", "sd-4"];
+          folderAnimDir = "anim-slide-right";
+          navigate("folders");
+        });
+        document.getElementById("cta-open-pr").addEventListener("click", () => navigate("pr"));
+        document.getElementById("btn-home-tryout").addEventListener("click", () => {
+          launchQuiz("Tryout Mini TKA Matematika", null, "home");
+        });
+        document.getElementById("btn-open-pr").addEventListener("click", () => navigate("pr"));
+        document.getElementById("btn-footer-ads").addEventListener("click", () => openAdLayoutSheet());
+
+        bindAdManageButtons(viewRoot);
+
+        viewRoot.querySelectorAll("[data-open-blog]").forEach(card => {
+          card.addEventListener("click", () => {
+            const p = BLOG_POSTS.find(x => x.id === card.dataset.openBlog);
+            if (p) openBlogPost(p);
+          });
+        });
+
+        viewRoot.querySelectorAll("[data-goto-folder]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            folderPath = btn.dataset.gotoFolder.split(",");
+            folderAnimDir = "anim-slide-right";
+            navigate("folders");
+          });
+        });
+        viewRoot.querySelectorAll("[data-goto-tab]").forEach(btn => {
+          btn.addEventListener("click", () => navigate(btn.dataset.gotoTab));
+        });
+        viewRoot.querySelectorAll("[data-quick-search]").forEach(el => {
+          el.addEventListener("click", () => openSearchSheet(el.dataset.quickSearch));
+        });
+        viewRoot.querySelectorAll("[data-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeJourneyStep = parseInt(btn.dataset.step, 10);
+            const s = JOURNEY_STEPS[activeJourneyStep];
+            viewRoot.querySelectorAll("[data-step]").forEach((b, i) => {
+              b.style.background = i === activeJourneyStep ? "var(--zen-gold)" : "var(--bg-app)";
+              b.style.color = i === activeJourneyStep ? "#141416" : "var(--text-muted)";
+            });
+            const panel = document.getElementById("journey-panel");
+            panel.style.animation = "none";
+            void panel.offsetWidth;
+            panel.innerHTML = `
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);">Step ${s.num} · ${s.label}</span>
+              <h3 class="text-base font-extrabold m-0 mt-2 mb-1">${s.title}</h3>
+              <p class="text-xs leading-relaxed m-0" style="color:var(--text-sub);">${s.desc}</p>
+            `;
+            panel.style.animation = "fadeSlideUp 0.25s ease both";
+          });
+        });
+
+        initReveals(skipAnimReset);
+      }
+
+      /* -------------------------------------------------------------------
+         I. VIEW 2: ZENIUS FOLDER EXPLORER
+         ------------------------------------------------------------------- */
+      function renderFolders() {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+        btnHeaderBack.classList.remove("hidden");
+
+        const { trail, items } = findNodeByPath(folderPath);
+        const currentNode = trail[trail.length - 1] || null;
+        const isLessonList = currentNode && Array.isArray(currentNode.lessons);
+
+        let pillsHtml = "";
+        if (trail.length === 0) {
+          pillsHtml = `<span class="crumb-pill is-active">Semua Jenjang</span>`;
+        } else {
+          trail.forEach((node, idx) => {
+            const isLast = idx === trail.length - 1;
+            const hasSiblings = (idx === 0 ? CURRICULUM : (trail[idx - 1].children || [])).length > 1;
+            const showCaret = hasSiblings && (!isLessonList || !isLast);
+            pillsHtml += `
+              <button class="crumb-pill ${isLast && isLessonList ? "is-active" : ""}" data-crumb-idx="${idx}" type="button">
+                <span>${node.name}</span>
+                ${showCaret ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 9 6 6 6-6"/></svg>` : ""}
+              </button>
+            `;
+          });
+          if (!isLessonList) {
+            pillsHtml += `<span class="crumb-pill is-active">Matematika</span>`;
+          }
+        }
+
+        let bodyHtml = "";
+        if (isLessonList) {
+          const doneInChapter = currentNode.lessons.filter(l => state.doneIds.includes(l.id)).length;
+          const pct = Math.round((doneInChapter / currentNode.lessons.length) * 100);
+          bodyHtml = `
+            <div class="px-4 pt-4 pb-2 ${folderAnimDir}">
+              <div class="rounded-2xl p-4 mb-4" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);">Bab · ${currentNode.lessons.length} Modul</span>
+                  <span class="text-xs font-bold" style="color:var(--accent-green);">${doneInChapter}/${currentNode.lessons.length} Selesai</span>
+                </div>
+                <h2 class="text-lg font-extrabold m-0 mb-2">${currentNode.name}</h2>
+                <div class="w-full h-2 rounded-full overflow-hidden" style="background:var(--bg-app);">
+                  <div class="h-full rounded-full" style="width:${pct}%;background:var(--zen-gold);transition:width 0.35s ease;"></div>
+                </div>
+              </div>
+
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2.5" style="color:var(--text-muted);">Daftar Pembahasan</div>
+              <div class="flex flex-col gap-2.5 pb-6">
+                ${currentNode.lessons.map((ep, idx) => {
+                  const isDone = state.doneIds.includes(ep.id);
+                  return `
+                    <button class="lesson-ep-row anim-stagger" style="animation-delay:${idx * 65}ms;" data-open-ep="${ep.id}" type="button">
+                      <span class="ep-num">${String(idx + 1).padStart(2, "0")}</span>
+                      <span class="flex-1 min-w-0">
+                        <span class="block text-sm font-extrabold leading-snug mb-0.5">${ep.title}</span>
+                        <span class="inline-flex items-center gap-2 text-[11px]" style="color:var(--text-muted);">
+                          <span style="color:${ep.type === "Kuis" ? "var(--accent-orange)" : "var(--zen-gold)"};font-weight:700;">${ep.type}</span>
+                          <span>· ${ep.duration}</span>
+                        </span>
+                      </span>
+                      <span class="ep-play-btn ${isDone ? "is-done" : ""}">
+                        ${isDone
+                          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>`
+                          : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`}
+                      </span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div class="folder-list ${folderAnimDir}">
+              ${items.map((item, idx) => {
+                let subInfo = item.desc || "";
+                if (!subInfo && item.lessons) subInfo = `${item.lessons.length} modul pembahasan`;
+                if (!subInfo && item.children) subInfo = `${item.children.length} bab`;
+                return `
+                  <button class="folder-row anim-stagger" style="animation-delay:${idx * 45}ms;" data-folder-id="${item.id}" type="button">
+                    <span class="folder-icon-wrap">${FOLDER_SVG}</span>
+                    <span class="flex-1 min-w-0">
+                      <span class="block text-[15px] font-bold leading-snug">${item.name}</span>
+                      ${subInfo ? `<span class="block text-xs mt-0.5" style="color:var(--text-muted);">${subInfo}</span>` : ""}
+                    </span>
+                    ${CHEVRON_SVG}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="px-4 py-6 text-center">
+              <div class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-muted);">
+                Ketuk <strong>pill di atas</strong> untuk lompat cepat antar Jenjang / Kelas
+              </div>
+            </div>
+          `;
+        }
+
+        viewRoot.innerHTML = `
+          <div class="zen-pill-bar no-scrollbar">${pillsHtml}</div>
+          ${bodyHtml}
+        `;
+
+        viewRoot.querySelectorAll("[data-folder-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            folderAnimDir = "anim-slide-right";
+            folderPath = folderPath.concat(btn.dataset.folderId);
+            renderFolders();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          });
+        });
+
+        viewRoot.querySelectorAll("[data-crumb-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.crumbIdx, 10);
+            const siblings = idx === 0 ? CURRICULUM : (trail[idx - 1].children || []);
+            const currentId = trail[idx].id;
+            const listHtml = `
+              <div class="flex flex-col gap-2">
+                <button class="folder-row rounded-xl" style="border:1px solid var(--border-soft);" data-jump-root="1" type="button">
+                  <span class="folder-icon-wrap">${FOLDER_SVG}</span>
+                  <span class="flex-1 text-sm font-bold">Lihat Semua Jenjang</span>
+                  ${CHEVRON_SVG}
+                </button>
+                ${siblings.map(s => `
+                  <button class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-left border cursor-pointer"
+                    style="background:${s.id === currentId ? "var(--zen-gold-soft)" : "var(--bg-card)"};border-color:${s.id === currentId ? "var(--zen-gold)" : "var(--border)"};color:var(--text-main);"
+                    data-pick-sibling="${s.id}" type="button">
+                    <span class="text-sm font-bold">${s.name}</span>
+                    ${s.id === currentId ? `<span class="text-xs font-extrabold" style="color:var(--zen-gold);">Aktif</span>` : ""}
+                  </button>
+                `).join("")}
+              </div>
+            `;
+            openSheet(idx === 0 ? "Pilih Jenjang" : "Pilih Kelas / Topik", listHtml);
+
+            sheetBody.querySelectorAll("[data-jump-root]").forEach(b => {
+              b.addEventListener("click", () => {
+                closeAllOverlays();
+                folderAnimDir = "anim-slide-left";
+                folderPath = [];
+                renderFolders();
+              });
+            });
+            sheetBody.querySelectorAll("[data-pick-sibling]").forEach(b => {
+              b.addEventListener("click", () => {
+                closeAllOverlays();
+                folderAnimDir = "anim-slide-right";
+                folderPath = folderPath.slice(0, idx).concat(b.dataset.pickSibling);
+                renderFolders();
+              });
+            });
+          });
+        });
+
+        viewRoot.querySelectorAll("[data-open-ep]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ep = currentNode.lessons.find(l => l.id === btn.dataset.openEp);
+            if (!ep) return;
+            if (ep.goToQuiz) {
+              launchQuiz(`Latihan: ${currentNode.name}`, null, "folders");
+            } else {
+              activeLesson = { lesson: ep, pathIds: folderPath.slice(), pathLabel: trail.map(t => t.name).join(" › ") };
+              renderLessonPlayer();
+            }
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         J. LESSON PLAYER
+         ------------------------------------------------------------------- */
+      function renderLessonPlayer() {
+        if (!activeLesson) return;
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        btnHeaderBack.classList.remove("hidden");
+
+        const ep = activeLesson.lesson;
+        const isDone = state.doneIds.includes(ep.id);
+        const isBm = state.bookmarks.some(b => b.id === ep.id);
+
+        state.lastRead = { id: ep.id, title: ep.title, navPath: activeLesson.pathIds };
+        saveState();
+
+        viewRoot.innerHTML = `
+          <div class="px-4 pt-4 pb-8 anim-slide-right">
+            <div class="text-[11px] font-bold mb-1.5" style="color:var(--zen-gold);">${activeLesson.pathLabel}</div>
+            <h1 class="text-2xl font-extrabold leading-tight m-0 mb-2">${ep.title}</h1>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs" style="color:var(--text-muted);">${ep.type} · ${ep.duration}</span>
+              <button id="btn-lesson-bm" class="btn-outline-zen px-3 py-1.5 text-xs" style="${isBm ? "border-color:var(--zen-gold);background:var(--zen-gold-soft);color:var(--zen-gold);" : ""}" type="button">
+                ${isBm ? "★ Tersimpan" : "☆ Simpan"}
+              </button>
+            </div>
+
+            <article class="lesson-prose rounded-2xl p-4 mb-5" style="background:var(--bg-card);border:1px solid var(--border);">
+              ${ep.bodyHtml}
+            </article>
+
+            <button id="btn-lesson-done" class="${isDone ? "btn-outline-zen" : "btn-zen"} w-full py-3.5 text-sm" type="button">
+              ${isDone ? "✓ Modul Sudah Selesai Dipelajari" : "Tandai Selesai Dipelajari ✓"}
+            </button>
+          </div>
+        `;
+        renderMath(viewRoot);
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        document.getElementById("btn-lesson-bm").addEventListener("click", () => {
+          const exists = state.bookmarks.some(b => b.id === ep.id);
+          if (exists) {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== ep.id);
+            showToast("Dihapus dari Bookmark");
+          } else {
+            state.bookmarks.unshift({ id: ep.id, title: ep.title, pathLabel: activeLesson.pathLabel, type: "lesson", navPath: activeLesson.pathIds });
+            showToast("Disimpan ke Bookmark!");
+          }
+          saveState();
+          updateNavBadge();
+          renderLessonPlayer();
+        });
+
+        document.getElementById("btn-lesson-done").addEventListener("click", () => {
+          if (!state.doneIds.includes(ep.id)) {
+            state.doneIds.push(ep.id);
+            saveState();
+            showToast("Mantap! Modul ditandai selesai ✓");
+          } else {
+            state.doneIds = state.doneIds.filter(id => id !== ep.id);
+            saveState();
+            showToast("Tanda selesai dibatalkan");
+          }
+          renderLessonPlayer();
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         K. VIEW 3: PR MULTI-KELAS
+         ------------------------------------------------------------------- */
+      function renderPR() {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        activePr = null;
+        btnHeaderBack.classList.add("hidden");
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+
+        const classes = ["Semua", ...Array.from(new Set(PR_LIST.map(p => p.kelas)))];
+        const byClass = selectedPrClass === "Semua" ? PR_LIST : PR_LIST.filter(p => p.kelas === selectedPrClass);
+        const hiddenCount = byClass.filter(p => isPrDiscussed(p)).length;
+        const visibleList = state.hideDiscussedPr ? byClass.filter(p => !isPrDiscussed(p)) : byClass;
+        const activeCount = byClass.filter(p => !isPrDiscussed(p)).length;
+
+        viewRoot.innerHTML = `
+          <div class="zen-pill-bar no-scrollbar" style="overflow-x:auto;flex-wrap:nowrap;">
+            ${classes.map(cls => `
+              <button class="crumb-pill ${selectedPrClass === cls ? "is-active" : ""}" data-pr-cls="${cls}" type="button">${cls}</button>
+            `).join("")}
+          </div>
+
+          <div class="px-4 pt-4 pb-8 anim-stagger">
+            <div class="rounded-2xl p-4 mb-4" style="background:var(--bg-card);border:1px solid var(--border);">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h1 class="text-lg font-extrabold m-0 mb-0.5">Daftar PR ${selectedPrClass === "Semua" ? "Semua Kelas" : selectedPrClass}</h1>
+                  <p class="text-xs m-0" style="color:var(--text-muted);">${activeCount} PR aktif · ${hiddenCount} sudah dibahas guru</p>
+                </div>
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);border:1px solid var(--zen-gold-border);">Label PR</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-3" style="border-top:1px dashed var(--border);">
+                <div>
+                  <div class="text-xs font-extrabold">Sembunyikan PR yang sudah dibahas</div>
+                  <div class="text-[11px]" style="color:var(--text-muted);">PR lama otomatis pindah ke tab <strong>Bahas</strong></div>
+                </div>
+                <button id="btn-toggle-hide-pr" class="zen-switch ${state.hideDiscussedPr ? "is-on" : ""}" type="button" aria-label="Sembunyikan PR yang sudah dibahas" aria-pressed="${state.hideDiscussedPr}"></button>
+              </div>
+            </div>
+
+            ${visibleList.length === 0 ? `
+              <div class="rounded-2xl p-6 text-center mb-4" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-2xl mb-2">🎉</div>
+                <div class="text-sm font-extrabold mb-1">Tidak ada PR aktif untuk ${selectedPrClass}!</div>
+                <p class="text-xs m-0 mb-4" style="color:var(--text-muted);">Semua PR untuk kelas ini sudah selesai dibahas guru. Kamu bisa melihat pembahasannya di tab Bahas.</p>
+                <button id="btn-empty-go-sol" class="btn-zen px-4 py-2 text-xs" type="button">Buka Pembahasan PR ›</button>
+              </div>
+            ` : `
+              <div class="flex flex-col gap-3">
+                ${visibleList.map((pr, idx) => {
+                  const discussed = isPrDiscussed(pr);
+                  const isDone = state.donePrIds.includes(pr.id);
+                  return `
+                    <article class="rounded-2xl p-4 anim-stagger" style="animation-delay:${idx * 55}ms;background:var(--bg-card);border:1.5px solid ${discussed ? "var(--accent-green)" : (pr.urgent ? "var(--zen-gold-border)" : "var(--border)")};">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--accent-purple-soft);color:var(--accent-purple);">${pr.kelas}</span>
+                          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${pr.hasQuiz ? "var(--accent-orange-soft)" : "var(--accent-sky-soft)"};color:${pr.hasQuiz ? "var(--accent-orange)" : "var(--accent-sky)"};">${pr.mode}</span>
+                        </div>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${discussed ? "var(--accent-green-soft)" : (isDone ? "var(--accent-teal-soft)" : (pr.urgent ? "var(--accent-red-soft)" : "var(--zen-gold-soft)"))};color:${discussed ? "var(--accent-green)" : (isDone ? "var(--accent-teal)" : (pr.urgent ? "var(--accent-red)" : "var(--zen-gold)"))};">
+                          ${discussed ? "✓ Sudah Dibahas" : (isDone ? "✓ Dikerjakan" : (pr.urgent ? "Segera" : "Aktif"))}
+                        </span>
+                      </div>
+
+                      <h2 class="text-[15px] font-extrabold leading-snug m-0 mb-1">${pr.title}</h2>
+                      <p class="text-xs leading-relaxed m-0 mb-3" style="color:var(--text-sub);">${pr.summary}</p>
+
+                      <div class="flex items-center justify-between gap-2 pt-3" style="border-top:1px dashed var(--border);">
+                        <div class="text-[11px] font-bold" style="color:${discussed ? "var(--accent-green)" : (pr.urgent && !isDone ? "var(--accent-red)" : "var(--text-muted)")};">
+                          ${discussed ? `📖 ${pr.discussedDate}` : `⏰ ${pr.deadline}`}
+                        </div>
+                        <button data-open-pr="${pr.id}" data-pr-tab="${discussed ? "pembahasan" : "soal"}" class="${discussed ? "btn-outline-zen" : "btn-zen"} px-3.5 py-2 text-xs" type="button">
+                          ${discussed ? "Lihat Pembahasan ›" : (pr.hasQuiz ? "Kerjakan ›" : "Buka Soal ›")}
+                        </button>
+                      </div>
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            `}
+
+            ${state.hideDiscussedPr && hiddenCount > 0 ? `
+              <div class="rounded-2xl p-3.5 mt-4 flex items-center justify-between gap-3" style="background:var(--accent-green-soft);border:1px solid rgba(34,197,94,0.3);">
+                <div class="text-xs font-bold" style="color:var(--text-main);">
+                  <strong>${hiddenCount} PR</strong> sudah dibahas &amp; disembunyikan.
+                </div>
+                <button id="btn-pr-go-sol" class="text-xs font-extrabold border-0 bg-transparent cursor-pointer flex-shrink-0" style="color:var(--accent-green);" type="button">Buka di Bahas ›</button>
+              </div>
+            ` : ""}
+
+            <div class="rounded-2xl p-4 mt-4 flex items-center justify-between gap-3" style="background:linear-gradient(135deg, var(--accent-purple-soft), var(--bg-card));border:1px solid var(--border);">
+              <div>
+                <div class="text-xs font-extrabold">Mau latihan mandiri ber-timer?</div>
+                <div class="text-[11px]" style="color:var(--text-muted);">Coba Tryout Mini TKA 5 soal lengkap pembahasan</div>
+              </div>
+              <button id="btn-pr-try-tka" class="btn-outline-zen px-3 py-2 text-xs flex-shrink-0" type="button">Tryout ›</button>
+            </div>
+          </div>
+        `;
+
+        renderMath(viewRoot);
+
+        viewRoot.querySelectorAll("[data-pr-cls]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedPrClass = btn.dataset.prCls;
+            renderPR();
+          });
+        });
+        document.getElementById("btn-toggle-hide-pr").addEventListener("click", () => {
+          state.hideDiscussedPr = !state.hideDiscussedPr;
+          saveState();
+          renderPR();
+          showToast(state.hideDiscussedPr ? "PR yang sudah dibahas disembunyikan" : "Menampilkan semua PR (termasuk yang sudah dibahas)");
+        });
+        viewRoot.querySelectorAll("[data-open-pr]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pr = PR_LIST.find(x => x.id === btn.dataset.openPr);
+            if (pr) renderPRDetail(pr, btn.dataset.prTab || "soal");
+          });
+        });
+        const btnEmptySol = document.getElementById("btn-empty-go-sol");
+        if (btnEmptySol) btnEmptySol.addEventListener("click", () => { selectedSolClass = selectedPrClass; navigate("pembahasan"); });
+        const btnGoSol = document.getElementById("btn-pr-go-sol");
+        if (btnGoSol) btnGoSol.addEventListener("click", () => { selectedSolClass = selectedPrClass; navigate("pembahasan"); });
+        document.getElementById("btn-pr-try-tka").addEventListener("click", () => {
+          launchQuiz("Tryout Mini TKA Matematika", null, "pr");
+        });
+      }
+
+      function renderPRDetail(pr, initialSubTab = "soal", skipScroll = false) {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        activePr = pr;
+        activePrSubTab = initialSubTab;
+        btnHeaderBack.classList.remove("hidden");
+
+        const discussed = isPrDiscussed(pr);
+        const isDone = state.donePrIds.includes(pr.id);
+        const isBm = state.bookmarks.some(b => b.id === pr.id);
+
+        viewRoot.innerHTML = `
+          <div class="px-4 pt-4 pb-8 anim-slide-right">
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--accent-purple-soft);color:var(--accent-purple);">${pr.kelas}</span>
+                <span class="text-[11px] font-bold" style="color:${discussed ? "var(--accent-green)" : "var(--text-muted)"};">${discussed ? `✓ ${pr.discussedDate}` : `⏰ Tenggat: ${pr.deadline}`}</span>
+              </div>
+              <button id="btn-pr-bm" class="btn-outline-zen px-3 py-1.5 text-xs" style="${isBm ? "border-color:var(--zen-gold);background:var(--zen-gold-soft);color:var(--zen-gold);" : ""}" type="button">
+                ${isBm ? "★ Tersimpan" : "☆ Simpan"}
+              </button>
+            </div>
+            <h1 class="text-2xl font-extrabold leading-tight m-0 mb-2">${pr.title}</h1>
+            <div class="text-[11px] mb-4" style="color:var(--text-muted);">Label Blogger: <code>${discussed ? pr.labelBlogger.replace(/, PR-Dibahas/g, "") + ", PR-Dibahas" : pr.labelBlogger.replace(/, PR-Dibahas/g, "")}</code></div>
+
+            <!-- 2-in-1 Segmented Tab: Soal PR vs Pembahasan Guru -->
+            <div class="seg-tabs mb-4">
+              <button data-sub="soal" class="seg-btn ${activePrSubTab === "soal" ? "is-active" : ""}" type="button">📝 Soal &amp; Instruksi</button>
+              <button data-sub="pembahasan" class="seg-btn ${activePrSubTab === "pembahasan" ? "is-active" : ""}" type="button">${discussed ? "📖 Pembahasan Guru" : "🔒 Pembahasan"}</button>
+            </div>
+
+            ${activePrSubTab === "soal" ? `
+              <article class="lesson-prose rounded-2xl p-4 mb-5" style="background:var(--bg-card);border:1px solid var(--border);">
+                ${pr.instructionsHtml}
+              </article>
+
+              ${pr.hasQuiz ? `
+                <button id="btn-pr-start-quiz" class="btn-zen w-full py-3.5 text-sm mb-3" type="button">
+                  🚀 Mulai Kerjakan Kuis PR Sekarang
+                </button>
+              ` : ""}
+
+              <button id="btn-pr-toggle-done" class="${isDone ? "btn-outline-zen" : (pr.hasQuiz ? "btn-outline-zen" : "btn-zen")} w-full py-3 text-sm mb-4" type="button">
+                ${isDone ? "✓ PR Sudah Ditandai Dikerjakan" : "Tandai PR Sudah Dikerjakan ✓"}
+              </button>
+            ` : `
+              ${discussed ? `
+                <article class="lesson-prose rounded-2xl p-4 mb-3" style="background:var(--bg-card);border:1.5px solid var(--accent-green);">
+                  <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3" style="background:var(--accent-green-soft);color:var(--accent-green);">
+                    ✓ Pembahasan Resmi Guru · Terbuka
+                  </div>
+                  ${pr.solutionHtml}
+                </article>
+                ${renderAdSlot("postBottom")}
+              ` : `
+                <div class="rounded-2xl p-6 text-center mb-5" style="background:var(--bg-card);border:1px dashed var(--border);">
+                  <div class="text-3xl mb-2">🔒</div>
+                  <h2 class="text-base font-extrabold m-0 mb-1">Pembahasan Belum Dibuka Guru</h2>
+                  <p class="text-xs leading-relaxed m-0 mb-4" style="color:var(--text-sub);">Pembahasan soal PR ini akan otomatis tampil di sini dan di tab <strong>Bahas</strong> setelah selesai dikumpulkan / dibahas di kelas.</p>
+                  <button id="btn-unlock-demo" class="btn-zen px-4 py-2.5 text-xs" type="button">Simulasi Guru: Buka Pembahasan Sekarang</button>
+                </div>
+              `}
+            `}
+
+            <!-- Simulasi Kontrol Guru -->
+            <div class="rounded-2xl p-3.5 mt-3 flex items-center justify-between gap-3" style="background:var(--bg-elevated);border:1px dashed var(--zen-gold-border);">
+              <div class="min-w-0">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--zen-gold);">Simulasi Mode Guru (Demo)</div>
+                <div class="text-xs" style="color:var(--text-sub);">${discussed ? "PR ini sedang berstatus Sudah Dibahas (disembunyikan di daftar PR aktif)" : "Tandai PR ini sudah dibahas agar pindah ke tab Bahas"}</div>
+              </div>
+              <button id="btn-sim-teacher" class="btn-outline-zen px-3 py-2 text-[11px] flex-shrink-0" type="button">
+                ${discussed ? "Kembalikan Aktif" : "Tandai Dibahas"}
+              </button>
+            </div>
+          </div>
+        `;
+        renderMath(viewRoot);
+        bindAdManageButtons(viewRoot);
+        if (!skipScroll) window.scrollTo({ top: 0, behavior: "instant" });
+
+        viewRoot.querySelectorAll("[data-sub]").forEach(btn => {
+          btn.addEventListener("click", () => renderPRDetail(pr, btn.dataset.sub));
+        });
+
+        document.getElementById("btn-pr-bm").addEventListener("click", () => {
+          const exists = state.bookmarks.some(b => b.id === pr.id);
+          if (exists) {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== pr.id);
+            showToast("PR dihapus dari Bookmark");
+          } else {
+            state.bookmarks.unshift({ id: pr.id, title: pr.title, pathLabel: `PR · ${pr.kelas}`, type: "pr" });
+            showToast("PR & Pembahasan disimpan ke Bookmark!");
+          }
+          saveState();
+          updateNavBadge();
+          renderPRDetail(pr, activePrSubTab, true);
+        });
+
+        const btnQuiz = document.getElementById("btn-pr-start-quiz");
+        if (btnQuiz) {
+          btnQuiz.addEventListener("click", () => launchQuiz(pr.title, pr.id, "pr"));
+        }
+        const btnDone = document.getElementById("btn-pr-toggle-done");
+        if (btnDone) {
+          btnDone.addEventListener("click", () => {
+            if (!state.donePrIds.includes(pr.id)) {
+              state.donePrIds.push(pr.id);
+              saveState();
+              showToast("Sip! PR ditandai sudah dikerjakan ✓");
+            } else {
+              state.donePrIds = state.donePrIds.filter(id => id !== pr.id);
+              saveState();
+              showToast("Status selesai dibatalkan");
+            }
+            updateNavBadge();
+            renderPRDetail(pr, activePrSubTab, true);
+          });
+        }
+
+        function toggleTeacherDiscussed(openSolutionAfter) {
+          if (state.discussedPrIds.includes(pr.id)) {
+            state.discussedPrIds = state.discussedPrIds.filter(id => id !== pr.id);
+            showToast("PR dikembalikan ke daftar PR Aktif");
+          } else {
+            state.discussedPrIds.push(pr.id);
+            showToast("Pembahasan dibuka! PR pindah ke tab Bahas");
+          }
+          saveState();
+          updateNavBadge();
+          renderPRDetail(pr, openSolutionAfter ? "pembahasan" : "soal");
+        }
+
+        const btnUnlock = document.getElementById("btn-unlock-demo");
+        if (btnUnlock) btnUnlock.addEventListener("click", () => toggleTeacherDiscussed(true));
+        document.getElementById("btn-sim-teacher").addEventListener("click", () => toggleTeacherDiscussed(!discussed));
+      }
+
+      /* -------------------------------------------------------------------
+         K2. VIEW 4: SEO-FRIENDLY BLOG, INFO & TIPS (+ IN-FEED & ARTICLE ADS)
+         ------------------------------------------------------------------- */
+      function renderBlog() {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        activeBlogPost = null;
+        btnHeaderBack.classList.add("hidden");
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+
+        const cats = ["Semua", ...Array.from(new Set(BLOG_POSTS.map(b => b.category)))];
+        const list = selectedBlogCat === "Semua" ? BLOG_POSTS : BLOG_POSTS.filter(b => b.category === selectedBlogCat);
+
+        viewRoot.innerHTML = `
+          <div class="zen-pill-bar no-scrollbar" style="overflow-x:auto;flex-wrap:nowrap;">
+            ${cats.map(c => `
+              <button class="crumb-pill ${selectedBlogCat === c ? "is-active" : ""}" data-blog-cat="${c}" type="button">${c}</button>
+            `).join("")}
+          </div>
+
+          <div class="px-4 pt-4 pb-8 anim-stagger">
+            <div class="mb-4">
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5" style="background:var(--accent-teal-soft);color:var(--accent-teal);">
+                SEO-Ready · Featured Thumbnail
+              </div>
+              <h1 class="text-xl font-extrabold m-0 mb-1">Blog, Info &amp; Tips</h1>
+              <p class="text-xs m-0" style="color:var(--text-muted);">Tips belajar, info TKA, pengumuman kelas, dan artikel bebas yang mudah terindeks Google.</p>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              ${list.map((post, idx) => `
+                <article data-read-blog="${post.id}" class="rounded-2xl overflow-hidden cursor-pointer anim-stagger transition-transform hover:-translate-y-0.5" style="animation-delay:${idx * 65}ms;background:var(--bg-card);border:1px solid var(--border);">
+                  <div class="p-2.5 pb-0">
+                    <div class="blog-thumb-wrap">
+                      ${makeBlogThumb(post.thumb)}
+                      <span class="blog-thumb-badge">${post.category}</span>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <time class="text-[11px]" style="color:var(--text-muted);">${post.date} · ${post.readTime}</time>
+                      <span class="text-xs font-extrabold" style="color:var(--zen-gold);">Baca ›</span>
+                    </div>
+                    <h2 class="text-base font-extrabold leading-snug m-0 mb-1.5">${post.title}</h2>
+                    <p class="text-xs leading-relaxed m-0 mb-3" style="color:var(--text-sub);">${post.excerpt}</p>
+                    <div class="flex gap-1.5 flex-wrap">
+                      ${post.tags.map(t => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md" style="background:var(--bg-app);color:var(--text-muted);">#${t}</span>`).join("")}
+                    </div>
+                  </div>
+                </article>
+                ${idx === 0 ? renderAdSlot("infeed") : ""}
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        bindAdManageButtons(viewRoot);
+
+        viewRoot.querySelectorAll("[data-blog-cat]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedBlogCat = btn.dataset.blogCat;
+            renderBlog();
+          });
+        });
+        viewRoot.querySelectorAll("[data-read-blog]").forEach(card => {
+          card.addEventListener("click", () => {
+            const p = BLOG_POSTS.find(x => x.id === card.dataset.readBlog);
+            if (p) openBlogPost(p);
+          });
+        });
+      }
+
+      function openBlogPost(post, skipScroll = false) {
+        currentTab = "blog";
+        setActiveNav("blog");
+        activeBlogPost = post;
+        activeLesson = null;
+        activePr = null;
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        btnHeaderBack.classList.remove("hidden");
+
+        const isBm = state.bookmarks.some(b => b.id === post.id);
+        const related = BLOG_POSTS.filter(p => p.id !== post.id);
+
+        viewRoot.innerHTML = `
+          <article class="px-4 pt-4 pb-8 anim-slide-right" itemscope itemtype="https://schema.org/Article">
+            <nav aria-label="Breadcrumb" class="text-[11px] font-bold mb-2.5 flex items-center gap-1.5 flex-wrap" style="color:var(--text-muted);">
+              <span>Home</span><span>›</span><span>Blog</span><span>›</span><span style="color:var(--zen-gold);">${post.category}</span>
+            </nav>
+
+            <div class="blog-thumb-wrap mb-4">
+              ${makeBlogThumb(post.thumb)}
+              <span class="blog-thumb-badge">${post.category}</span>
+            </div>
+
+            <h1 itemprop="headline" class="text-2xl font-extrabold leading-tight m-0 mb-2.5">${post.title}</h1>
+
+            <div class="flex items-center justify-between gap-2 pb-3 mb-4 text-xs" style="border-bottom:1px solid var(--border-soft);color:var(--text-muted);">
+              <div>Oleh <strong style="color:var(--text-main);" itemprop="author">${post.author}</strong> · <time itemprop="datePublished">${post.date}</time></div>
+              <span>${post.readTime}</span>
+            </div>
+
+            <div class="flex gap-2 mb-3">
+              <button id="btn-blog-bm" class="btn-outline-zen px-3.5 py-2 text-xs" style="${isBm ? "border-color:var(--zen-gold);background:var(--zen-gold-soft);color:var(--zen-gold);" : ""}" type="button">
+                ${isBm ? "★ Tersimpan" : "☆ Simpan Artikel"}
+              </button>
+              <button id="btn-blog-copy" class="btn-outline-zen px-3.5 py-2 text-xs" type="button">
+                🔗 Salin Tautan
+              </button>
+            </div>
+
+            <!-- SLOT ADSENSE ATAS ARTIKEL (WIDGET BLOGGER: HTML11) -->
+            ${renderAdSlot("postTop")}
+
+            <div itemprop="articleBody" class="lesson-prose rounded-2xl p-4 mb-3" style="background:var(--bg-card);border:1px solid var(--border);">
+              ${post.bodyHtml}
+            </div>
+
+            <!-- SLOT ADSENSE BAWAH ARTIKEL (WIDGET BLOGGER: HTML12) -->
+            ${renderAdSlot("postBottom")}
+
+            <div class="rounded-2xl p-4 mt-4 mb-6 flex items-center justify-between gap-3" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);">
+              <div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--zen-gold);">Lanjut Praktik</div>
+                <div class="text-sm font-extrabold">Buka Folder Materi Terkait</div>
+              </div>
+              <button id="btn-blog-folder" class="btn-zen px-3.5 py-2 text-xs flex-shrink-0" type="button">Buka ›</button>
+            </div>
+
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-2.5" style="color:var(--text-muted);">Artikel Terkait</div>
+            <div class="flex flex-col gap-2.5">
+              ${related.map(r => `
+                <button data-rel-blog="${r.id}" class="w-full text-left rounded-2xl p-3.5 border cursor-pointer" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);" type="button">
+                  <div class="text-[10px] font-bold mb-0.5" style="color:var(--accent-teal);">${r.category} · ${r.readTime}</div>
+                  <div class="text-sm font-extrabold leading-snug">${r.title}</div>
+                </button>
+              `).join("")}
+            </div>
+          </article>
+        `;
+        renderMath(viewRoot);
+        bindAdManageButtons(viewRoot);
+        if (!skipScroll) window.scrollTo({ top: 0, behavior: "instant" });
+
+        document.getElementById("btn-blog-bm").addEventListener("click", () => {
+          const exists = state.bookmarks.some(b => b.id === post.id);
+          if (exists) {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== post.id);
+            showToast("Artikel dihapus dari Bookmark");
+          } else {
+            state.bookmarks.unshift({ id: post.id, title: post.title, pathLabel: `Blog › ${post.category}`, type: "blog" });
+            showToast("Artikel disimpan ke Bookmark!");
+          }
+          saveState();
+          updateNavBadge();
+          openBlogPost(post, true);
+        });
+
+        document.getElementById("btn-blog-copy").addEventListener("click", () => {
+          const tmp = document.createElement("textarea");
+          tmp.value = `${post.title} — Saku Math`;
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand("copy"); showToast("Tautan artikel disalin!"); } catch (e) { showToast("Gagal menyalin"); }
+          document.body.removeChild(tmp);
+        });
+
+        document.getElementById("btn-blog-folder").addEventListener("click", () => {
+          folderPath = (post.relatedFolder || ["sd"]).slice();
+          folderAnimDir = "anim-slide-right";
+          navigate("folders");
+        });
+
+        viewRoot.querySelectorAll("[data-rel-blog]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = BLOG_POSTS.find(x => x.id === btn.dataset.relBlog);
+            if (next) openBlogPost(next);
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         M. VIEW 5: HUB PEMBAHASAN PR GURU & RUMUS SAKU
+         ------------------------------------------------------------------- */
+      function renderPembahasan() {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        activePr = null;
+        btnHeaderBack.classList.add("hidden");
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+
+        const discussedAll = PR_LIST.filter(p => isPrDiscussed(p));
+        const classes = ["Semua", ...Array.from(new Set(PR_LIST.map(p => p.kelas)))];
+        const filteredSol = selectedSolClass === "Semua"
+          ? discussedAll
+          : discussedAll.filter(p => p.kelas === selectedSolClass);
+
+        viewRoot.innerHTML = `
+          <div class="px-4 pt-4 pb-8 anim-stagger">
+            <div class="mb-4">
+              <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5" style="background:var(--accent-green-soft);color:var(--accent-green);">
+                Arsip Pembahasan Resmi Guru
+              </div>
+              <h1 class="text-xl font-extrabold m-0 mb-1">Pembahasan PR &amp; Rumus</h1>
+              <p class="text-xs m-0" style="color:var(--text-muted);">Semua PR yang sudah selesai dibahas di kelas tersimpan rapi di sini agar mudah dipelajari ulang jelang ujian.</p>
+            </div>
+
+            <div class="seg-tabs mb-4">
+              <button data-sol-tab="pr" class="seg-btn ${activeSolSubTab === "pr" ? "is-active" : ""}" type="button">📖 Pembahasan PR (${discussedAll.length})</button>
+              <button data-sol-tab="rumus" class="seg-btn ${activeSolSubTab === "rumus" ? "is-active" : ""}" type="button">📐 Rumus Saku</button>
+            </div>
+
+            ${activeSolSubTab === "pr" ? `
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-2">
+                ${classes.map(cls => `
+                  <button class="crumb-pill ${selectedSolClass === cls ? "is-active" : ""}" data-sol-cls="${cls}" type="button">${cls}</button>
+                `).join("")}
+              </div>
+
+              ${filteredSol.length === 0 ? `
+                <div class="rounded-2xl p-6 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
+                  <div class="text-2xl mb-2">📚</div>
+                  <div class="text-sm font-extrabold mb-1">Belum ada pembahasan untuk ${selectedSolClass}</div>
+                  <p class="text-xs m-0" style="color:var(--text-muted);">Pembahasan otomatis muncul di sini segera setelah guru menandai PR sebagai selesai dibahas.</p>
+                </div>
+              ` : `
+                <div class="flex flex-col gap-3">
+                  ${filteredSol.map((pr, idx) => `
+                    <article class="rounded-2xl p-4 anim-stagger" style="animation-delay:${idx * 55}ms;background:var(--bg-card);border:1px solid var(--border);">
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full" style="background:var(--accent-purple-soft);color:var(--accent-purple);">${pr.kelas}</span>
+                        <span class="text-[11px] font-bold" style="color:var(--accent-green);">✓ ${pr.discussedDate}</span>
+                      </div>
+                      <h2 class="text-[15px] font-extrabold leading-snug m-0 mb-1">${pr.title}</h2>
+                      <p class="text-xs leading-relaxed m-0 mb-3" style="color:var(--text-sub);">${pr.summary}</p>
+                      <div class="flex items-center justify-between gap-2 pt-3" style="border-top:1px dashed var(--border);">
+                        <span class="text-[11px]" style="color:var(--text-muted);">Lengkap langkah + catatan guru</span>
+                        <button data-open-sol="${pr.id}" class="btn-zen px-3.5 py-2 text-xs" type="button">Buka Pembahasan ›</button>
+                      </div>
+                    </article>
+                  `).join("")}
+                </div>
+              `}
+            ` : `
+              <div class="flex flex-col gap-3">
+                ${FORMULA_SHEETS.map((f, idx) => `
+                  <div class="rounded-2xl p-4 anim-stagger" style="animation-delay:${idx * 55}ms;background:var(--bg-card);border:1px solid var(--border);">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);">${f.jenjang}</span>
+                      <strong class="text-xs">${f.title}</strong>
+                    </div>
+                    <div class="rounded-xl px-3 py-2 my-2 text-center" style="background:var(--bg-app);border:1px solid var(--border-soft);">
+                      $$${f.formula}$$
+                    </div>
+                    <p class="text-xs m-0" style="color:var(--text-sub);">${f.note}</p>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+        renderMath(viewRoot);
+
+        viewRoot.querySelectorAll("[data-sol-tab]").forEach(b => {
+          b.addEventListener("click", () => {
+            activeSolSubTab = b.dataset.solTab;
+            renderPembahasan();
+          });
+        });
+        viewRoot.querySelectorAll("[data-sol-cls]").forEach(b => {
+          b.addEventListener("click", () => {
+            selectedSolClass = b.dataset.solCls;
+            renderPembahasan();
+          });
+        });
+        viewRoot.querySelectorAll("[data-open-sol]").forEach(b => {
+          b.addEventListener("click", () => {
+            const pr = PR_LIST.find(x => x.id === b.dataset.openSol);
+            if (pr) renderPRDetail(pr, "pembahasan");
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         M2. INTERACTIVE QUIZ / TRYOUT ENGINE (ZONA BEBAS IKLAN!)
+         ------------------------------------------------------------------- */
+      function formatTimer(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function launchQuiz(title, linkedPrId = null, returnTab = "home") {
+        stopQuizTimer();
+        clearInterval(wordRotatorTimer);
+        currentTab = "tryout";
+        activeLesson = null;
+        activePr = null;
+        activeBlogPost = null;
+        setActiveNav("");
+        quizState = {
+          phase: "start",
+          index: 0,
+          answers: Array(QUIZ_QUESTIONS.length).fill(null),
+          mode: "exam",
+          seconds: 600,
+          timer: null,
+          title: title || "Tryout Mini TKA Matematika",
+          linkedPrId,
+          returnTab
+        };
+        renderTryout();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function finishQuiz() {
+        stopQuizTimer();
+        quizState.phase = "result";
+        let correctCount = 0;
+        QUIZ_QUESTIONS.forEach((item, i) => {
+          if (quizState.answers[i] === item.correct) correctCount++;
+        });
+        const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+        state.quizAttempts += 1;
+        if (state.quizBest === null || score > state.quizBest) state.quizBest = score;
+
+        if (quizState.linkedPrId && !state.donePrIds.includes(quizState.linkedPrId)) {
+          state.donePrIds.push(quizState.linkedPrId);
+        }
+        saveState();
+        updateNavBadge();
+        renderTryout();
+
+        if (score >= 60) {
+          fireConfetti();
+          showToast(score >= 80 ? `Keren! Skor kamu ${score} 🎉` : `Bagus! Skor kamu ${score} ✓`);
+        } else {
+          showToast(`Skor ${score}. Yuk cek pembahasan & coba lagi!`);
+        }
+      }
+
+      function renderTryout() {
+        btnHeaderBack.classList.remove("hidden");
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+
+        if (quizState.phase === "start") {
+          viewRoot.innerHTML = `
+            <div class="px-4 pt-5 pb-8 anim-slide-right">
+              <div class="rounded-3xl p-5 text-center mb-4" style="background:linear-gradient(155deg, var(--accent-purple-soft), var(--bg-card));border:1.5px solid var(--zen-gold-border);">
+                <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3" style="background:var(--zen-gold-soft);color:var(--zen-gold);">
+                  ⚡ Simulasi Interaktif KaTeX · Bebas Iklan
+                </div>
+                <h1 class="text-xl font-extrabold m-0 mb-2">${quizState.title}</h1>
+                <p class="text-xs leading-relaxed m-0 mb-5" style="color:var(--text-sub);">
+                  Terdiri dari <strong>${QUIZ_QUESTIONS.length} soal</strong> pilihan ganda lengkap dengan timer, skor otomatis, dan pembahasan langkah demi langkah.
+                </p>
+
+                <div class="seg-tabs mb-5">
+                  <button data-qmode="exam" class="seg-btn ${quizState.mode === "exam" ? "is-active" : ""}" type="button">⏱ Mode Ujian (10 mnt)</button>
+                  <button data-qmode="practice" class="seg-btn ${quizState.mode === "practice" ? "is-active" : ""}" type="button">💡 Mode Latihan</button>
+                </div>
+
+                <button id="btn-quiz-begin" class="btn-zen w-full py-3.5 text-sm" type="button">Mulai Kerjakan Sekarang 🚀</button>
+              </div>
+              ${state.quizBest !== null ? `
+                <div class="rounded-2xl p-3.5 text-center text-xs" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-sub);">
+                  Skor tertinggimu: <strong style="color:var(--zen-gold);">${state.quizBest}</strong> (${state.quizAttempts}× percobaan)
+                </div>
+              ` : ""}
+            </div>
+          `;
+          viewRoot.querySelectorAll("[data-qmode]").forEach(b => {
+            b.addEventListener("click", () => {
+              quizState.mode = b.dataset.qmode;
+              renderTryout();
+            });
+          });
+          document.getElementById("btn-quiz-begin").addEventListener("click", () => {
+            quizState.phase = "running";
+            if (quizState.mode === "exam") {
+              quizState.timer = setInterval(() => {
+                quizState.seconds--;
+                const tEl = document.getElementById("quiz-timer-val");
+                if (tEl) tEl.textContent = formatTimer(Math.max(0, quizState.seconds));
+                if (quizState.seconds <= 0) finishQuiz();
+              }, 1000);
+            }
+            renderTryout();
+          });
+          return;
+        }
+
+        if (quizState.phase === "running") {
+          const idx = quizState.index;
+          const item = QUIZ_QUESTIONS[idx];
+          const chosen = quizState.answers[idx];
+          const pct = Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100);
+          const showInstant = quizState.mode === "practice" && chosen !== null;
+
+          viewRoot.innerHTML = `
+            <div class="px-4 pt-4 pb-8">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="text-xs font-extrabold" style="color:var(--zen-gold);">Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}</span>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--bg-card);border:1px solid var(--border);">
+                  ${quizState.mode === "exam" ? `⏱ <span id="quiz-timer-val">${formatTimer(quizState.seconds)}</span>` : "💡 Mode Latihan"}
+                </span>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden mb-4" style="background:var(--bg-card);">
+                <div class="h-full rounded-full" style="width:${pct}%;background:var(--zen-gold);transition:width 0.25s ease;"></div>
+              </div>
+
+              <div class="rounded-2xl p-4 mb-4" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-[15px] font-bold leading-relaxed">${item.q}</div>
+              </div>
+
+              <div class="flex flex-col gap-2.5 mb-5">
+                ${item.options.map((opt, oi) => {
+                  const letter = String.fromCharCode(65 + oi);
+                  let borderCol = "var(--border)";
+                  let bgCol = "var(--bg-card)";
+                  if (showInstant) {
+                    if (oi === item.correct) { borderCol = "var(--accent-green)"; bgCol = "var(--accent-green-soft)"; }
+                    else if (oi === chosen) { borderCol = "var(--accent-red)"; bgCol = "var(--accent-red-soft)"; }
+                  } else if (chosen === oi) {
+                    borderCol = "var(--zen-gold)";
+                    bgCol = "var(--zen-gold-soft)";
+                  }
+                  return `
+                    <button data-qopt="${oi}" class="w-full flex items-center gap-3 p-3.5 rounded-2xl text-left border cursor-pointer transition-all" style="background:${bgCol};border-color:${borderCol};color:var(--text-main);" type="button">
+                      <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold flex-shrink-0" style="background:var(--bg-app);color:var(--zen-gold);">${letter}</span>
+                      <span class="text-sm font-semibold">${opt}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+
+              ${showInstant ? `
+                <div class="rounded-2xl p-4 mb-4 text-xs leading-relaxed" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);">
+                  <div class="font-extrabold mb-1" style="color:var(--zen-gold);">${chosen === item.correct ? "✓ Tepat Sekali!" : "✕ Belum Tepat — Ini Pembahasannya:"}</div>
+                  <div>${item.explain}</div>
+                </div>
+              ` : ""}
+
+              <div class="flex items-center gap-2.5">
+                <button id="btn-q-prev" class="btn-outline-zen px-4 py-3 text-xs ${idx === 0 ? "opacity-40" : ""}" ${idx === 0 ? "disabled" : ""} type="button">‹ Sebelumnya</button>
+                ${idx < QUIZ_QUESTIONS.length - 1
+                  ? `<button id="btn-q-next" class="btn-zen flex-1 py-3 text-xs" type="button">Soal Berikutnya ›</button>`
+                  : `<button id="btn-q-finish" class="btn-zen flex-1 py-3 text-xs" type="button">Selesai &amp; Lihat Skor ✓</button>`}
+              </div>
+            </div>
+          `;
+          renderMath(viewRoot);
+
+          viewRoot.querySelectorAll("[data-qopt]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              quizState.answers[idx] = parseInt(btn.dataset.qopt, 10);
+              renderTryout();
+            });
+          });
+          document.getElementById("btn-q-prev").addEventListener("click", () => {
+            if (quizState.index > 0) { quizState.index--; renderTryout(); }
+          });
+          const btnNext = document.getElementById("btn-q-next");
+          if (btnNext) btnNext.addEventListener("click", () => { quizState.index++; renderTryout(); });
+          const btnFin = document.getElementById("btn-q-finish");
+          if (btnFin) btnFin.addEventListener("click", finishQuiz);
+          return;
+        }
+
+        // Result & Full Review Phase
+        let correctCount = 0;
+        QUIZ_QUESTIONS.forEach((item, i) => {
+          if (quizState.answers[i] === item.correct) correctCount++;
+        });
+        const score = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+
+        viewRoot.innerHTML = `
+          <div class="px-4 pt-5 pb-8 anim-slide-right">
+            <div class="rounded-3xl p-5 text-center mb-5" style="background:linear-gradient(155deg, var(--zen-gold-soft), var(--bg-card));border:1.5px solid var(--zen-gold-border);">
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:var(--zen-gold);">Hasil Evaluasi</div>
+              <div class="text-5xl font-extrabold my-1" style="color:var(--zen-gold);">${score}</div>
+              <div class="text-xs mb-4" style="color:var(--text-sub);">Benar <strong>${correctCount}</strong> dari <strong>${QUIZ_QUESTIONS.length}</strong> soal</div>
+              <div class="flex gap-2 justify-center">
+                <button id="btn-q-retry" class="btn-zen px-4 py-2.5 text-xs" type="button">Ulangi Kuis</button>
+                <button id="btn-q-back" class="btn-outline-zen px-4 py-2.5 text-xs" type="button">Kembali</button>
+              </div>
+            </div>
+
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-2.5" style="color:var(--text-muted);">Pembahasan Lengkap</div>
+            <div class="flex flex-col gap-3">
+              ${QUIZ_QUESTIONS.map((item, i) => {
+                const ans = quizState.answers[i];
+                const ok = ans === item.correct;
+                return `
+                  <div class="rounded-2xl p-4" style="background:var(--bg-card);border:1px solid ${ok ? "var(--accent-green)" : "var(--accent-red)"};">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-extrabold">Soal #${i + 1}</span>
+                      <span class="text-[11px] font-extrabold" style="color:${ok ? "var(--accent-green)" : "var(--accent-red)"};">${ok ? "✓ Benar" : "✕ Salah"}</span>
+                    </div>
+                    <div class="text-xs font-bold mb-2">${item.q}</div>
+                    <div class="text-[11px] mb-1.5" style="color:var(--text-muted);">Jawaban benar: <strong style="color:var(--accent-green);">${item.options[item.correct]}</strong></div>
+                    <div class="text-xs leading-relaxed pt-2" style="border-top:1px dashed var(--border);color:var(--text-sub);">${item.explain}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+        renderMath(viewRoot);
+
+        document.getElementById("btn-q-retry").addEventListener("click", () => {
+          launchQuiz(quizState.title, quizState.linkedPrId, quizState.returnTab);
+        });
+        document.getElementById("btn-q-back").addEventListener("click", () => {
+          navigate(quizState.returnTab || "home");
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         M3. BOOKMARKS VIEW
+         ------------------------------------------------------------------- */
+      function renderBookmarks() {
+        clearInterval(wordRotatorTimer);
+        stopQuizTimer();
+        document.getElementById("lesson-progress-fill").style.width = "0%";
+
+        viewRoot.innerHTML = `
+          <div class="px-4 pt-4 pb-8 anim-stagger">
+            <h1 class="text-xl font-extrabold m-0 mb-1">Bookmark Tersimpan</h1>
+            <p class="text-xs m-0 mb-4" style="color:var(--text-muted);">Materi, pembahasan PR, dan artikel favoritmu tersimpan otomatis di perangkat ini.</p>
+
+            ${state.bookmarks.length === 0 ? `
+              <div class="rounded-2xl p-7 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
+                <div class="text-2xl mb-2">🔖</div>
+                <div class="text-sm font-extrabold mb-1">Belum ada item tersimpan</div>
+                <p class="text-xs m-0" style="color:var(--text-muted);">Ketuk tombol <strong>☆ Simpan</strong> di dalam materi, PR, atau artikel Blog agar gampang dibuka lagi jelang ujian.</p>
+              </div>
+            ` : `
+              <div class="flex flex-col gap-2.5">
+                ${state.bookmarks.map(bm => `
+                  <div class="rounded-2xl p-3.5 flex items-center justify-between gap-3" style="background:var(--bg-card);border:1px solid var(--border);">
+                    <button data-bm-open="${bm.id}" data-bm-type="${bm.type}" class="flex-1 text-left border-0 bg-transparent p-0 cursor-pointer" style="color:var(--text-main);" type="button">
+                      <div class="text-[10px] font-extrabold mb-0.5" style="color:var(--zen-gold);">${bm.pathLabel}</div>
+                      <div class="text-sm font-extrabold leading-snug">${bm.title}</div>
+                    </button>
+                    <button data-bm-del="${bm.id}" class="icon-btn flex-shrink-0" style="color:var(--accent-red);" type="button" aria-label="Hapus bookmark">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        `;
+
+        viewRoot.querySelectorAll("[data-bm-open]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.bmOpen;
+            const type = btn.dataset.bmType;
+            if (type === "blog") {
+              const post = BLOG_POSTS.find(p => p.id === id);
+              if (post) openBlogPost(post);
+            } else if (type === "pr") {
+              const pr = PR_LIST.find(p => p.id === id);
+              if (pr) {
+                currentTab = isPrDiscussed(pr) ? "pembahasan" : "pr";
+                setActiveNav(currentTab);
+                renderPRDetail(pr, isPrDiscussed(pr) ? "pembahasan" : "soal");
+              }
+            } else {
+              openLessonById(id);
+            }
+          });
+        });
+
+        viewRoot.querySelectorAll("[data-bm-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.bookmarks = state.bookmarks.filter(b => b.id !== btn.dataset.bmDel);
+            saveState();
+            updateNavBadge();
+            renderBookmarks();
+            showToast("Dihapus dari Bookmark");
+          });
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         N. SEARCH & GURU / PR BOTTOM SHEETS
+         ------------------------------------------------------------------- */
+      function openLessonById(id) {
+        const hit = flattenAllLessons().find(x => x.lesson.id === id);
+        if (!hit) return;
+        if (hit.lesson.goToQuiz) {
+          launchQuiz(hit.lesson.title, null, "folders");
+        } else {
+          currentTab = "folders";
+          setActiveNav("folders");
+          folderPath = hit.pathIds.slice();
+          activeLesson = hit;
+          renderLessonPlayer();
+        }
+      }
+
+      function openSearchSheet(initialQuery = "") {
+        openSheet("Cari Materi, PR & Artikel", `
+          <input id="search-inp" type="search" value="${initialQuery}" placeholder="Ketik: pecahan, kelas 7, pythagoras, tka, tips..." class="w-full px-4 py-3 rounded-2xl text-sm outline-none mb-3" style="background:var(--bg-app);border:1.5px solid var(--border);color:var(--text-main);" />
+          <div id="search-results" class="flex flex-col gap-2"></div>
+        `);
+        const inp = document.getElementById("search-inp");
+        const box = document.getElementById("search-results");
+        const allItems = [
+          ...PR_LIST.map(p => ({ kind: "pr", id: p.id, title: p.title, sub: `PR · ${p.kelas} · ${p.deadline}` })),
+          ...BLOG_POSTS.map(b => ({ kind: "blog", id: b.id, title: b.title, sub: `Blog · ${b.category}` })),
+          ...flattenAllLessons().map(x => ({ kind: "lesson", id: x.lesson.id, title: x.lesson.title, sub: x.pathLabel }))
+        ];
+
+        function draw() {
+          const q = (inp.value || "").trim().toLowerCase();
+          const list = q
+            ? allItems.filter(x => x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q))
+            : allItems.slice(0, 8);
+          if (!list.length) {
+            box.innerHTML = `<div class="text-center text-xs py-6" style="color:var(--text-muted);">Tidak ditemukan untuk "${q}"</div>`;
+            return;
+          }
+          box.innerHTML = list.map(x => `
+            <button data-sr-kind="${x.kind}" data-sr-id="${x.id}" class="w-full text-left p-3 rounded-xl border cursor-pointer" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);" type="button">
+              <div class="text-[10px] font-bold mb-0.5" style="color:${x.kind === "pr" ? "var(--accent-orange)" : (x.kind === "blog" ? "var(--accent-teal)" : "var(--zen-gold)")};">${x.sub}</div>
+              <div class="text-sm font-bold">${x.title}</div>
+            </button>
+          `).join("");
+          box.querySelectorAll("[data-sr-id]").forEach(b => {
+            b.addEventListener("click", () => {
+              closeAllOverlays();
+              if (b.dataset.srKind === "pr") {
+                const pr = PR_LIST.find(p => p.id === b.dataset.srId);
+                if (pr) { currentTab = "pr"; setActiveNav("pr"); renderPRDetail(pr); }
+              } else if (b.dataset.srKind === "blog") {
+                const post = BLOG_POSTS.find(p => p.id === b.dataset.srId);
+                if (post) openBlogPost(post);
+              } else {
+                openLessonById(b.dataset.srId);
+              }
+            });
+          });
+        }
+        draw();
+        inp.addEventListener("input", draw);
+        setTimeout(() => inp.focus(), 60);
+      }
+
+      function openGuruSheet() {
+        const activePrs = PR_LIST.filter(p => !isPrDiscussed(p));
+        const discussedPrs = PR_LIST.filter(p => isPrDiscussed(p));
+        openSheet("Papan PR & Pembahasan Cepat", `
+          <div class="rounded-2xl p-4 mb-3" style="background:var(--zen-gold-soft);border:1.5px solid var(--zen-gold-border);">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:var(--zen-gold);">PR Aktif (${activePrs.length} Tugas)</div>
+            <div class="text-sm font-extrabold mb-1">Cek PR yang Belum Dibahas</div>
+            <p class="text-xs m-0 mb-3" style="color:var(--text-sub);">PR yang sudah selesai dibahas otomatis disembunyikan ke tab Bahas agar daftar tugas tetap rapi.</p>
+            <button id="sheet-go-pr" class="btn-zen w-full py-2.5 text-xs" type="button">Buka Daftar PR Aktif ›</button>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button id="sheet-go-sol" class="w-full text-left p-3.5 rounded-xl border font-bold text-sm cursor-pointer" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);" type="button">📖 Lihat ${discussedPrs.length} Pembahasan PR Guru</button>
+            <button id="sheet-go-quiz" class="w-full text-left p-3.5 rounded-xl border font-bold text-sm cursor-pointer" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);" type="button">⚡ Latihan Tryout TKA Ber-Timer</button>
+            <button id="sheet-go-blog" class="w-full text-left p-3.5 rounded-xl border font-bold text-sm cursor-pointer" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);" type="button">📰 Baca Blog &amp; Info Terbaru</button>
+            <button id="sheet-go-ads" class="w-full text-left p-3.5 rounded-xl border font-bold text-sm cursor-pointer" style="background:var(--bg-elevated);border:1px dashed var(--zen-gold-border);color:var(--zen-gold);" type="button">🎛️ Simulasi Tata Letak AdSense (Show / Hide)</button>
+          </div>
+        `);
+        document.getElementById("sheet-go-pr").addEventListener("click", () => {
+          closeAllOverlays();
+          navigate("pr");
+        });
+        document.getElementById("sheet-go-sol").addEventListener("click", () => {
+          closeAllOverlays();
+          navigate("pembahasan");
+        });
+        document.getElementById("sheet-go-quiz").addEventListener("click", () => {
+          closeAllOverlays();
+          launchQuiz("Tryout Mini TKA Matematika", null, currentTab);
+        });
+        document.getElementById("sheet-go-blog").addEventListener("click", () => {
+          closeAllOverlays();
+          navigate("blog");
+        });
+        document.getElementById("sheet-go-ads").addEventListener("click", () => {
+          openAdLayoutSheet();
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         O. NAVIGATION & GLOBAL EVENTS
+         ------------------------------------------------------------------- */
+      function navigate(tab) {
+        currentTab = tab;
+        activeLesson = null;
+        activePr = null;
+        activeBlogPost = null;
+        setActiveNav(tab);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        if (tab === "home") renderHome();
+        else if (tab === "pr") renderPR();
+        else if (tab === "folders") renderFolders();
+        else if (tab === "pembahasan") renderPembahasan();
+        else if (tab === "blog") renderBlog();
+        else if (tab === "bookmark") { btnHeaderBack.classList.remove("hidden"); renderBookmarks(); }
+      }
+
+      document.querySelectorAll(".bnav-btn").forEach(btn => {
+        btn.addEventListener("click", () => navigate(btn.dataset.nav));
+      });
+      document.getElementById("btn-brand-home").addEventListener("click", () => navigate("home"));
+      document.getElementById("btn-open-search").addEventListener("click", () => openSearchSheet(""));
+      document.getElementById("btn-open-bookmark").addEventListener("click", () => {
+        currentTab = "bookmark";
+        activeLesson = null;
+        activePr = null;
+        activeBlogPost = null;
+        setActiveNav("");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        renderBookmarks();
+        btnHeaderBack.classList.remove("hidden");
+      });
+      document.getElementById("fab-guru").addEventListener("click", openGuruSheet);
+
+      btnHeaderBack.addEventListener("click", () => {
+        if (currentTab === "tryout") {
+          stopQuizTimer();
+          navigate(quizState.returnTab || "home");
+        } else if (activePr) {
+          activePr = null;
+          if (currentTab === "pembahasan") renderPembahasan();
+          else renderPR();
+        } else if (activeBlogPost) {
+          activeBlogPost = null;
+          renderBlog();
+        } else if (activeLesson) {
+          activeLesson = null;
+          folderAnimDir = "anim-slide-left";
+          renderFolders();
+        } else if (currentTab === "folders" && folderPath.length > 0) {
+          folderAnimDir = "anim-slide-left";
+          folderPath = folderPath.slice(0, -1);
+          renderFolders();
+        } else {
+          navigate("home");
+        }
+      });
+
+      // Reading progress bar while inside a lesson or blog article
+      window.addEventListener("scroll", () => {
+        if (!activeLesson && !activeBlogPost) return;
+        const bar = document.getElementById("lesson-progress-fill");
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        bar.style.width = Math.min(100, Math.round((window.scrollY / max) * 100)) + "%";
+      }, { passive: true });
+
+      // Boot app
+      applyTheme(state.theme || "dark");
+      updateNavBadge();
+      updateAdSwitcherUI();
+      navigate("home");
+
+      window.addEventListener("load", () => {
+        if (activeLesson || activePr || activeBlogPost || currentTab === "pembahasan" || quizState.phase !== "start") {
+          renderMath(viewRoot);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
