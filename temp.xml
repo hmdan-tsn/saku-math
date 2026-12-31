@@ -65,7 +65,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
 
   <!-- [GANTI 1/3] Tautan CSS Utama dari GitHub + jsDelivr -->
-  <link href='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/css/style.css' rel='stylesheet'/>
+  <link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/css/style.css' rel='stylesheet'/>
 
   <!-- Critical CSS Minimal (Wajib ada tag b:skin di Blogger) -->
   <b:skin><![CDATA[
@@ -547,7 +547,7 @@
                 <!-- PEMUATAN KONDISIONAL MESIN KUIS TKA (Hanya di Halaman Statis & Post TKA/Quiz/Latihan/PR) -->
                 <b:if cond='data:view.isPage or (data:post.labels and (data:post.labels any (l =&gt; l.name in ["TKA","tka","Quiz","quiz","Kuis","kuis","Latihan","latihan","PR","pr"] or l.name contains "TKA" or l.name contains "Quiz" or l.name contains "Kuis" or l.name contains "Latihan")))'>
                   <!-- [GANTI 2/3] Tautan quiz.js dari GitHub + jsDelivr -->
-                  <script defer='defer' src='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/js/quiz.js'/>
+                  <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/quiz.js'/>
                 </b:if>
 
                 <!-- Navigasi Post Sebelumnya / Berikutnya -->
@@ -721,6 +721,6 @@
   //]]></script>
 
   <!-- [GANTI 3/3] Tautan app.js Utama dari GitHub + jsDelivr -->
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/js/app.js'/>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/app.js'/>
 </body>
 </html>
