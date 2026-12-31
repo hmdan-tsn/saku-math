@@ -28,7 +28,7 @@ data:view.title/ | data:blog.title/
 GANTI "USERNAME_GITHUB" DENGAN USERNAME GITHUB KAMU
 (Misal: https://cdn.jsdelivr.net/gh/budi123/sakumath-theme@main/style.css?v=1.0)
 ====================================================================== -->
-<link href='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/sakumath-theme@main/style.css?v=1.0' rel='stylesheet'/>
+<link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/css/style.css' rel='stylesheet'/>
 ​<!-- Script AdSense Utama (Aktifkan / hapus komentar saat akun AdSense disetujui)
 <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'></script>
 -->
@@ -677,11 +677,11 @@ window.SAKUMATH_CONFIG = {
 blogUrl: "<data:blog.homepageUrl.jsonEscaped/>",
 isHomepage: <b:if cond='data:view.isHomepage'>true<b:else/>false</b:if>,
 initialTab: "<b:if cond='data:view.isHomepage'>home<b:elseif cond='data:view.search.label == &quot;Blog&quot;'/>blog<b:else/>home</b:if>",
-quizUrl: "https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/sakumath-theme@main/quiz.js?v=1.0"
+quizUrl: "https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/js/quiz.js"
 };
 //]]>
 </script>
 ​<!-- APP.JS DARI GITHUB / JSDELIVR (GANTI USERNAME_GITHUB) -->
-<script defer='defer' src='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/sakumath-theme@main/app.js?v=1.0' type='text/javascript'/>
+<script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.3/js/app.js' type='text/javascript'/>
 </body>
 </html>
