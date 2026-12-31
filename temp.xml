@@ -4,7 +4,7 @@
 <head>
   <meta charset='utf-8'/>
   <meta content='width=device-width, initial-scale=1, viewport-fit=cover' name='viewport'/>
-  <meta content='#5a67d8' name='theme-color'/>
+  <meta content='#5b3fd9' name='theme-color'/>
 
   <!-- ==================== 1. SEO & META DINAMIS ==================== -->
   <b:if cond='data:view.isHomepage'>
@@ -43,7 +43,6 @@
     <meta content='summary' name='twitter:card'/>
   </b:if>
 
-  <!-- Favicon & Feed -->
   <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
   <data:blog.feedLinks/>
 
@@ -51,44 +50,42 @@
   <script>//<![CDATA[
   (function(){
     try {
-      var saved = localStorage.getItem('nalar_theme');
+      var saved = localStorage.getItem('saku_theme') || localStorage.getItem('nalar_theme');
       var preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.setAttribute('data-theme', saved || (preferDark ? 'dark' : 'light'));
     } catch (e) {}
   })();
   //]]></script>
 
-  <!-- ==================== 3. FONT & CSS EKSTERNAL (jsDelivr) ==================== -->
+  <!-- ==================== 3. FONT & CSS CDN (hmdan-tsn/saku-math@v1.0.1) ==================== -->
   <link href='https://fonts.googleapis.com' rel='preconnect'/>
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
   <link href='https://cdn.jsdelivr.net' rel='preconnect'/>
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
 
-  <!-- [GANTI 1/3] Tautan CSS Utama dari GitHub + jsDelivr -->
   <link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/css/style.css' rel='stylesheet'/>
 
-  <!-- Critical CSS Minimal (Wajib ada tag b:skin di Blogger) -->
   <b:skin><![CDATA[
-  /* Critical Base - Style lengkap dikelola di GitHub (css/style.css) */
-  body{margin:0;background:#eef2f6;color:#1e293b}
-  [data-theme="dark"] body{background:#0b1120;color:#e2e8f0}
-  .app-shell{max-width:720px;margin:0 auto;min-height:100dvh;background:#f8fafc}
-  [data-theme="dark"] .app-shell{background:#111827}
+  /* Saku Math v2.0 - Critical Base (Full UI di GitHub css/style.css) */
+  body{margin:0;background:#eef0f7;color:#1a1f36}
+  [data-theme="dark"] body{background:#0b0e1a;color:#eef0f8}
+  .app-shell{max-width:760px;margin:0 auto;min-height:100dvh;background:#f6f7fb}
+  [data-theme="dark"] .app-shell{background:#111526}
   ]]></b:skin>
 
-  <!-- ==================== 4. TAMPILAN RAPI DI DASHBOARD TATA LETAK ==================== -->
+  <!-- ==================== 4. DASHBOARD TATA LETAK RAPI & VISUAL ==================== -->
   <b:template-skin><![CDATA[
   body#layout {
-    background: #eef2f6 !important;
+    background: #eef0f7 !important;
     padding: 16px !important;
   }
   body#layout .app-shell {
-    max-width: 700px !important;
+    max-width: 740px !important;
     margin: 0 auto !important;
     background: #ffffff !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 14px !important;
-    padding: 14px !important;
+    border: 1px solid #cfd5e6 !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
   }
   body#layout .app-header,
   body#layout .bottom-nav,
@@ -98,14 +95,17 @@
     width: 100% !important;
     height: auto !important;
     box-shadow: none !important;
-    border: 1px dashed #94a3b8 !important;
-    border-radius: 10px !important;
+    border: 1.5px dashed #94a3b8 !important;
+    border-radius: 12px !important;
     margin-bottom: 12px !important;
     padding: 10px !important;
     background: #f8fafc !important;
   }
   body#layout .header-actions,
   body#layout .search-panel,
+  body#layout .read-progress-track,
+  body#layout .study-dashboard,
+  body#layout .continue-card,
   body#layout .drawer-backdrop,
   body#layout .drawer-head,
   body#layout .drawer-tabs,
@@ -115,17 +115,41 @@
   body#layout .drawer-pane[data-pane="menu"] {
     display: block !important;
   }
-  body#layout .pr-section {
-    background: #fef3c7 !important;
-    border: 1px dashed #d97706 !important;
-    border-radius: 10px !important;
+  body#layout .hero-banner-section {
+    background: #ede9fe !important;
+    border: 1.5px dashed #5b3fd9 !important;
+    border-radius: 12px !important;
     padding: 8px !important;
     margin-bottom: 10px !important;
   }
+  body#layout .pr-section {
+    background: #fef3c7 !important;
+    border: 1.5px dashed #d97706 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  body#layout .program-grid-section {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    background: #e6f7f6 !important;
+    border: 1.5px dashed #0ea5a0 !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+  }
   body#layout .pinned-section {
-    background: #eef2ff !important;
-    border: 1px dashed #5a67d8 !important;
-    border-radius: 10px !important;
+    background: #f0edff !important;
+    border: 1.5px dashed #5b3fd9 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  body#layout .promo-banner-section {
+    background: #fff2e8 !important;
+    border: 1.5px dashed #f97316 !important;
+    border-radius: 12px !important;
     padding: 8px !important;
     margin-bottom: 10px !important;
   }
@@ -134,7 +158,7 @@
   }
   ]]></b:template-skin>
 
-  <!-- ==================== 5. JSON-LD WEBSITE (HOMEPAGE) ==================== -->
+  <!-- ==================== 5. JSON-LD WEBSITE ==================== -->
   <b:if cond='data:view.isHomepage'>
     <script type='application/ld+json'>
     {
@@ -158,25 +182,25 @@
     <!-- ==================== HEADER STICKY ==================== -->
     <header class='app-header'>
       <div class='header-brand'>
-        <b:section id='header-brand' maxwidgets='1' name='Header &amp; Logo Blog' showaddelement='no'>
-          <b:widget id='Header1' locked='true' title='Header' type='Header' version='2' visible='true'>
+        <b:section id='header-brand' maxwidgets='1' name='Header &amp; Logo HD (Saku Math)' showaddelement='no'>
+          <b:widget id='Header1' locked='true' title='Saku Math' type='Header' version='2' visible='true'>
             <b:includable id='main'>
               <b:if cond='data:image'>
                 <a expr:href='data:blog.homepageUrl' expr:title='data:title'>
-                  <img class='brand-logo' expr:alt='data:title' expr:src='data:image'/>
+                  <img class='brand-logo' decoding='async' expr:alt='data:title' expr:src='data:image'/>
                 </a>
               <b:else/>
                 <b:if cond='data:view.isHomepage'>
                   <h1 class='brand-title'>
                     <a expr:href='data:blog.homepageUrl'>
-                      <span class='brand-dot'></span>
+                      <span class='brand-mark'>S</span>
                       <span><data:title/></span>
                     </a>
                   </h1>
                 <b:else/>
                   <div class='brand-title'>
                     <a expr:href='data:blog.homepageUrl'>
-                      <span class='brand-dot'></span>
+                      <span class='brand-mark'>S</span>
                       <span><data:title/></span>
                     </a>
                   </div>
@@ -196,7 +220,7 @@
           <svg viewBox='0 0 24 24'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
         </button>
 
-        <button aria-label='Buka daftar bookmark dan progres' class='icon-btn' data-open-drawer='saved' type='button'>
+        <button aria-label='Buka simpanan dan progres' class='icon-btn' data-open-drawer='saved' type='button'>
           <svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
           <span class='count-dot' id='saved-count-dot'></span>
         </button>
@@ -205,12 +229,18 @@
           <svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg>
         </button>
       </div>
+
+      <b:if cond='data:view.isSingleItem'>
+        <div class='read-progress-track'>
+          <div class='read-progress-bar' id='read-progress-bar'></div>
+        </div>
+      </b:if>
     </header>
 
     <!-- Panel Pencarian Cepat -->
     <div class='search-panel' id='search-panel'>
       <form class='search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
-        <input aria-label='Kata kunci pencarian' name='q' placeholder='Cari materi, rumus, atau latihan TKA...' required='required' type='search'/>
+        <input aria-label='Kata kunci pencarian' name='q' placeholder='Cari bab, rumus, atau soal TKA...' required='required' type='search'/>
         <button class='search-submit' type='submit'>Cari</button>
       </form>
     </div>
@@ -218,89 +248,306 @@
     <!-- ==================== KONTEN UTAMA ==================== -->
     <main class='app-main' id='main-content'>
 
-      <!-- SLOT ATAS BERANDA & ARSIP (Diatur 100% dari Menu Tata Letak) -->
-      <b:if cond='data:view.isMultipleItems'>
-        <div class='home-slots'>
+      <!-- BERANDA ALA COURSE APP ZENIUS -->
+      <b:if cond='data:view.isHomepage'>
+        <div class='hero-wrap'>
 
-          <!-- SLOT 1: PAPAN PR / TUGAS AKTIF -->
-          <b:section class='pr-section' cond='data:view.isHomepage' id='papan-pr' name='Slot 1: Papan PR / Tugas Aktif' showaddelement='yes'>
-            <b:widget id='HTML1' locked='false' title='PR AKTIF MINGGU INI' type='HTML' version='2' visible='true'>
-              <b:widget-settings>
-                <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Tugas Kelas:&lt;/strong&gt; Silakan edit kotak ini dari menu &lt;strong&gt;Tata Letak &#8594; Slot 1: Papan PR&lt;/strong&gt; untuk menyematkan PR terbaru dan tenggat waktunya.&lt;/p&gt;</b:widget-setting>
-              </b:widget-settings>
+          <!-- SLOT GAMBAR HERO HD (Upload lewat Tata Letak) -->
+          <b:section class='hero-banner-section' id='hero-banner' maxwidgets='1' name='Hero Banner Utama HD (Rasio 16:7)' showaddelement='yes'>
+            <b:widget id='ImageHero1' locked='false' title='Belajar Matematika Jadi Seru' type='Image' version='2' visible='true'>
               <b:includable id='main'>
+                <b:if cond='data:sourceUrl'>
+                  <div class='hero-banner-card has-hd-img'>
+                    <img class='hero-banner-img' decoding='async' expr:alt='data:title' expr:src='data:sourceUrl'/>
+                    <div class='hero-banner-overlay'>
+                      <span class='hero-kicker'>Saku Math &#183; Ruang Belajar</span>
+                      <b:if cond='data:title != ""'>
+                        <h2 class='hero-banner-title'><data:title/></h2>
+                      </b:if>
+                      <b:if cond='data:caption != ""'>
+                        <p class='hero-banner-sub'><data:caption/></p>
+                      </b:if>
+                    </div>
+                    <b:if cond='data:link != ""'>
+                      <a aria-label='Buka banner utama' class='tile-overlay-link' expr:href='data:link'></a>
+                    </b:if>
+                  </div>
+                <b:else/>
+                  <div class='hero-banner-card'>
+                    <div class='hero-banner-fallback'>
+                      <span class='hero-kicker'>Saku Math &#183; Ruang Belajar</span>
+                      <h2 class='hero-banner-title'>
+                        <b:eval expr='data:title != "" ? data:title : "Belajar Matematika Jadi Seru"'/>
+                      </h2>
+                      <p class='hero-banner-sub'>
+                        <b:eval expr='data:caption != "" ? data:caption : "Materi terstruktur, latihan TKA, kuis interaktif, dan catatan penting dalam satu aplikasi ringan."'/>
+                      </p>
+                    </div>
+                    <b:if cond='data:link != ""'>
+                      <a aria-label='Buka banner utama' class='tile-overlay-link' expr:href='data:link'></a>
+                    </b:if>
+                  </div>
+                </b:if>
+              </b:includable>
+            </b:widget>
+          </b:section>
+
+          <!-- DASHBOARD PROGRES SISWA (Otomatis dari app.js) -->
+          <section aria-label='Progres Belajarmu' class='study-dashboard'>
+            <div class='dash-top'>
+              <div>
+                <h2 class='dash-greet' id='dash-greet'>Halo, siap belajar?</h2>
+                <p class='dash-sub' id='dash-sub'>Mulai selesaikan materi dan kuis untuk naik level.</p>
+              </div>
+              <span class='dash-level-pill' id='dash-level-pill'>Lv.1 &#183; Pemula</span>
+            </div>
+            <div class='dash-progress-track'>
+              <div class='dash-progress-bar' id='dash-progress-bar'></div>
+            </div>
+            <div class='dash-stats'>
+              <div class='stat-tile'>
+                <span class='stat-num is-teal' id='stat-done'>0</span>
+                <span class='stat-label'>Materi Paham</span>
+              </div>
+              <div class='stat-tile'>
+                <span class='stat-num is-orange' id='stat-quiz'>0</span>
+                <span class='stat-label'>Kuis Tuntas</span>
+              </div>
+              <div class='stat-tile'>
+                <span class='stat-num is-purple' id='stat-saved'>0</span>
+                <span class='stat-label'>Tersimpan</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- KARTU LANJUTKAN BELAJAR (Otomatis Muncul Setelah Membuka Materi) -->
+          <div class='continue-card' id='continue-card'>
+            <div class='continue-info'>
+              <div class='continue-kicker'>Lanjutkan Terakhir Dibaca</div>
+              <p class='continue-title' id='continue-title'>-</p>
+            </div>
+            <a class='btn-primary' href='#' id='continue-link'>Lanjut &#8594;</a>
+          </div>
+
+        </div>
+
+        <!-- SLOT MISI / PAPAN PR AKTIF (Bisa di-hide 1 klik di Tata Letak) -->
+        <b:section class='pr-section' id='papan-pr' name='Misi &amp; Papan PR Aktif' showaddelement='yes'>
+          <b:widget id='HTML1' locked='false' title='PR AKTIF MINGGU INI' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Tugas Kelas:&lt;/strong&gt; Edit kotak ini lewat &lt;strong&gt;Tata Letak &#8594; Misi &amp;amp; Papan PR Aktif&lt;/strong&gt; untuk menyematkan tugas dan tenggat pengumpulan.&lt;/p&gt;</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='pr-head'>
+                <span class='pr-icon-box'>
+                  <svg viewBox='0 0 24 24'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
+                </span>
                 <b:if cond='data:title != ""'>
                   <h2 class='widget-title'><data:title/></h2>
                 </b:if>
-                <div class='widget-content'>
-                  <data:content/>
+              </div>
+              <div class='widget-content'>
+                <data:content/>
+              </div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- GRID 2x2 PROGRAM & TOPIK HD (Upload Gambar HD per Kartu via Tata Letak!) -->
+        <div class='section-head'>
+          <h2 class='section-title'>Jelajahi Program Belajar</h2>
+        </div>
+
+        <b:section class='program-grid-section' id='program-grid' name='Kartu Program HD (Grid 2x2 - Rasio 16:10)' showaddelement='yes'>
+
+          <b:widget id='Image1' locked='false' title='Materi Matematika' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='course-tile'>
+                <div class='tile-media'>
+                  <b:if cond='data:sourceUrl'>
+                    <img class='tile-img' decoding='async' expr:alt='data:title' expr:src='data:sourceUrl' loading='lazy'/>
+                  <b:else/>
+                    <div class='tile-fallback tone-teal'>
+                      <svg viewBox='0 0 24 24'><path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/></svg>
+                    </div>
+                  </b:if>
                 </div>
-              </b:includable>
-            </b:widget>
-          </b:section>
+                <div class='tile-body'>
+                  <h3 class='tile-title'><data:title/></h3>
+                  <p class='tile-desc'><b:eval expr='data:caption != "" ? data:caption : "Konsep jelas &amp; contoh soal"'/></p>
+                </div>
+                <b:if cond='data:link != ""'>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' expr:href='data:link'></a>
+                <b:else/>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' href='/search/label/Materi'></a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
 
-          <!-- SLOT 2: CHIP FILTER KATEGORI HORIZONTAL -->
-          <b:section class='chip-section' id='chip-filter' name='Slot 2: Chip Filter Kategori' showaddelement='yes'>
-            <b:widget id='Label1' locked='false' title='Kategori' type='Label' version='2' visible='true'>
-              <b:includable id='main'>
-                <ul class='chip-list'>
+          <b:widget id='Image2' locked='false' title='Siap TKA' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='course-tile'>
+                <div class='tile-media'>
+                  <b:if cond='data:sourceUrl'>
+                    <img class='tile-img' decoding='async' expr:alt='data:title' expr:src='data:sourceUrl' loading='lazy'/>
+                  <b:else/>
+                    <div class='tile-fallback tone-orange'>
+                      <svg viewBox='0 0 24 24'><path d='M12 2 2 7l10 5 10-5-10-5z'/><path d='M2 17l10 5 10-5'/><path d='M2 12l10 5 10-5'/></svg>
+                    </div>
+                  </b:if>
+                </div>
+                <div class='tile-body'>
+                  <h3 class='tile-title'><data:title/></h3>
+                  <p class='tile-desc'><b:eval expr='data:caption != "" ? data:caption : "Bank soal &amp; strategi ujian"'/></p>
+                </div>
+                <b:if cond='data:link != ""'>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' expr:href='data:link'></a>
+                <b:else/>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' href='/search/label/TKA'></a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='Image3' locked='false' title='Kuis Interaktif' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='course-tile'>
+                <div class='tile-media'>
+                  <b:if cond='data:sourceUrl'>
+                    <img class='tile-img' decoding='async' expr:alt='data:title' expr:src='data:sourceUrl' loading='lazy'/>
+                  <b:else/>
+                    <div class='tile-fallback tone-purple'>
+                      <svg viewBox='0 0 24 24'><path d='M13 2 3 14h7l-1 8 10-12h-7l1-8z'/></svg>
+                    </div>
+                  </b:if>
+                </div>
+                <div class='tile-body'>
+                  <h3 class='tile-title'><data:title/></h3>
+                  <p class='tile-desc'><b:eval expr='data:caption != "" ? data:caption : "Timer &amp; skor otomatis"'/></p>
+                </div>
+                <b:if cond='data:link != ""'>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' expr:href='data:link'></a>
+                <b:else/>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' href='/search/label/Quiz'></a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='Image4' locked='false' title='Rumus &amp; Info' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='course-tile'>
+                <div class='tile-media'>
+                  <b:if cond='data:sourceUrl'>
+                    <img class='tile-img' decoding='async' expr:alt='data:title' expr:src='data:sourceUrl' loading='lazy'/>
+                  <b:else/>
+                    <div class='tile-fallback tone-sky'>
+                      <svg viewBox='0 0 24 24'><rect height='18' rx='2' width='16' x='4' y='3'/><path d='M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2'/></svg>
+                    </div>
+                  </b:if>
+                </div>
+                <div class='tile-body'>
+                  <h3 class='tile-title'><data:title/></h3>
+                  <p class='tile-desc'><b:eval expr='data:caption != "" ? data:caption : "Cheatsheet &amp; tips belajar"'/></p>
+                </div>
+                <b:if cond='data:link != ""'>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' expr:href='data:link'></a>
+                <b:else/>
+                  <a expr:aria-label='data:title' class='tile-overlay-link' href='/search/label/Info'></a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+
+        </b:section>
+      </b:if>
+
+      <!-- CHIP FILTER KATEGORI HORIZONTAL (Homepage & Label) -->
+      <b:if cond='data:view.isMultipleItems'>
+        <b:section class='chip-section' id='chip-filter' name='Filter Label Horizontal' showaddelement='yes'>
+          <b:widget id='Label1' locked='false' title='Kategori' type='Label' version='2' visible='true'>
+            <b:includable id='main'>
+              <ul class='chip-list'>
+                <li>
+                  <a expr:class='data:view.isHomepage ? "is-active" : ""' expr:href='data:blog.homepageUrl'>Semua</a>
+                </li>
+                <b:loop values='data:labels' var='label'>
                   <li>
-                    <a expr:class='data:view.isHomepage ? "is-active" : ""' expr:href='data:blog.homepageUrl'>Semua</a>
+                    <a expr:href='data:label.url'><data:label.name/></a>
                   </li>
-                  <b:loop values='data:labels' var='label'>
-                    <li>
-                      <a expr:href='data:label.url'><data:label.name/></a>
-                    </li>
-                  </b:loop>
-                </ul>
-              </b:includable>
-            </b:widget>
-          </b:section>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </b:if>
 
-          <!-- SLOT 3: PIN MATERI / SOROTAN UTAMA -->
-          <b:section class='pinned-section' cond='data:view.isHomepage' id='pin-materi' maxwidgets='1' name='Slot 3: Pin Materi / Sorotan Utama' showaddelement='yes'>
-            <b:widget id='FeaturedPost1' locked='false' title='DISOROT / PINNED' type='FeaturedPost' version='2' visible='true'>
-              <b:includable id='main'>
-                <b:loop values='data:posts' var='post'>
-                  <span class='pinned-label'>
+      <!-- PIN MATERI / SOROTAN UTAMA HD (FeaturedPost1) -->
+      <b:if cond='data:view.isHomepage'>
+        <b:section class='pinned-section' id='pin-materi' maxwidgets='1' name='Fokus Minggu Ini / Pin Materi (FeaturedPost)' showaddelement='yes'>
+          <b:widget id='FeaturedPost1' locked='false' title='REKOMENDASI GURU' type='FeaturedPost' version='2' visible='true'>
+            <b:includable id='main'>
+              <b:loop values='data:posts' var='post'>
+                <div class='pinned-media'>
+                  <b:if cond='data:showFirstImage and data:post.featuredImage'>
+                    <a expr:href='data:post.url'>
+                      <img class='pinned-thumb' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1200, "16:9")' loading='lazy'/>
+                    </a>
+                  </b:if>
+                  <span class='pinned-floating-tag'>
                     <b:eval expr='data:title != "" ? data:title : "Disematkan"'/>
                   </span>
-                  <div expr:class='data:showFirstImage and data:post.featuredImage ? "pinned-grid has-thumb" : "pinned-grid"'>
-                    <b:if cond='data:showFirstImage and data:post.featuredImage'>
-                      <a expr:href='data:post.url'>
-                        <img class='pinned-thumb' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 420)' loading='lazy'/>
-                      </a>
-                    </b:if>
-                    <div>
-                      <b:if cond='data:showPostTitle'>
-                        <h2 class='pinned-title'>
-                          <a expr:href='data:post.url'><data:post.title/></a>
-                        </h2>
-                      </b:if>
-                      <b:if cond='data:showSnippet'>
-                        <p class='pinned-snippet'>
-                          <b:eval expr='snippet(data:post.snippets.short, { length: 135 })'/>
-                        </p>
-                      </b:if>
-                      <a class='pinned-cta' expr:href='data:post.url'>Pelajari Sekarang &#8594;</a>
-                    </div>
-                  </div>
-                </b:loop>
-              </b:includable>
-            </b:widget>
-          </b:section>
+                </div>
+                <div class='pinned-content'>
+                  <b:if cond='data:showPostTitle'>
+                    <h2 class='pinned-title'>
+                      <a expr:href='data:post.url'><data:post.title/></a>
+                    </h2>
+                  </b:if>
+                  <b:if cond='data:showSnippet'>
+                    <p class='pinned-snippet'>
+                      <b:eval expr='snippet(data:post.snippets.short, { length: 140 })'/>
+                    </p>
+                  </b:if>
+                  <a class='btn-primary' expr:href='data:post.url'>Mulai Belajar &#8594;</a>
+                </div>
+              </b:loop>
+            </b:includable>
+          </b:widget>
+        </b:section>
 
-        </div>
+        <!-- BANNER POSTER HD OPSIONAL (Tampil hanya setelah diisi gambar di Tata Letak) -->
+        <b:section class='promo-banner-section' id='promo-banner' name='Banner Poster / Info HD (Opsional)' showaddelement='yes'>
+          <b:widget id='ImagePromo1' locked='false' title='Poster Info Terbaru' type='Image' version='2' visible='true'>
+            <b:includable id='main'>
+              <b:if cond='data:sourceUrl'>
+                <div class='promo-card'>
+                  <img decoding='async' expr:alt='data:title' expr:src='data:sourceUrl' loading='lazy'/>
+                  <b:if cond='data:caption != ""'>
+                    <div class='promo-caption'>
+                      <span><data:caption/></span>
+                      <span style='color:var(--accent);'>&#8594;</span>
+                    </div>
+                  </b:if>
+                  <b:if cond='data:link != ""'>
+                    <a expr:aria-label='data:title' class='tile-overlay-link' expr:href='data:link'></a>
+                  </b:if>
+                </div>
+              </b:if>
+            </b:includable>
+          </b:widget>
+        </b:section>
       </b:if>
 
       <!-- ==================== AREA POSTINGAN & HALAMAN (BLOG1) ==================== -->
-      <b:section id='main-blog' maxwidgets='1' name='Konten Utama (Postingan &amp; Halaman)' showaddelement='no'>
+      <b:section id='main-blog' maxwidgets='1' name='Daftar Modul &amp; Isi Materi' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2' visible='true'>
           <b:includable id='main'>
 
-            <!-- Halaman 404 Error -->
+            <!-- Halaman 404 -->
             <b:if cond='data:view.isError'>
-              <div class='entry-card' style='text-align:center;padding:40px 20px;'>
+              <div class='entry-card' style='text-align:center;padding:42px 20px;'>
                 <span class='badge cat-tka'>404</span>
                 <h1 class='entry-title'>Halaman Tidak Ditemukan</h1>
                 <p style='color:var(--text-muted);margin-bottom:20px;'>Materi atau tautan yang kamu cari mungkin sudah dipindahkan.</p>
@@ -308,7 +555,7 @@
               </div>
             </b:if>
 
-            <!-- TAMPILAN DAFTAR ARTIKEL -->
+            <!-- GRID KARTU MODUL (BERANDA, LABEL, PENCARIAN, ARSIP) -->
             <b:if cond='data:view.isMultipleItems'>
 
               <b:if cond='data:view.isLabelSearch'>
@@ -327,25 +574,40 @@
                   <a expr:href='data:blog.homepageUrl'>Beranda</a>
                 </div>
               <b:else/>
-                <div class='feed-header'>
-                  <h2 class='feed-heading'>Materi &amp; Info Terbaru</h2>
+                <div class='section-head first'>
+                  <h2 class='section-title'>Modul &amp; Info Terbaru</h2>
                 </div>
               </b:if>
 
               <b:if cond='data:posts.empty'>
                 <div class='entry-card' style='text-align:center;padding:34px 18px;'>
-                  <p style='margin:0;color:var(--text-muted);'>Belum ada materi atau postingan yang cocok dengan pencarian ini.</p>
+                  <p style='margin:0;color:var(--text-muted);'>Belum ada materi atau soal yang cocok dengan filter ini.</p>
                 </div>
               <b:else/>
                 <div class='post-list'>
                   <b:loop values='data:posts' var='post'>
                     <article class='post-card' expr:data-url='data:post.url'>
 
-                      <div class='post-card-top'>
+                      <div class='post-card-media'>
+                        <button class='card-bm-btn' expr:data-title='data:post.title' expr:data-url='data:post.url' title='Simpan materi' type='button'>
+                          <svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
+                        </button>
+                        <a expr:href='data:post.url' style='display:block;width:100%;height:100%;'>
+                          <b:if cond='data:post.featuredImage'>
+                            <img class='post-card-img' decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 800, "16:10")' loading='lazy'/>
+                          <b:elseif cond='data:post.labels'/>
+                            <div class='post-card-fallback' expr:data-label='data:post.labels.first.name'></div>
+                          <b:else/>
+                            <div class='post-card-fallback' data-label='Modul'></div>
+                          </b:if>
+                        </a>
+                      </div>
+
+                      <div class='post-card-content'>
                         <div class='post-badges'>
                           <b:if cond='data:post.labels'>
                             <b:loop index='i' values='data:post.labels' var='label'>
-                              <b:if cond='data:i lt 3'>
+                              <b:if cond='data:i lt 2'>
                                 <a class='badge' expr:data-label='data:label.name' expr:href='data:label.url'><data:label.name/></a>
                               </b:if>
                             </b:loop>
@@ -353,35 +615,25 @@
                             <span class='badge cat-info'>Artikel</span>
                           </b:if>
                         </div>
-                      </div>
 
-                      <div class='post-card-body'>
-                        <div class='post-card-text'>
-                          <h3 class='post-card-title'>
-                            <a expr:href='data:post.url'><data:post.title/></a>
-                          </h3>
-                          <p class='post-card-snippet'>
-                            <b:eval expr='snippet(data:post.body, { length: 135, links: false, linebreaks: false })'/>
-                          </p>
+                        <h3 class='post-card-title'>
+                          <a expr:href='data:post.url'><data:post.title/></a>
+                        </h3>
+
+                        <p class='post-card-snippet'>
+                          <b:eval expr='snippet(data:post.body, { length: 110, links: false, linebreaks: false })'/>
+                        </p>
+
+                        <div class='post-card-foot'>
+                          <span><data:post.date/></span>
+                          <a class='post-card-cta' expr:href='data:post.url'>Buka &#8594;</a>
                         </div>
-
-                        <b:if cond='data:post.featuredImage'>
-                          <a expr:href='data:post.url'>
-                            <img class='post-card-thumb' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 200, "1:1")' loading='lazy'/>
-                          </a>
-                        </b:if>
-                      </div>
-
-                      <div class='post-card-foot'>
-                        <span><data:post.date/></span>
-                        <a expr:href='data:post.url' style='font-weight:700;'>Buka &#8594;</a>
                       </div>
 
                     </article>
                   </b:loop>
                 </div>
 
-                <!-- Navigasi Halaman -->
                 <b:if cond='data:newerPageUrl or data:olderPageUrl'>
                   <nav aria-label='Navigasi halaman' class='blog-pager'>
                     <b:if cond='data:newerPageUrl'>
@@ -398,11 +650,18 @@
 
             </b:if>
 
-            <!-- TAMPILAN SINGLE POST & HALAMAN STATIS -->
+            <!-- TAMPILAN COURSE PLAYER (SINGLE POST & HALAMAN STATIS) -->
             <b:if cond='data:view.isSingleItem'>
               <b:loop values='data:posts' var='post'>
 
-                <article class='entry-card'>
+                <div class='lesson-topbar'>
+                  <button class='back-btn' expr:data-home='data:blog.homepageUrl' id='btn-back' type='button'>
+                    &#8592; Kembali
+                  </button>
+                  <span class='badge badge-time' id='lesson-read-time'>Memuat...</span>
+                </div>
+
+                <article class='entry-card' data-lesson-meta='true' expr:data-title='data:post.title' expr:data-url='data:post.url'>
 
                   <b:if cond='data:view.isPost'>
                     <nav aria-label='Breadcrumb' class='breadcrumbs'>
@@ -412,7 +671,7 @@
                         <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
                         <span>/</span>
                       </b:if>
-                      <span>Artikel</span>
+                      <span>Modul</span>
                     </nav>
 
                     <b:if cond='data:post.labels'>
@@ -448,11 +707,27 @@
                         <span>Tandai Paham</span>
                       </button>
                     </b:if>
+
+                    <button class='pill-btn' expr:data-title='data:post.title' expr:data-url='data:post.url' id='btn-share' type='button'>
+                      <svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98'/></svg>
+                      <span>Bagikan</span>
+                    </button>
                   </div>
 
                   <div class='post-body'>
                     <data:post.body/>
                   </div>
+
+                  <!-- KARTU SELESAIKAN PELAJARAN (ALA COURSE APP) -->
+                  <b:if cond='data:view.isPost'>
+                    <div class='lesson-complete-card'>
+                      <div>
+                        <h3>Sudah paham materi ini?</h3>
+                        <p>Tandai selesai agar progres dan level belajarmu naik di Beranda.</p>
+                      </div>
+                      <button class='btn-primary' expr:data-url='data:post.url' id='btn-complete-bottom' type='button'>Tandai Selesai</button>
+                    </div>
+                  </b:if>
 
                 </article>
 
@@ -533,27 +808,26 @@
                   //]]></script>
                 </b:if>
 
-                <!-- PEMUATAN KONDISIONAL MESIN KUIS TKA -->
+                <!-- PEMUATAN KONDISIONAL QUIZ.JS (hmdan-tsn/saku-math@v1.0.1) -->
                 <b:if cond='data:view.isPage or (data:post.labels and (data:post.labels any (l =&gt; l.name in ["TKA","tka","Quiz","quiz","Kuis","kuis","Latihan","latihan","PR","pr"] or l.name contains "TKA" or l.name contains "Quiz" or l.name contains "Kuis" or l.name contains "Latihan")))'>
-                  <!-- [GANTI 2/3] Tautan quiz.js dari GitHub + jsDelivr -->
                   <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/quiz.js'></script>
                 </b:if>
 
-                <!-- Navigasi Post Sebelumnya / Berikutnya -->
+                <!-- Navigasi Antar Modul -->
                 <b:if cond='data:view.isPost and (data:newerPageUrl or data:olderPageUrl)'>
-                  <nav aria-label='Artikel terkait' class='blog-pager'>
+                  <nav aria-label='Modul terkait' class='blog-pager'>
                     <b:if cond='data:newerPageUrl'>
-                      <a class='pager-link' expr:href='data:newerPageUrl'>&#8592; Materi Lebih Baru</a>
+                      <a class='pager-link' expr:href='data:newerPageUrl'>&#8592; Modul Lebih Baru</a>
                     <b:else/>
                       <span></span>
                     </b:if>
                     <b:if cond='data:olderPageUrl'>
-                      <a class='pager-link' expr:href='data:olderPageUrl'>Materi Sebelumnya &#8594;</a>
+                      <a class='pager-link' expr:href='data:olderPageUrl'>Modul Sebelumnya &#8594;</a>
                     </b:if>
                   </nav>
                 </b:if>
 
-                <!-- Kotak Diskusi & Komentar -->
+                <!-- Diskusi & Komentar -->
                 <b:if cond='data:post.allowComments'>
                   <section class='comments-wrap' id='comments'>
                     <h3>Diskusi &amp; Tanya Jawab (<data:post.numberOfComments/>)</h3>
@@ -587,8 +861,8 @@
         </b:widget>
       </b:section>
 
-      <!-- SLOT WIDGET TAMBAHAN -->
-      <b:section class='extra-widgets' id='extra-widgets' name='Slot Tambahan (Artikel Populer / Info)' showaddelement='yes'>
+      <!-- MODUL POPULER (Peringkat 01 - 04) -->
+      <b:section class='extra-widgets' id='extra-widgets' name='Modul Terpopuler &amp; Widget Tambahan' showaddelement='yes'>
         <b:widget id='PopularPosts1' locked='false' title='Paling Sering Dipelajari' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
@@ -600,15 +874,13 @@
             <b:if cond='data:title != ""'>
               <h2 class='widget-title'><data:title/></h2>
             </b:if>
-            <ul style='list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;'>
+            <ol class='popular-list'>
               <b:loop values='data:posts' var='post'>
-                <li style='padding-bottom:10px;border-bottom:1px dashed var(--border);'>
-                  <a expr:href='data:post.url' style='font-size:0.93rem;font-weight:600;color:var(--text-primary);'>
-                    <data:post.title/>
-                  </a>
+                <li>
+                  <a expr:href='data:post.url'><data:post.title/></a>
                 </li>
               </b:loop>
-            </ul>
+            </ol>
           </b:includable>
         </b:widget>
       </b:section>
@@ -617,10 +889,10 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class='app-footer'>
-      <b:section id='footer-sec' maxwidgets='1' name='Footer' showaddelement='yes'>
+      <b:section id='footer-sec' maxwidgets='1' name='Footer Saku Math' showaddelement='yes'>
         <b:widget id='HTML2' locked='false' title='Footer' type='HTML' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='content'>Ruang belajar matematika &amp; persiapan TKA.</b:widget-setting>
+            <b:widget-setting name='content'>Belajar matematika asik &amp; persiapan TKA.</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
             <div>&#169; <span id='footer-year'></span> <strong><data:blog.title/></strong> &#183; <data:content/></div>
@@ -629,7 +901,7 @@
       </b:section>
     </footer>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR (5 MENU UTAMA) ==================== -->
+    <!-- ==================== PILL DOCK BOTTOM NAVIGATION (5 MENU) ==================== -->
     <nav aria-label='Navigasi Utama' class='bottom-nav'>
       <b:section id='bottom-nav' maxwidgets='1' name='Bottom Navigation (5 Menu Utama)' showaddelement='no'>
         <b:widget id='LinkList1' locked='true' title='Navigasi Bawah' type='LinkList' version='2' visible='true'>
@@ -664,9 +936,9 @@
 
   <!-- ==================== SLIDE-OVER DRAWER ==================== -->
   <div class='drawer-backdrop' id='drawer-backdrop'></div>
-  <aside aria-label='Menu dan Catatan Siswa' class='app-drawer' id='app-drawer'>
+  <aside aria-label='Menu dan Progres Siswa' class='app-drawer' id='app-drawer'>
     <div class='drawer-head'>
-      <h2 class='drawer-title'>Menu &amp; Catatan</h2>
+      <h2 class='drawer-title'>Saku Math</h2>
       <button aria-label='Tutup menu' class='icon-btn' id='btn-drawer-close' type='button'>
         <svg viewBox='0 0 24 24'><path d='M18 6 6 18M6 6l12 12'/></svg>
       </button>
@@ -674,12 +946,12 @@
 
     <div class='drawer-tabs'>
       <button class='drawer-tab is-active' data-tab='menu' type='button'>Halaman</button>
-      <button class='drawer-tab' data-tab='saved' type='button'>Tersimpan</button>
+      <button class='drawer-tab' data-tab='saved' type='button'>Progres &amp; Simpanan</button>
     </div>
 
     <div class='drawer-body'>
       <div class='drawer-pane is-active' data-pane='menu'>
-        <b:section class='drawer-pages' id='drawer-pages' name='Menu Laci (Daftar Halaman Statis)' showaddelement='yes'>
+        <b:section class='drawer-pages' id='drawer-pages' name='Menu Laci (Daftar Halaman)' showaddelement='yes'>
           <b:widget id='PageList1' locked='false' title='Daftar Halaman' type='PageList' version='2' visible='true'>
             <b:includable id='main'>
               <ul>
@@ -695,13 +967,22 @@
       </div>
 
       <div class='drawer-pane' data-pane='saved'>
-        <div class='saved-summary' id='saved-progress-summary'>Progres belajar: 0 materi ditandai Sudah Paham</div>
+        <div class='saved-metrics'>
+          <div class='saved-metric-box'>
+            <strong id='drawer-stat-done'>0</strong>
+            <span>Materi Paham</span>
+          </div>
+          <div class='saved-metric-box'>
+            <strong id='drawer-stat-quiz'>0</strong>
+            <span>Kuis Tuntas</span>
+          </div>
+        </div>
         <div class='saved-list' id='saved-bookmark-list'></div>
       </div>
     </div>
   </aside>
 
-  <!-- Tahun Footer Otomatis + App JS Utama -->
+  <!-- Tahun Footer Otomatis + App JS CDN (hmdan-tsn/saku-math@v1.0.1) -->
   <script>//<![CDATA[
   (function(){
     var y = document.getElementById('footer-year');
@@ -709,7 +990,6 @@
   })();
   //]]></script>
 
-  <!-- [GANTI 3/3] Tautan app.js Utama dari GitHub + jsDelivr -->
   <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/app.js'></script>
 </body>
 </html>
