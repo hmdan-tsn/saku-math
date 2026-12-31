@@ -1,4 +1,4 @@
-```javascript
+
 /* ============================================================================
    SAKU MATH — CORE APPLICATION SCRIPT FOR BLOGGER v3
    Upload file ini ke repo GitHub (misal: sakumath-theme/app.js)
@@ -1251,4 +1251,3 @@
   initHomepageAnimations();
   initSinglePostFeatures();
 })();
-```
