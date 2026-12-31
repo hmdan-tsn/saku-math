@@ -7,7 +7,7 @@
   <title><data:view.title.escaped/></title>
   <b:include data='blog' name='all-head-content'/>
 
-  <!-- Pre-paint Theme Sync (Mencegah kedip putih/gelap saat pindah halaman MPA) -->
+  <!-- Pre-paint Theme Sync -->
   <script>//<![CDATA[
   (function(){try{var s=JSON.parse(localStorage.getItem("sakumath_prod_state_v3")||localStorage.getItem("sakumath_prod_state_v2")||"{}");if(s.theme==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}})();
   //]]></script>
@@ -17,7 +17,7 @@
   <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
 
-  <!-- Tailwind CSS CDN (Aktif di semua halaman agar bebas bangun UI Tools baru pakai utility class) -->
+  <!-- Tailwind CSS CDN -->
   <script src='https://cdn.tailwindcss.com'></script>
   <script>//<![CDATA[
   if (window.tailwind) {
@@ -33,10 +33,10 @@
   }
   //]]></script>
 
-  <!-- Alpine.js (~15KB — Framework reaktif ringan untuk halaman Tools kustom) -->
+  <!-- Alpine.js (Ringan untuk halaman Tools kustom) -->
   <script defer='defer' src='https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js'></script>
 
-  <!-- GSAP + ScrollTrigger (Kondisional: HANYA dimuat di Homepage agar halaman lain super ringan) -->
+  <!-- GSAP + ScrollTrigger (Kondisional: HANYA di Homepage) -->
   <b:if cond='data:view.isHomepage'>
     <script defer='defer' src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'></script>
     <script defer='defer' src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'></script>
@@ -44,8 +44,7 @@
 
   <b:skin><![CDATA[
 /* =====================================================================
-   SAKU MATH v3.0 — MULTI-PAGE (MPA) + TOOLS HUB + APP MODE
-   Ringan, SEO-First, Framework-Ready (Tailwind + Alpine.js)
+   SAKU MATH v3.1 — MULTI-PAGE + TATA LETAK DINAMIS + FLAT COLORFUL SVG
    ===================================================================== */
 :root {
   --bg-outer: #08090c;
@@ -76,6 +75,8 @@
   --accent-sky-soft: rgba(56, 189, 248, 0.15);
   --accent-green: #22c55e;
   --accent-green-soft: rgba(34, 197, 94, 0.14);
+  --accent-rose: #f43f5e;
+  --accent-rose-soft: rgba(244, 63, 94, 0.15);
   --accent-red: #ef4444;
   --accent-red-soft: rgba(239, 68, 68, 0.15);
 
@@ -115,6 +116,8 @@
   --accent-sky-soft: #e9f5ff;
   --accent-green: #16a34a;
   --accent-green-soft: #e9f9ef;
+  --accent-rose: #e11d48;
+  --accent-rose-soft: #fff1f2;
   --accent-red: #dc2626;
   --accent-red-soft: #fef2f2;
 
@@ -122,10 +125,7 @@
   --shell-shadow: 0 24px 64px rgba(24, 26, 37, 0.14);
 }
 
-/* Mode Workspace Lebar Otomatis untuk Halaman Tool (.saku-tool-app) & Tools Hub */
-body.is-wide-shell {
-  --shell-max: 1120px;
-}
+body.is-wide-shell { --shell-max: 1120px; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -151,8 +151,15 @@ html, body {
   display: none !important;
 }
 
+/* Sembunyikan panel konfigurasi & stash iklan di situs live (Tampil rapi di Tata Letak Blogger) */
+.saku-config-stash,
+#saku-ad-stash,
+.saku-layout-only-banner {
+  display: none;
+}
+
 /* =====================================================================
-   APP SHELL — FLUID HP & ADAPTIVE TABLET/DESKTOP (780px / 1120px TOOLS)
+   APP SHELL
    ===================================================================== */
 .app-shell {
   position: relative;
@@ -176,7 +183,6 @@ html, body {
   }
 }
 
-/* Sticky Glass Header */
 .app-header {
   position: sticky;
   top: 0;
@@ -192,9 +198,7 @@ html, body {
   padding: 0 14px;
 }
 
-@media (min-width: 640px) {
-  .app-header { padding: 0 20px; }
-}
+@media (min-width: 640px) { .app-header { padding: 0 20px; } }
 
 .icon-btn {
   position: relative;
@@ -283,9 +287,7 @@ html, body {
 
 .lesson-progress-track {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
+  left: 0; right: 0; bottom: -1px;
   height: 3px;
   overflow: hidden;
   pointer-events: none;
@@ -297,57 +299,30 @@ html, body {
   transition: width 0.08s linear;
 }
 
-/* =====================================================================
-   ANIMATIONS & UI PRIMITIVES
-   ===================================================================== */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(6deg); }
-}
-@keyframes floatAlt {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(-8deg); }
-}
-@keyframes orbPulse {
-  0%, 100% { transform: scale(1); opacity: 0.42; }
-  50% { transform: scale(1.18); opacity: 0.62; }
-}
-@keyframes shimmerSweep {
-  0% { transform: translateX(-120%) skewX(-18deg); }
-  100% { transform: translateX(240%) skewX(-18deg); }
-}
-@keyframes marqueeScroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes marqueeScrollRev {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulseDot {
-  0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
-  70% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
-}
-@keyframes badgeFloat {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-5px) scale(1.03); }
-}
-@keyframes wordFlip {
-  0% { opacity: 0; transform: translateY(12px); }
-  100% { opacity: 1; transform: translateY(0); }
+.flat-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
 }
 
+/* =====================================================================
+   ANIMATIONS & BUTTONS
+   ===================================================================== */
+@keyframes floatSlow { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(6deg); } }
+@keyframes floatAlt { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(10px) rotate(-8deg); } }
+@keyframes orbPulse { 0%, 100% { transform: scale(1); opacity: 0.42; } 50% { transform: scale(1.18); opacity: 0.62; } }
+@keyframes shimmerSweep { 0% { transform: translateX(-120%) skewX(-18deg); } 100% { transform: translateX(240%) skewX(-18deg); } }
+@keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes marqueeScrollRev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); } 70% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); } 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); } }
+@keyframes badgeFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+@keyframes wordFlip { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+
 .anim-in { animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal.is-in { opacity: 1; transform: translateY(0); }
 
 .math-glyph {
@@ -378,7 +353,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   text-decoration: none;
   transition: transform 0.12s ease, filter 0.15s ease;
 }
@@ -386,8 +361,7 @@ html, body {
   content: "";
   position: absolute;
   top: 0; left: 0;
-  width: 38%;
-  height: 100%;
+  width: 38%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
   animation: shimmerSweep 3.4s infinite ease-in-out;
   pointer-events: none;
@@ -409,10 +383,7 @@ html, body {
   text-decoration: none;
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.12s ease;
 }
-.btn-outline-zen:hover {
-  border-color: var(--zen-gold-border);
-  background: var(--zen-gold-soft);
-}
+.btn-outline-zen:hover { border-color: var(--zen-gold-border); background: var(--zen-gold-soft); }
 .btn-outline-zen:active { transform: scale(0.96); }
 
 /* Marquee */
@@ -423,12 +394,7 @@ html, body {
   mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
 }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  gap: 10px;
-  animation: marqueeScroll 24s linear infinite;
-}
+.marquee-track { display: flex; width: max-content; gap: 10px; animation: marqueeScroll 24s linear infinite; }
 .marquee-track.reverse { animation: marqueeScrollRev 28s linear infinite; }
 .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
@@ -447,27 +413,10 @@ html, body {
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
-.topic-pill:hover {
-  border-color: var(--zen-gold);
-  color: var(--zen-gold);
-  transform: translateY(-2px);
-}
+.topic-pill:hover { border-color: var(--zen-gold); color: var(--zen-gold); transform: translateY(-2px); }
 
-.rotating-word {
-  display: inline-block;
-  color: var(--zen-gold);
-  animation: wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--zen-gold);
-  display: inline-block;
-  flex-shrink: 0;
-  animation: pulseDot 1.8s infinite;
-}
+.rotating-word { display: inline-block; color: var(--zen-gold); animation: wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--zen-gold); display: inline-block; flex-shrink: 0; animation: pulseDot 1.8s infinite; }
 
 /* =====================================================================
    PILL BAR & FOLDER EXPLORER
@@ -504,11 +453,7 @@ html, body {
   white-space: nowrap;
 }
 .crumb-pill:hover { border-color: var(--zen-gold-border); }
-.crumb-pill.is-active {
-  background: var(--zen-gold);
-  border-color: var(--zen-gold);
-  color: #141416;
-}
+.crumb-pill.is-active { background: var(--zen-gold); border-color: var(--zen-gold); color: #141416; }
 
 .folder-list { display: flex; flex-direction: column; }
 .folder-row {
@@ -541,11 +486,7 @@ html, body {
   transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .folder-row:hover .folder-icon-wrap { transform: scale(1.1) rotate(-3deg); }
-.folder-chevron {
-  color: var(--text-muted);
-  flex-shrink: 0;
-  transition: transform 0.18s ease, color 0.18s ease;
-}
+.folder-chevron { color: var(--text-muted); flex-shrink: 0; transition: transform 0.18s ease, color 0.18s ease; }
 .folder-row:hover .folder-chevron { transform: translateX(4px); color: var(--zen-gold); }
 
 .lesson-ep-row {
@@ -565,7 +506,7 @@ html, body {
 .lesson-ep-row:hover { transform: translateY(-2px); border-color: var(--zen-gold-border); }
 
 /* =====================================================================
-   BOTTOM NAVIGATION BAR (MPA NATIVE LINKS) & FAB
+   BOTTOM NAVIGATION BAR & FAB
    ===================================================================== */
 .bottom-nav {
   position: fixed;
@@ -586,10 +527,7 @@ html, body {
   transition: max-width 0.25s ease;
 }
 @media (min-width: 781px) {
-  .bottom-nav {
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-  }
+  .bottom-nav { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
 }
 
 .bnav-btn {
@@ -608,11 +546,7 @@ html, body {
   cursor: pointer;
   transition: color 0.15s ease;
 }
-.bnav-btn svg {
-  width: 21px;
-  height: 21px;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
+.bnav-btn svg { width: 21px; height: 21px; transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .bnav-btn.is-active { color: var(--zen-gold); }
 .bnav-btn.is-active svg { transform: translateY(-2px) scale(1.08); }
 .bnav-btn.is-active::before {
@@ -634,8 +568,8 @@ html, body {
   height: 50px;
   border-radius: 50%;
   border: 0;
-  background: var(--zen-gold);
-  color: #2b2307;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #141416;
   box-shadow: 0 10px 26px rgba(250, 204, 21, 0.34);
   display: flex;
   align-items: center;
@@ -648,7 +582,7 @@ html, body {
 body.is-tool-mode .fab-guru { display: none; }
 
 /* =====================================================================
-   BOTTOM SHEET, TOAST, PROSE, SWITCH & CARDS
+   SHEET, TOAST, PROSE, SWITCH & CARDS
    ===================================================================== */
 .sheet-backdrop {
   position: fixed;
@@ -711,12 +645,7 @@ body.is-tool-mode .fab-guru { display: none; }
   border-left: 3.5px solid var(--zen-gold);
   color: var(--text-main);
 }
-.lesson-prose p, .lesson-prose li {
-  font-size: 0.96rem;
-  line-height: 1.75;
-  color: var(--text-sub);
-  margin: 0 0 1em;
-}
+.lesson-prose p, .lesson-prose li { font-size: 0.96rem; line-height: 1.75; color: var(--text-sub); margin: 0 0 1em; }
 .lesson-prose ul, .lesson-prose ol { padding-left: 1.35rem; margin: 0 0 1em; }
 .lesson-prose img { max-width: 100%; height: auto; border-radius: 14px; margin: 1em auto; display: block; }
 .lesson-prose a { color: var(--zen-gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -728,13 +657,7 @@ body.is-tool-mode .fab-guru { display: none; }
   background: var(--zen-gold-soft);
   color: var(--text-main);
 }
-.lesson-prose details {
-  margin: 1em 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--bg-app);
-  border: 1px solid var(--border);
-}
+.lesson-prose details { margin: 1em 0; padding: 12px 14px; border-radius: 14px; background: var(--bg-app); border: 1px solid var(--border); }
 .lesson-prose details[open] { border-color: var(--zen-gold-border); }
 .lesson-prose summary {
   font-weight: 700;
@@ -754,7 +677,6 @@ body.is-tool-mode .fab-guru { display: none; }
 .lesson-prose th { background: var(--bg-app); color: var(--text-main); font-weight: 700; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; margin: 0.8em 0 !important; }
 
-/* Blog 16:9 Thumbnail Cards */
 .blog-thumb-wrap {
   position: relative;
   width: 100%;
@@ -788,7 +710,6 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   border: 1px solid rgba(250, 204, 21, 0.35);
 }
 
-/* Tool Card Styling */
 .tool-card {
   display: flex;
   flex-direction: column;
@@ -800,13 +721,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   color: var(--text-main);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.tool-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--zen-gold-border);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-}
+.tool-card:hover { transform: translateY(-3px); border-color: var(--zen-gold-border); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); }
 
-/* Toggle Switch & Segmented Tabs */
 .zen-switch {
   position: relative;
   width: 42px;
@@ -822,10 +738,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 .zen-switch::after {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
   border-radius: 50%;
   background: #ffffff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
@@ -858,13 +772,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   gap: 6px;
   transition: all 0.18s ease;
 }
-.seg-btn.is-active {
-  background: var(--zen-gold);
-  color: #141416;
-  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.25);
-}
+.seg-btn.is-active { background: var(--zen-gold); color: #141416; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.25); }
 
-/* Auto-Collapse AdSense Host */
 .saku-ad-host { width: 100%; margin: 14px 0; text-align: center; overflow: hidden; }
 .saku-ad-host:empty, .saku-ad-host.is-empty { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }
 
@@ -875,10 +784,239 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 ]]></b:skin>
+
+  <!-- =====================================================================
+       TAMPILAN DASHBOARD TATA LETAK (LAYOUT) BLOGGER — RAPI & MUDAH DIEDIT
+       ===================================================================== -->
+  <b:template-skin><![CDATA[
+body#layout {
+  background: #f1f5f9 !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  padding: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+body#layout .app-header,
+body#layout .bottom-nav,
+body#layout .fab-guru,
+body#layout .sheet-backdrop,
+body#layout .bottom-sheet,
+body#layout .toast {
+  display: none !important;
+}
+body#layout .app-shell {
+  max-width: 100% !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+body#layout .saku-layout-only-banner {
+  display: block !important;
+  background: #18181b !important;
+  color: #facc15 !important;
+  padding: 14px 18px !important;
+  border-radius: 10px !important;
+  margin-bottom: 14px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  border-left: 5px solid #facc15 !important;
+}
+body#layout .saku-config-stash,
+body#layout #saku-ad-stash {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  margin-bottom: 14px !important;
+}
+body#layout .saku-layout-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+body#layout .section {
+  background: #ffffff !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  margin: 0 0 12px 0 !important;
+}
+body#layout .section h4 {
+  color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  margin: 0 0 8px 0 !important;
+}
+body#layout #main-blog-section {
+  background: #fffbeb !important;
+  border: 2px solid #f59e0b !important;
+}
+body#layout #saku-ad-stash .section {
+  background: #f0fdf4 !important;
+  border: 1.5px dashed #22c55e !important;
+}
+body#layout .widget-content {
+  border-radius: 6px !important;
+}
+]]></b:template-skin>
 </head>
 <body expr:data-blog-title='data:blog.title' expr:data-home-url='data:blog.homepageUrl' expr:data-is-error='data:view.isError' expr:data-is-home='data:view.isHomepage' expr:data-is-page='data:view.isPage' expr:data-is-post='data:view.isPost' expr:data-search-label='data:view.search.label'>
 
   <div class='app-shell' id='app-shell'>
+
+    <!-- BANNER PANDUAN KHUSUS HALAMAN TATA LETAK BLOGGER -->
+    <div class='saku-layout-only-banner'>
+      PANEL PENGATURAN TAMPILAN SAKU MATH — Edit teks beranda, tambah jenjang materi (seperti UTBK), atur kartu cepat, daftar Tools, topik berjalan, dan slot iklan langsung dari widget di bawah tanpa edit HTML!
+    </div>
+
+    <!-- =====================================================================
+         PANEL KONFIGURASI TATA LETAK BLOGGER (TAMPIL RAPI DI TATA LETAK)
+         ===================================================================== -->
+    <div class='saku-config-stash' id='saku-config-panel'>
+      <div class='saku-layout-grid'>
+
+        <!-- 1. PENGATURAN TEKS HERO & FOOTER -->
+        <b:section id='layout-hero-config' name='1. Pengaturan Teks Beranda &amp; Footer' showaddelement='no'>
+          <b:widget id='HTML1' locked='false' title='Edit Teks Hero, Kata Berputar &amp; Footer' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'>badge = Gratis · SD, SMP, SMA, TKA &amp; Tools
+judul = Belajar yang ngasah cara kamu
+kata_berputar = mikir, bernalar, jago TKA, lolos UTBK
+deskripsi = Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
+tombol1_teks = Lihat Folder Materi
+tombol1_url = /p/materi.html
+tombol2_teks = Buka Tools Lab
+tombol2_url = /p/tools.html
+footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div id='saku-hero-config-raw'><data:content/></div>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- 2. DAFTAR JENJANG MATERI (SD, SMP, SMA, TKA, UTBK, DLL) -->
+        <b:section id='layout-jenjang-config' name='2. Daftar Jenjang Materi (Tambah UTBK / Jenjang Baru di Sini)' showaddelement='no'>
+          <b:widget id='LinkList2' locked='false' title='Jenjang Materi (Format: Nama | KodeLabel | Deskripsi | Warna)' type='LinkList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='shownum'>20</b:widget-setting>
+              <b:widget-setting name='sorting'>NONE</b:widget-setting>
+              <b:widget-setting name='text-0'>SD | sd | Kelas 1 – 6 · Konsep dasar berhitung &amp; logika | gold</b:widget-setting>
+              <b:widget-setting name='link-0'>/p/materi.html?lvl=sd</b:widget-setting>
+              <b:widget-setting name='text-1'>SMP | smp | Kelas 7 – 9 · Aljabar, Pythagoras &amp; Persamaan Kuadrat | teal</b:widget-setting>
+              <b:widget-setting name='link-1'>/p/materi.html?lvl=smp</b:widget-setting>
+              <b:widget-setting name='text-2'>SMA | sma | Kelas 10 – 12 · Eksponen, Logaritma, Fungsi &amp; Peluang | purple</b:widget-setting>
+              <b:widget-setting name='link-2'>/p/materi.html?lvl=sma</b:widget-setting>
+              <b:widget-setting name='text-3'>Persiapan TKA | tka | Penalaran Matematika, Strategi 90 Detik &amp; Simulasi Timer | orange</b:widget-setting>
+              <b:widget-setting name='link-3'>/p/materi.html?lvl=tka</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <ul id='saku-jenjang-registry'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- 3. KARTU AKSES CEPAT BERANDA -->
+        <b:section id='layout-quick-config' name='3. Kartu Akses Cepat Beranda (4 Kartu Atas)' showaddelement='no'>
+          <b:widget id='LinkList3' locked='false' title='Kartu Cepat (Format: Judul | Badge | Subjudul | Ikon)' type='LinkList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='shownum'>8</b:widget-setting>
+              <b:widget-setting name='sorting'>NONE</b:widget-setting>
+              <b:widget-setting name='text-0'>Daftar PR | KELAS | Filter per kelas | pr</b:widget-setting>
+              <b:widget-setting name='link-0'>/search/label/PR</b:widget-setting>
+              <b:widget-setting name='text-1'>Bahas &amp; Rumus | KUNCI | Pembahasan guru | bahas</b:widget-setting>
+              <b:widget-setting name='link-1'>/search/label/PR-Dibahas</b:widget-setting>
+              <b:widget-setting name='text-2'>Tools Hub | LAB | Generator &amp; utilitas | tools</b:widget-setting>
+              <b:widget-setting name='link-2'>/p/tools.html</b:widget-setting>
+              <b:widget-setting name='text-3'>Tryout Timer | TKA | Simulasi skor asli | tryout</b:widget-setting>
+              <b:widget-setting name='link-3'>/p/tryout.html</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <ul id='saku-quick-registry'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+        <!-- 4. DAFTAR TOOLS & PAGES PENTING -->
+        <b:section id='tools-registry-section' name='4. Daftar Tools &amp; Pages Penting' showaddelement='no'>
+          <b:widget id='LinkList1' locked='false' title='Daftar Tools (Format: Nama Tool | Kategori | Deskripsi)' type='LinkList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='shownum'>50</b:widget-setting>
+              <b:widget-setting name='sorting'>NONE</b:widget-setting>
+              <b:widget-setting name='text-0'>Thumbnail Generator | Generator | Buat cover thumbnail 16:9 Saku Math siap unduh PNG</b:widget-setting>
+              <b:widget-setting name='link-0'>/p/thumbnail-generator.html</b:widget-setting>
+              <b:widget-setting name='text-1'>Soal &amp; Kuis Generator | Generator | Rakit soal latihan matematika &amp; kode kuis otomatis</b:widget-setting>
+              <b:widget-setting name='link-1'>/p/soal-generator.html</b:widget-setting>
+              <b:widget-setting name='text-2'>Unit &amp; Rumus Converter | Converter | Konversi satuan panjang, luas, suhu &amp; sudut cepat</b:widget-setting>
+              <b:widget-setting name='link-2'>/p/converter.html</b:widget-setting>
+              <b:widget-setting name='text-3'>Simulasi Tryout TKA | Ujian | Latihan soal ber-timer lengkap dengan skor &amp; pembahasan</b:widget-setting>
+              <b:widget-setting name='link-3'>/p/tryout.html</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <ul id='saku-tools-registry'>
+                <b:loop values='data:links' var='link'>
+                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                </b:loop>
+              </ul>
+            </b:includable>
+          </b:widget>
+        </b:section>
+
+      </div>
+
+      <!-- 5. TOPIK BERJALAN (MARQUEE) -->
+      <b:section id='layout-marquee-config' name='5. Topik Populer Berjalan (Marquee Beranda)' showaddelement='no'>
+        <b:widget id='LinkList4' locked='false' title='Daftar Topik Berjalan (Format: Nama Topik | Warna)' type='LinkList' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='shownum'>30</b:widget-setting>
+            <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            <b:widget-setting name='text-0'>Aljabar | gold</b:widget-setting>
+            <b:widget-setting name='link-0'>/search?q=Aljabar</b:widget-setting>
+            <b:widget-setting name='text-1'>Pecahan | teal</b:widget-setting>
+            <b:widget-setting name='link-1'>/search?q=Pecahan</b:widget-setting>
+            <b:widget-setting name='text-2'>KPK &amp; FPB | orange</b:widget-setting>
+            <b:widget-setting name='link-2'>/search?q=KPK</b:widget-setting>
+            <b:widget-setting name='text-3'>Fungsi Kuadrat | purple</b:widget-setting>
+            <b:widget-setting name='link-3'>/search?q=Kuadrat</b:widget-setting>
+            <b:widget-setting name='text-4'>Pythagoras | sky</b:widget-setting>
+            <b:widget-setting name='link-4'>/search?q=Pythagoras</b:widget-setting>
+            <b:widget-setting name='text-5'>Trigonometri | rose</b:widget-setting>
+            <b:widget-setting name='link-5'>/search?q=Trigonometri</b:widget-setting>
+            <b:widget-setting name='text-6'>Statistika | green</b:widget-setting>
+            <b:widget-setting name='link-6'>/search?q=Statistika</b:widget-setting>
+            <b:widget-setting name='text-7'>TKA SMA | purple</b:widget-setting>
+            <b:widget-setting name='link-7'>/search/label/TKA</b:widget-setting>
+            <b:widget-setting name='text-8'>Barisan &amp; Deret | gold</b:widget-setting>
+            <b:widget-setting name='link-8'>/search?q=Barisan</b:widget-setting>
+            <b:widget-setting name='text-9'>Eksponen | orange</b:widget-setting>
+            <b:widget-setting name='link-9'>/search?q=Eksponen</b:widget-setting>
+            <b:widget-setting name='text-10'>Logaritma | sky</b:widget-setting>
+            <b:widget-setting name='link-10'>/search?q=Logaritma</b:widget-setting>
+            <b:widget-setting name='text-11'>Tools &amp; Generator | teal</b:widget-setting>
+            <b:widget-setting name='link-11'>/p/tools.html</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <ul id='saku-marquee-registry'>
+              <b:loop values='data:links' var='link'>
+                <li><a expr:href='data:link.target'><data:link.name/></a></li>
+              </b:loop>
+            </ul>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </div>
 
     <!-- STICKY GLASS HEADER -->
     <header class='app-header'>
@@ -900,13 +1038,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       </div>
 
       <div class='flex items-center gap-1.5'>
-        <!-- AKSES CEPAT TOOLS HUB (Halaman Generator, Converter, dll) -->
         <a aria-label='Tools &amp; Aplikasi Saku Math' class='tools-pill-btn' href='/p/tools.html' id='hdr-tools-link'>
-          <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.1' viewBox='0 0 24 24' width='16'>
-            <rect height='7' rx='1.5' width='7' x='3' y='3'/>
-            <rect height='7' rx='1.5' width='7' x='14' y='3'/>
-            <rect height='7' rx='1.5' width='7' x='14' y='14'/>
-            <rect height='7' rx='1.5' width='7' x='3' y='14'/>
+          <svg fill='none' height='17' viewBox='0 0 24 24' width='17'>
+            <rect fill='#facc15' height='8' rx='2' width='8' x='2.5' y='2.5'/>
+            <rect fill='#38bdf8' height='8' rx='2' width='8' x='13.5' y='2.5'/>
+            <rect fill='#a78bfa' height='8' rx='2' width='8' x='13.5' y='13.5'/>
+            <rect fill='#2dd4bf' height='8' rx='2' width='8' x='2.5' y='13.5'/>
           </svg>
           <span class='hidden sm:inline'>Tools</span>
         </a>
@@ -928,14 +1065,14 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       </div>
     </header>
 
-    <!-- MAIN CONTENT SECTION (100% NATIVE MULTI-PAGE ROUTING) -->
+    <!-- MAIN CONTENT SECTION -->
     <main class='flex-1' id='main-content'>
-      <b:section class='flex-1' id='main-blog-section' showaddelement='no'>
+      <b:section class='flex-1' id='main-blog-section' name='6. Postingan Blog Utama' showaddelement='no'>
         <b:widget id='Blog1' locked='true' title='Postingan Blog' type='Blog' version='2'>
           <b:includable id='main'>
 
             <!-- =========================================================
-                 1. HOMEPAGE VIEW (SSR CEPAT + GSAP KONDISIONAL)
+                 1. HOMEPAGE VIEW
                  ========================================================= -->
             <b:if cond='data:view.isHomepage'>
               <section class='relative overflow-hidden px-4 sm:px-6 pt-7 pb-8 sm:pt-10 sm:pb-10' style='border-bottom:1px solid var(--border-soft);'>
@@ -951,161 +1088,56 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                 <div class='relative z-10 text-center'>
                   <div class='inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4' style='background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);color:var(--zen-gold);'>
                     <span class='pulse-dot'></span>
-                    Gratis &#183; SD, SMP, SMA, TKA &amp; Tools
+                    <span id='hero-badge-text'>Gratis &#183; SD, SMP, SMA, TKA &amp; Tools</span>
                   </div>
 
                   <h1 class='text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight m-0 mb-3' style='letter-spacing:-0.03em;'>
-                    Belajar yang ngasah<br/>
-                    cara kamu <span class='rotating-word' id='hero-word'>mikir</span>
+                    <span id='hero-title-text'>Belajar yang ngasah cara kamu</span><br/>
+                    <span class='rotating-word' id='hero-word'>mikir</span>
                   </h1>
 
-                  <p class='text-sm sm:text-[15px] leading-relaxed m-0 mb-6 mx-auto' style='color:var(--text-sub);max-width:480px;'>
-                    Dari konsep dasar, PR kelas, pembahasan guru, persiapan <strong>TKA</strong>, sampai <strong>Tools &amp; Generator</strong> gratis — cepat &amp; ringan di HP maupun laptop.
+                  <p class='text-sm sm:text-[15px] leading-relaxed m-0 mb-6 mx-auto' id='hero-desc-text' style='color:var(--text-sub);max-width:490px;'>
+                    Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
                   </p>
 
                   <div class='flex items-center justify-center gap-2.5 flex-wrap'>
-                    <a class='btn-zen px-5 py-3 text-sm' href='/p/materi.html'>
-                      Lihat Folder Materi
+                    <a class='btn-zen px-5 py-3 text-sm' href='/p/materi.html' id='hero-btn1'>
+                      <span id='hero-btn1-text'>Lihat Folder Materi</span>
                       <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-width='2.6' viewBox='0 0 24 24' width='16'><path d='M5 12h14M13 5l7 7-7 7'/></svg>
                     </a>
-                    <a class='btn-outline-zen px-4 py-3 text-sm' href='/p/tools.html'>
-                      Buka Tools Lab
+                    <a class='btn-outline-zen px-4 py-3 text-sm' href='/p/tools.html' id='hero-btn2'>
+                      <span id='hero-btn2-text'>Buka Tools Lab</span>
                     </a>
                   </div>
                 </div>
               </section>
 
-              <!-- QUICK ACCESS GRID -->
+              <!-- QUICK ACCESS GRID (DINAMIS DARI TATA LETAK) -->
               <section class='px-4 sm:px-6 pt-6 reveal'>
                 <h2 class='text-base font-extrabold m-0 mb-3'>Mau buka apa hari ini?</h2>
-                <div class='grid grid-cols-2 sm:grid-cols-4 gap-3'>
-                  <a class='block text-left rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 no-underline' href='/search/label/PR' style='background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);'>
-                    <div class='flex items-center justify-between mb-2.5'>
-                      <span class='w-9 h-9 rounded-xl flex items-center justify-center' style='background:var(--accent-orange-soft);color:var(--accent-orange);'>
-                        <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/><rect height='4' rx='1' width='6' x='9' y='3'/><path d='m9 14 2 2 4-4'/></svg>
-                      </span>
-                      <span class='text-[10px] font-extrabold px-2 py-0.5 rounded-full' style='background:var(--zen-gold);color:#141416;'>KELAS</span>
-                    </div>
-                    <div class='text-sm font-extrabold'>Daftar PR</div>
-                    <div class='text-[11px] mt-0.5' style='color:var(--text-muted);'>Filter per kelas</div>
-                  </a>
-
-                  <a class='block text-left rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 no-underline' href='/search/label/PR-Dibahas' style='background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);'>
-                    <div class='flex items-center justify-between mb-2.5'>
-                      <span class='w-9 h-9 rounded-xl flex items-center justify-center' style='background:var(--accent-green-soft);color:var(--accent-green);'>
-                        <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>
-                      </span>
-                      <span class='text-[10px] font-extrabold px-2 py-0.5 rounded-full' style='background:var(--accent-green-soft);color:var(--accent-green);'>KUNCI</span>
-                    </div>
-                    <div class='text-sm font-extrabold'>Bahas &amp; Rumus</div>
-                    <div class='text-[11px] mt-0.5' style='color:var(--text-muted);'>Pembahasan guru</div>
-                  </a>
-
-                  <a class='block text-left rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 no-underline' href='/p/tools.html' style='background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);'>
-                    <div class='flex items-center justify-between mb-2.5'>
-                      <span class='w-9 h-9 rounded-xl flex items-center justify-center' style='background:var(--accent-sky-soft);color:var(--accent-sky);'>
-                        <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><rect height='7' rx='1.5' width='7' x='3' y='3'/><rect height='7' rx='1.5' width='7' x='14' y='3'/><rect height='7' rx='1.5' width='7' x='14' y='14'/><rect height='7' rx='1.5' width='7' x='3' y='14'/></svg>
-                      </span>
-                      <span class='text-[10px] font-extrabold px-2 py-0.5 rounded-full' style='background:var(--accent-sky-soft);color:var(--accent-sky);'>LAB</span>
-                    </div>
-                    <div class='text-sm font-extrabold'>Tools Hub</div>
-                    <div class='text-[11px] mt-0.5' style='color:var(--text-muted);'>Generator &amp; utilitas</div>
-                  </a>
-
-                  <a class='block text-left rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 no-underline' href='/p/tryout.html' style='background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);'>
-                    <div class='flex items-center justify-between mb-2.5'>
-                      <span class='w-9 h-9 rounded-xl flex items-center justify-center' style='background:var(--accent-purple-soft);color:var(--accent-purple);'>
-                        <svg fill='none' height='20' stroke='currentColor' stroke-width='2.2' viewBox='0 0 24 24' width='20'><circle cx='12' cy='13' r='8'/><path d='M12 9v4l2.5 1.5M9 2h6'/></svg>
-                      </span>
-                      <span class='text-[10px] font-extrabold px-2 py-0.5 rounded-full' style='background:var(--accent-purple-soft);color:var(--accent-purple);'>TKA</span>
-                    </div>
-                    <div class='text-sm font-extrabold'>Tryout Timer</div>
-                    <div class='text-[11px] mt-0.5' style='color:var(--text-muted);'>Simulasi skor asli</div>
-                  </a>
-                </div>
+                <div class='grid grid-cols-2 sm:grid-cols-4 gap-3' id='home-quick-cards'></div>
               </section>
 
-              <!-- MARQUEE TOPIK (LINK LANGSUNG KE PENCARIAN NATIVE BLOGGER) -->
-              <section class='pt-6 pb-2 reveal'>
+              <!-- MARQUEE TOPIK (DINAMIS DARI TATA LETAK) -->
+              <section class='pt-6 pb-2 reveal' id='home-marquee-section'>
                 <div class='marquee-wrap mb-2.5'>
-                  <div class='marquee-track'>
-                    <a class='topic-pill' href='/search?q=Aljabar'><span style='color:var(--zen-gold)'>&#9679;</span>Aljabar</a>
-                    <a class='topic-pill' href='/search?q=Pecahan'><span style='color:var(--zen-gold)'>&#9679;</span>Pecahan</a>
-                    <a class='topic-pill' href='/search?q=KPK'><span style='color:var(--zen-gold)'>&#9679;</span>KPK &amp; FPB</a>
-                    <a class='topic-pill' href='/search?q=Kuadrat'><span style='color:var(--zen-gold)'>&#9679;</span>Fungsi Kuadrat</a>
-                    <a class='topic-pill' href='/search?q=Pythagoras'><span style='color:var(--zen-gold)'>&#9679;</span>Pythagoras</a>
-                    <a class='topic-pill' href='/search?q=Trigonometri'><span style='color:var(--zen-gold)'>&#9679;</span>Trigonometri</a>
-                    <a class='topic-pill' href='/search?q=Statistika'><span style='color:var(--zen-gold)'>&#9679;</span>Statistika</a>
-                    <a class='topic-pill' href='/search?q=Peluang'><span style='color:var(--zen-gold)'>&#9679;</span>Peluang</a>
-                    <a class='topic-pill' href='/search?q=Aljabar'><span style='color:var(--zen-gold)'>&#9679;</span>Aljabar</a>
-                    <a class='topic-pill' href='/search?q=Pecahan'><span style='color:var(--zen-gold)'>&#9679;</span>Pecahan</a>
-                    <a class='topic-pill' href='/search?q=KPK'><span style='color:var(--zen-gold)'>&#9679;</span>KPK &amp; FPB</a>
-                    <a class='topic-pill' href='/search?q=Kuadrat'><span style='color:var(--zen-gold)'>&#9679;</span>Fungsi Kuadrat</a>
-                    <a class='topic-pill' href='/search?q=Pythagoras'><span style='color:var(--zen-gold)'>&#9679;</span>Pythagoras</a>
-                    <a class='topic-pill' href='/search?q=Trigonometri'><span style='color:var(--zen-gold)'>&#9679;</span>Trigonometri</a>
-                  </div>
+                  <div class='marquee-track' id='marquee-row-1'></div>
                 </div>
                 <div class='marquee-wrap'>
-                  <div class='marquee-track reverse'>
-                    <a class='topic-pill' href='/search/label/TKA'><span style='color:var(--accent-purple)'>&#9679;</span>TKA SMA</a>
-                    <a class='topic-pill' href='/search?q=Barisan'><span style='color:var(--accent-purple)'>&#9679;</span>Barisan &amp; Deret</a>
-                    <a class='topic-pill' href='/search?q=Eksponen'><span style='color:var(--accent-purple)'>&#9679;</span>Eksponen</a>
-                    <a class='topic-pill' href='/search?q=Logaritma'><span style='color:var(--accent-purple)'>&#9679;</span>Logaritma</a>
-                    <a class='topic-pill' href='/search?q=Geometri'><span style='color:var(--accent-purple)'>&#9679;</span>Geometri</a>
-                    <a class='topic-pill' href='/p/tools.html'><span style='color:var(--accent-teal)'>&#9679;</span>Tools &amp; Generator</a>
-                    <a class='topic-pill' href='/search/label/TKA'><span style='color:var(--accent-purple)'>&#9679;</span>TKA SMA</a>
-                    <a class='topic-pill' href='/search?q=Barisan'><span style='color:var(--accent-purple)'>&#9679;</span>Barisan &amp; Deret</a>
-                    <a class='topic-pill' href='/search?q=Eksponen'><span style='color:var(--accent-purple)'>&#9679;</span>Eksponen</a>
-                    <a class='topic-pill' href='/search?q=Logaritma'><span style='color:var(--accent-purple)'>&#9679;</span>Logaritma</a>
-                    <a class='topic-pill' href='/search?q=Geometri'><span style='color:var(--accent-purple)'>&#9679;</span>Geometri</a>
-                    <a class='topic-pill' href='/p/tools.html'><span style='color:var(--accent-teal)'>&#9679;</span>Tools &amp; Generator</a>
-                  </div>
+                  <div class='marquee-track reverse' id='marquee-row-2'></div>
                 </div>
               </section>
 
-              <!-- EKSPLOR FOLDER MATERI (LINK LANGSUNG KE /p/materi.html?lvl=...) -->
+              <!-- EKSPLOR FOLDER MATERI (DINAMIS DARI TATA LETAK — BISA TAMBAH UTBK/JENJANG LAIN) -->
               <section class='pt-6 reveal'>
                 <div class='flex items-center justify-between px-4 sm:px-6 mb-2'>
                   <h2 class='text-base font-extrabold m-0'>Eksplor materi per jenjang</h2>
                   <a class='text-xs font-extrabold no-underline' href='/p/materi.html' style='color:var(--zen-gold);'>Buka semua &#8250;</a>
                 </div>
-                <div class='folder-list' style='border-top:1px solid var(--border-soft);'>
-                  <a class='folder-row' href='/p/materi.html?lvl=sd'>
-                    <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-                    <span class='flex-1 min-w-0'>
-                      <span class='block text-[15px] font-bold'>SD</span>
-                      <span class='block text-xs' style='color:var(--text-muted);'>Kelas 1 &#8211; 6 &#183; Konsep dasar berhitung &amp; logika</span>
-                    </span>
-                    <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-                  </a>
-                  <a class='folder-row' href='/p/materi.html?lvl=smp'>
-                    <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-                    <span class='flex-1 min-w-0'>
-                      <span class='block text-[15px] font-bold'>SMP</span>
-                      <span class='block text-xs' style='color:var(--text-muted);'>Kelas 7 &#8211; 9 &#183; Aljabar, Pythagoras &amp; Persamaan Kuadrat</span>
-                    </span>
-                    <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-                  </a>
-                  <a class='folder-row' href='/p/materi.html?lvl=sma'>
-                    <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-                    <span class='flex-1 min-w-0'>
-                      <span class='block text-[15px] font-bold'>SMA</span>
-                      <span class='block text-xs' style='color:var(--text-muted);'>Kelas 10 &#8211; 12 &#183; Eksponen, Logaritma, Fungsi &amp; Peluang</span>
-                    </span>
-                    <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-                  </a>
-                  <a class='folder-row' href='/p/materi.html?lvl=tka'>
-                    <span class='folder-icon-wrap'><svg fill='none' height='34' viewBox='0 0 44 36' width='42'><path d='M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z' fill='#eab308'/><rect fill='#facc15' height='24' rx='5' width='40' x='2' y='9'/></svg></span>
-                    <span class='flex-1 min-w-0'>
-                      <span class='block text-[15px] font-bold'>Persiapan TKA</span>
-                      <span class='block text-xs' style='color:var(--text-muted);'>Penalaran Matematika, Strategi 90 Detik &amp; Simulasi Timer</span>
-                    </span>
-                    <svg class='folder-chevron' fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='18'><path d='m9 18 6-6-6-6'/></svg>
-                  </a>
-                </div>
+                <div class='folder-list' id='home-jenjang-list' style='border-top:1px solid var(--border-soft);'></div>
               </section>
 
-              <!-- TOOLS HUB SPOTLIGHT (OTOMATIS DIISI DARI WIDGET LINKLIST DI TATA LETAK) -->
+              <!-- TOOLS HUB SPOTLIGHT (DINAMIS DARI TATA LETAK) -->
               <section class='px-4 sm:px-6 pt-7 reveal'>
                 <div class='flex items-center justify-between mb-3'>
                   <div>
@@ -1127,12 +1159,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                 </div>
               </section>
 
-              <!-- SLOT IKLAN BERANDA TENGAH (AUTO 0PX JIKA KOSONG) -->
+              <!-- SLOT IKLAN BERANDA TENGAH -->
               <div class='px-4 sm:px-6'>
                 <div class='saku-ad-host is-empty' id='mount-ad-home'></div>
               </div>
 
-              <!-- POSTINGAN TERBARU (100% SSR DARI BLOGGER, ZERO FETCH DELAY!) -->
+              <!-- POSTINGAN TERBARU (SSR) -->
               <section class='px-4 sm:px-6 pt-7 reveal'>
                 <div class='flex items-center justify-between mb-3'>
                   <h2 class='text-base font-extrabold m-0'>Update &amp; Artikel Terbaru</h2>
@@ -1177,11 +1209,11 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
               <footer class='px-4 sm:px-6 pt-8 pb-4 text-center text-xs reveal' style='color:var(--text-muted);'>
                 <div class='font-extrabold text-sm mb-1' style='color:var(--text-main);'>saku<span style='color:var(--zen-gold);'>math</span></div>
-                <p class='m-0'>&#169; <data:blog.title/> &#183; Belajar Matematika &amp; Tools Interaktif Cepat.</p>
+                <p class='m-0' id='site-footer-text'>&#169; <data:blog.title/> &#183; Belajar Matematika &amp; Tools Interaktif Cepat.</p>
               </footer>
 
             <!-- =========================================================
-                 2. SINGLE POST VIEW (100% SEO SSR + PR TABS + EMBEDDED QUIZ)
+                 2. SINGLE POST VIEW
                  ========================================================= -->
             <b:elseif cond='data:view.isPost'/>
               <b:loop values='data:posts' var='post'>
@@ -1206,9 +1238,9 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                   </div>
 
                   <div class='flex gap-2 mb-3 flex-wrap'>
-                    <button class='btn-outline-zen px-3.5 py-2 text-xs' id='btn-ssr-bm' type='button'>&#9734; Simpan</button>
+                    <button class='btn-outline-zen px-3.5 py-2 text-xs' id='btn-ssr-bm' type='button'>Simpan</button>
                     <button class='btn-outline-zen px-3.5 py-2 text-xs' id='btn-ssr-copy' type='button'>Salin Tautan</button>
-                    <button class='btn-outline-zen px-3.5 py-2 text-xs' id='btn-ssr-done' type='button'>&#10003; Tandai Selesai</button>
+                    <button class='btn-outline-zen px-3.5 py-2 text-xs' id='btn-ssr-done' type='button'>Tandai Selesai</button>
                   </div>
 
                   <div class='saku-ad-host is-empty' id='ssr-ad-top'></div>
@@ -1217,9 +1249,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                     <data:post.body/>
                   </div>
 
-                  <!-- Embedded Quiz Host (Otomatis muncul jika ada <script class="saku-quiz-data"> di postingan) -->
                   <div id='ssr-quiz-host'></div>
-
                   <div class='saku-ad-host is-empty' id='ssr-ad-bottom'></div>
 
                   <div class='grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-5'>
@@ -1242,15 +1272,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
               </b:loop>
 
             <!-- =========================================================
-                 3. STATIC PAGE VIEW (TOOLS HUB, APP MODE LEBAR, MATERI, TRYOUT, BOOKMARK)
+                 3. STATIC PAGE VIEW
                  ========================================================= -->
             <b:elseif cond='data:view.isPage'/>
               <b:loop values='data:posts' var='post'>
                 <div class='anim-in' id='static-page-wrapper'>
-                  <!-- Container Aplikasi Sistem (/p/tools.html, /p/materi.html, /p/tryout.html, /p/bookmark.html) -->
                   <div class='hidden' id='saku-system-page-mount'></div>
-
-                  <!-- Konten Asli Halaman Blogger (Otomatis jadi Workspace Lebar jika ada .saku-tool-app) -->
                   <article class='px-4 sm:px-6 pt-4 pb-8' id='saku-page-article'>
                     <div id='saku-page-header'>
                       <h1 class='text-2xl sm:text-3xl font-extrabold leading-tight m-0 mb-3'><data:post.title/></h1>
@@ -1263,12 +1290,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
               </b:loop>
 
             <!-- =========================================================
-                 4. SMART VIRTUAL ROUTE FALLBACK (404 / HALAMAN BELUM DIBUAT)
+                 4. SMART VIRTUAL ROUTE FALLBACK (404)
                  ========================================================= -->
             <b:elseif cond='data:view.isError'/>
               <div class='anim-in' id='saku-error-root'>
                 <div class='px-4 sm:px-6 py-12 text-center' id='saku-real-404'>
-                  <div class='text-4xl mb-2'>&#128269;</div>
+                  <div class='flex justify-center mb-3' id='err-404-icon'></div>
                   <h1 class='text-2xl font-extrabold m-0 mb-2'>Halaman tidak ditemukan</h1>
                   <p class='text-sm m-0 mb-6 mx-auto' style='color:var(--text-sub);max-width:400px;'>
                     Tautan yang kamu buka mungkin sudah dipindahkan atau belum dipublikasikan.
@@ -1281,7 +1308,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
               </div>
 
             <!-- =========================================================
-                 5. MULTI-ITEM ARCHIVE / LABEL / SEARCH VIEW (PR, BAHAS, BLOG — 100% SSR!)
+                 5. ARCHIVE / LABEL / SEARCH VIEW
                  ========================================================= -->
             <b:else/>
               <div class='anim-in' expr:data-label='data:view.search.label' expr:data-query='data:view.search.query' id='saku-archive-root'>
@@ -1333,17 +1360,13 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                   </b:if>
                 </div>
 
-                <!-- Filter Pill Bar Otomatis -->
                 <div class='zen-pill-bar no-scrollbar hidden' id='archive-filter-bar'></div>
-
-                <!-- Panel Rumus Saku (Khusus halaman PR-Dibahas saat tab Rumus dipilih) -->
                 <div class='px-4 sm:px-6 pt-3 pb-8 hidden' id='bahas-rumus-panel'></div>
 
-                <!-- Grid Postingan SSR -->
                 <div class='px-4 sm:px-6 pt-3 pb-6' id='archive-posts-panel'>
                   <b:if cond='data:posts.empty'>
                     <div class='rounded-2xl p-6 text-center' style='background:var(--bg-card);border:1px solid var(--border);'>
-                      <div class='text-2xl mb-2'>&#128218;</div>
+                      <div class='flex justify-center mb-2' id='archive-empty-icon'></div>
                       <div class='text-sm font-extrabold mb-1'>Belum ada postingan di sini</div>
                       <p class='text-xs m-0 mb-4' style='color:var(--text-muted);'>Coba cek kategori lain atau gunakan fitur pencarian di header atas.</p>
                       <a class='btn-zen px-4 py-2 text-xs' expr:href='data:blog.homepageUrl'>Ke Beranda</a>
@@ -1402,7 +1425,6 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                       </b:loop>
                     </div>
 
-                    <!-- PAGINATION NATIVE BLOGGER -->
                     <div class='flex items-center justify-between gap-3 mt-6'>
                       <b:if cond='data:newerPageUrl'>
                         <a class='btn-outline-zen px-4 py-2.5 text-xs' expr:href='data:newerPageUrl'>&#8249; Lebih Baru</a>
@@ -1424,76 +1446,46 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     </main>
 
     <!-- =====================================================================
-         WIDGET DAFTAR TOOLS (KELOLA SEMUA PAGES PENTING DARI TATA LETAK BLOGGER)
-         Format nama link: Nama Tool | Kategori | Deskripsi Singkat
+         7. SLOT IKLAN ADSENSE (TAMPIL RAPI DI TATA LETAK, 0PX JIKA KOSONG)
          ===================================================================== -->
-    <div class='hidden' id='saku-tools-stash'>
-      <b:section id='tools-registry-section' name='Daftar Tools &amp; Pages Penting' showaddelement='yes'>
-        <b:widget id='LinkList1' locked='false' title='Daftar Tools (Format: Nama | Kategori | Deskripsi)' type='LinkList' version='2' visible='true'>
-          <b:widget-settings>
-            <b:widget-setting name='shownum'>50</b:widget-setting>
-            <b:widget-setting name='sorting'>NONE</b:widget-setting>
-            <b:widget-setting name='text-0'>Thumbnail Generator | Generator | Buat cover thumbnail 16:9 Saku Math siap unduh PNG</b:widget-setting>
-            <b:widget-setting name='link-0'>/p/thumbnail-generator.html</b:widget-setting>
-            <b:widget-setting name='text-1'>Soal &amp; Kuis Generator | Generator | Rakit soal latihan matematika &amp; kode kuis otomatis</b:widget-setting>
-            <b:widget-setting name='link-1'>/p/soal-generator.html</b:widget-setting>
-            <b:widget-setting name='text-2'>Unit &amp; Rumus Converter | Converter | Konversi satuan panjang, luas, suhu &amp; sudut cepat</b:widget-setting>
-            <b:widget-setting name='link-2'>/p/converter.html</b:widget-setting>
-            <b:widget-setting name='text-3'>Simulasi Tryout TKA | Ujian | Latihan soal ber-timer lengkap dengan skor &amp; pembahasan</b:widget-setting>
-            <b:widget-setting name='link-3'>/p/tryout.html</b:widget-setting>
-          </b:widget-settings>
-          <b:includable id='main'>
-            <ul id='saku-tools-registry'>
-              <b:loop values='data:links' var='link'>
-                <li><a expr:href='data:link.target'><data:link.name/></a></li>
-              </b:loop>
-            </ul>
-          </b:includable>
-        </b:widget>
-      </b:section>
-    </div>
-
-    <!-- =====================================================================
-         PRODUCTION ADSENSE WIDGETS (AUTO 0PX JIKA KOSONG / DIMATIKAN)
-         ===================================================================== -->
-    <div class='hidden' id='saku-ad-stash'>
-      <div class='saku-ad-slot-unit' id='ad-slot-home'>
-        <b:section id='ad-home-mid' name='Iklan Beranda Tengah' showaddelement='yes'>
-          <b:widget id='HTML10' locked='false' title='Slot Iklan Beranda Tengah' type='HTML' version='2' visible='true'>
-            <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
-            <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
-          </b:widget>
-        </b:section>
-      </div>
-      <div class='saku-ad-slot-unit' id='ad-slot-post-top'>
-        <b:section id='ad-post-top' name='Iklan Atas Artikel' showaddelement='yes'>
-          <b:widget id='HTML11' locked='false' title='Slot Iklan Atas Artikel' type='HTML' version='2' visible='true'>
-            <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
-            <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
-          </b:widget>
-        </b:section>
-      </div>
-      <div class='saku-ad-slot-unit' id='ad-slot-post-bottom'>
-        <b:section id='ad-post-bottom' name='Iklan Bawah Artikel' showaddelement='yes'>
-          <b:widget id='HTML12' locked='false' title='Slot Iklan Bawah Artikel' type='HTML' version='2' visible='true'>
-            <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
-            <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
-          </b:widget>
-        </b:section>
-      </div>
-      <div class='saku-ad-slot-unit' id='ad-slot-infeed'>
-        <b:section id='ad-blog-infeed' name='Iklan In-Feed Daftar Artikel' showaddelement='yes'>
-          <b:widget id='HTML13' locked='false' title='Slot Iklan In-Feed' type='HTML' version='2' visible='true'>
-            <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
-            <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
-          </b:widget>
-        </b:section>
+    <div id='saku-ad-stash'>
+      <div class='saku-layout-grid'>
+        <div class='saku-ad-slot-unit' id='ad-slot-home'>
+          <b:section id='ad-home-mid' name='7A. Iklan Beranda Tengah' showaddelement='yes'>
+            <b:widget id='HTML10' locked='false' title='Slot Iklan Beranda Tengah' type='HTML' version='2' visible='true'>
+              <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+              <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        <div class='saku-ad-slot-unit' id='ad-slot-post-top'>
+          <b:section id='ad-post-top' name='7B. Iklan Atas Artikel' showaddelement='yes'>
+            <b:widget id='HTML11' locked='false' title='Slot Iklan Atas Artikel' type='HTML' version='2' visible='true'>
+              <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+              <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        <div class='saku-ad-slot-unit' id='ad-slot-post-bottom'>
+          <b:section id='ad-post-bottom' name='7C. Iklan Bawah Artikel' showaddelement='yes'>
+            <b:widget id='HTML12' locked='false' title='Slot Iklan Bawah Artikel' type='HTML' version='2' visible='true'>
+              <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+              <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
+            </b:widget>
+          </b:section>
+        </div>
+        <div class='saku-ad-slot-unit' id='ad-slot-infeed'>
+          <b:section id='ad-blog-infeed' name='7D. Iklan In-Feed Daftar Artikel' showaddelement='yes'>
+            <b:widget id='HTML13' locked='false' title='Slot Iklan In-Feed' type='HTML' version='2' visible='true'>
+              <b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+              <b:includable id='main'><div class='widget-content'><data:content/></div></b:includable>
+            </b:widget>
+          </b:section>
+        </div>
       </div>
     </div>
 
-    <!-- =====================================================================
-         BOTTOM NAVIGATION BAR (MPA ASLI — TIAP MENU PINDAH HALAMAN TERPISAH)
-         ===================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR -->
     <nav aria-label='Navigasi Utama' class='bottom-nav'>
       <a class='bnav-btn' data-nav='home' expr:href='data:blog.homepageUrl'>
         <b:class cond='data:view.isHomepage' name='is-active'/>
@@ -1524,8 +1516,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
   <!-- FLOATING QUICK ACCESS FAB -->
   <button aria-label='Menu Cepat &amp; Tools' class='fab-guru' id='fab-guru' type='button'>
-    <svg fill='none' height='24' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' viewBox='0 0 24 24' width='24'>
-      <path d='M13 2 3 14h9l-1 8 10-12h-9l1-8z'/>
+    <svg fill='none' height='24' viewBox='0 0 24 24' width='24'>
+      <path d='M13.5 2L4 13.5h7l-1.5 8.5L20 10.5h-7L13.5 2z' fill='#141416'/>
     </svg>
   </button>
 
@@ -1583,6 +1575,148 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
   let state = loadState();
 
+  /* -------------------------------------------------------------------
+     COLORFUL FLAT VECTOR SVG ICON SYSTEM (TANPA EMOTIKON BAWAAN OS)
+     ------------------------------------------------------------------- */
+  const FOLDER_PALETTES = {
+    gold:   { back: "#d97706", main: "#facc15", shine: "#fef08a", dot: "#f97316" },
+    teal:   { back: "#0f766e", main: "#2dd4bf", shine: "#99f6e4", dot: "#0ea5e9" },
+    purple: { back: "#6d28d9", main: "#a78bfa", shine: "#ddd6fe", dot: "#f43f5e" },
+    orange: { back: "#c2410c", main: "#fb923c", shine: "#fed7aa", dot: "#facc15" },
+    sky:    { back: "#0369a1", main: "#38bdf8", shine: "#bae6fd", dot: "#6366f1" },
+    rose:   { back: "#be123c", main: "#fb7185", shine: "#fecdd3", dot: "#facc15" },
+    green:  { back: "#15803d", main: "#4ade80", shine: "#bbf7d0", dot: "#0ea5e9" }
+  };
+
+  function makeFlatFolder(colorKey) {
+    const p = FOLDER_PALETTES[(colorKey || "").toLowerCase()] || FOLDER_PALETTES.gold;
+    return `<svg width="42" height="34" viewBox="0 0 44 36" fill="none">
+      <path d="M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z" fill="${p.back}"/>
+      <rect x="2" y="9" width="40" height="24" rx="5.5" fill="${p.main}"/>
+      <path d="M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15.5H2V14Z" fill="${p.shine}" opacity="0.65"/>
+      <circle cx="34.5" cy="25.5" r="3" fill="${p.dot}"/>
+    </svg>`;
+  }
+
+  function flatIcon(name, size) {
+    const s = size || 22;
+    const key = (name || "umum").toLowerCase();
+    const icons = {
+      generator: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M14 3l2.6 6.8L23.5 12.5l-6.9 2.7L14 22l-2.6-6.8-6.9-2.7 6.9-2.7L14 3z" fill="#facc15"/>
+        <path d="M24 18l1.6 3.9 3.9 1.6-3.9 1.6L24 29l-1.6-3.9-3.9-1.6 3.9-1.6L24 18z" fill="#f43f5e"/>
+        <circle cx="8" cy="23.5" r="3" fill="#38bdf8"/>
+      </svg>`,
+      converter: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="5" width="26" height="8" rx="4" fill="#2dd4bf"/>
+        <circle cx="22" cy="9" r="3.2" fill="#ffffff"/>
+        <rect x="3" y="19" width="26" height="8" rx="4" fill="#38bdf8"/>
+        <circle cx="10" cy="23" r="3.2" fill="#facc15"/>
+      </svg>`,
+      kalkulator: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <rect x="5" y="3" width="22" height="26" rx="5" fill="#38bdf8"/>
+        <rect x="8.5" y="6.5" width="15" height="6" rx="2" fill="#0f172a"/>
+        <rect x="10.5" y="8.5" width="7" height="2" rx="1" fill="#4ade80"/>
+        <rect x="8.5" y="15.5" width="4" height="4" rx="1.2" fill="#ffffff"/>
+        <rect x="14" y="15.5" width="4" height="4" rx="1.2" fill="#ffffff"/>
+        <rect x="19.5" y="15.5" width="4" height="4" rx="1.2" fill="#facc15"/>
+        <rect x="8.5" y="21.5" width="4" height="4" rx="1.2" fill="#ffffff"/>
+        <rect x="14" y="21.5" width="4" height="4" rx="1.2" fill="#ffffff"/>
+        <rect x="19.5" y="21.5" width="4" height="4" rx="1.2" fill="#fb923c"/>
+      </svg>`,
+      ujian: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="17.5" r="11" fill="#8b5cf6"/>
+        <circle cx="16" cy="17.5" r="7.5" fill="#ede9fe"/>
+        <rect x="12" y="3" width="8" height="3" rx="1.5" fill="#facc15"/>
+        <path d="M16 12v5.5l4 2.5" stroke="#f97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      tryout: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="17.5" r="11" fill="#8b5cf6"/>
+        <circle cx="16" cy="17.5" r="7.5" fill="#ede9fe"/>
+        <rect x="12" y="3" width="8" height="3" rx="1.5" fill="#facc15"/>
+        <path d="M16 12v5.5l4 2.5" stroke="#f97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      pr: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <rect x="6" y="5" width="20" height="24" rx="4.5" fill="#fb923c"/>
+        <rect x="9" y="9" width="14" height="17" rx="2" fill="#fff7ed"/>
+        <rect x="11" y="3" width="10" height="4.5" rx="2" fill="#facc15"/>
+        <path d="M12 16l2.5 2.5L20 13" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="12" y="21.5" width="8" height="2" rx="1" fill="#fdba74"/>
+      </svg>`,
+      bahas: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M4 7.5A3.5 3.5 0 0 1 7.5 4H15v22H7.5A3.5 3.5 0 0 0 4 29V7.5z" fill="#10b981"/>
+        <path d="M28 7.5A3.5 3.5 0 0 0 24.5 4H17v22h7.5A3.5 3.5 0 0 1 28 29V7.5z" fill="#2dd4bf"/>
+        <path d="M19.5 4h5v9l-2.5-2-2.5 2V4z" fill="#facc15"/>
+      </svg>`,
+      edukasi: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M16 5L3 11.5 16 18l13-6.5L16 5z" fill="#6366f1"/>
+        <path d="M8 14.5v7.5c0 2.2 3.6 4 8 4s8-1.8 8-4v-7.5L16 18.5 8 14.5z" fill="#38bdf8"/>
+        <path d="M27 12.5v8" stroke="#facc15" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="27" cy="21.5" r="2" fill="#f97316"/>
+      </svg>`,
+      tools: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="4" width="10.5" height="10.5" rx="3" fill="#facc15"/>
+        <rect x="17.5" y="4" width="10.5" height="10.5" rx="3" fill="#38bdf8"/>
+        <rect x="17.5" y="17.5" width="10.5" height="10.5" rx="3" fill="#a78bfa"/>
+        <rect x="4" y="17.5" width="10.5" height="10.5" rx="3" fill="#2dd4bf"/>
+      </svg>`,
+      bookmark: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M8 4h16a2 2 0 0 1 2 2v22l-10-6.5L6 28V6a2 2 0 0 1 2-2z" fill="#f43f5e"/>
+        <path d="M16 9l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6L16 9z" fill="#facc15"/>
+      </svg>`,
+      bookmarkOff: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none">
+        <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z" fill="#94a3b8" opacity="0.3" stroke="#facc15" stroke-width="2"/>
+      </svg>`,
+      lock: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M10 14v-3.5a6 6 0 0 1 12 0V14" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>
+        <rect x="6" y="13" width="20" height="15" rx="4" fill="#f43f5e"/>
+        <circle cx="16" cy="20" r="2.2" fill="#fef08a"/>
+        <rect x="15" y="21" width="2" height="3.5" rx="1" fill="#fef08a"/>
+      </svg>`,
+      search: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <circle cx="14" cy="14" r="9" fill="#38bdf8"/>
+        <circle cx="14" cy="14" r="5.5" fill="#e0f2fe"/>
+        <path d="M20.5 20.5L28 28" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      bulb: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M16 4a9 9 0 0 0-5.4 16.2c.8.6 1.4 1.6 1.4 2.8h8c0-1.2.6-2.2 1.4-2.8A9 9 0 0 0 16 4z" fill="#facc15"/>
+        <rect x="12" y="23.5" width="8" height="3" rx="1.5" fill="#38bdf8"/>
+        <rect x="13.5" y="27" width="5" height="2" rx="1" fill="#6366f1"/>
+        <path d="M16 10v5" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+      rocket: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3c5 3.5 7 9 7 15H9c0-6 2-11.5 7-15z" fill="#38bdf8"/>
+        <path d="M16 3c2.5 1.8 4.2 4.3 5.2 7H10.8c1-2.7 2.7-5.2 5.2-7z" fill="#f43f5e"/>
+        <path d="M9 14l-4 5.5h4.5L9 14zM23 14l4 5.5h-4.5L23 14z" fill="#8b5cf6"/>
+        <circle cx="16" cy="13.5" r="2.6" fill="#fef08a"/>
+        <path d="M13 19.5h6L16 28l-3-8.5z" fill="#f97316"/>
+      </svg>`,
+      check: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#22c55e"/>
+        <path d="M7.5 12.2l3 3 6-6.2" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      cross: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#ef4444"/>
+        <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+      copy: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none">
+        <rect x="8" y="8" width="12" height="13" rx="2.5" fill="#38bdf8"/>
+        <rect x="4" y="3" width="12" height="13" rx="2.5" fill="#818cf8"/>
+      </svg>`,
+      folder: makeFlatFolder("gold"),
+      umum: `<svg width="${s}" height="${s}" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="12" fill="#6366f1"/>
+        <path d="M16 9l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L16 9z" fill="#facc15"/>
+      </svg>`
+    };
+    return `<span class="flat-ic">${icons[key] || icons.umum}</span>`;
+  }
+
+  const CHEVRON_SVG = `<svg class="folder-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+
+  /* -------------------------------------------------------------------
+     DATA BAWAAN & PARSER KONFIGURASI DARI TATA LETAK BLOGGER
+     ------------------------------------------------------------------- */
   const DEFAULT_FORMULAS = [
     { jenjang: "SD", title: "Hubungan KPK & FPB", formula: "\\text{KPK}(a,b) \\times \\text{FPB}(a,b) = a \\times b", note: "Cepat untuk mengecek jawaban soal cerita jadwal dan pembagian sama rata." },
     { jenjang: "SD", title: "Luas Segitiga & Lingkaran", formula: "L_{\\triangle} = \\frac{1}{2}at, \\quad L_{\\bigcirc} = \\pi r^2", note: "Gunakan $\\pi = \\frac{22}{7}$ jika $r$ kelipatan 7, selain itu pakai $3{,}14$." },
@@ -1625,23 +1759,137 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     }
   ];
 
-  const LEVEL_META = {
-    sd: { id: "sd", name: "SD", desc: "Kelas 1 – 6 · Konsep dasar berhitung & logika" },
-    smp: { id: "smp", name: "SMP", desc: "Kelas 7 – 9 · Aljabar, Pythagoras & Persamaan Kuadrat" },
-    sma: { id: "sma", name: "SMA", desc: "Kelas 10 – 12 · Eksponen, Logaritma, Fungsi & Peluang" },
-    tka: { id: "tka", name: "Persiapan TKA", desc: "Penalaran Matematika, Strategi 90 Detik & Simulasi Timer" }
-  };
-
-  const FOLDER_SVG = `<svg width="42" height="34" viewBox="0 0 44 36" fill="none"><path d="M2 7C2 4.79 3.79 3 6 3H15.17C16.23 3 17.25 3.42 18 4.17L20.83 7H38C40.21 7 42 8.79 42 11V14H2V7Z" fill="#eab308"/><rect x="2" y="9" width="40" height="24" rx="5" fill="#facc15"/><path d="M2 14C2 11.79 3.79 10 6 10H38C40.21 10 42 11.79 42 14V15H2V14Z" fill="#fde047" opacity="0.55"/></svg>`;
-  const CHEVRON_SVG = `<svg class="folder-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
-
-  /* -------------------------------------------------------------------
-     UTILITIES & LAZY ASSET LOADERS (KATEX & CONFETTI HANYA SAAT BUTUH)
-     ------------------------------------------------------------------- */
   function escHtml(str) {
     return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function readHeroConfig() {
+    const rawEl = document.getElementById("saku-hero-config-raw");
+    const cfg = {};
+    if (!rawEl) return cfg;
+    const text = (rawEl.innerHTML || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
+    const dec = document.createElement("textarea");
+    dec.innerHTML = text;
+    dec.value.split(/\r?\n/).forEach(line => {
+      const idx = line.indexOf("=");
+      if (idx > 0) {
+        const k = line.slice(0, idx).trim().toLowerCase();
+        const v = line.slice(idx + 1).trim();
+        if (k && v) cfg[k] = v;
+      }
+    });
+    return cfg;
+  }
+
+  function readJenjangRegistry() {
+    const links = document.querySelectorAll("#saku-jenjang-registry a");
+    const list = [];
+    const autoColors = ["gold", "teal", "purple", "orange", "sky", "rose", "green"];
+    links.forEach((a, idx) => {
+      const raw = (a.textContent || "").trim();
+      if (!raw) return;
+      const parts = raw.split("|").map(s => s.trim());
+      const name = parts[0] || raw;
+      const code = (parts[1] || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const desc = parts[2] || "Kumpulan materi dan latihan " + name;
+      const color = (parts[3] || autoColors[idx % autoColors.length]).toLowerCase();
+      let href = (a.getAttribute("href") || "").trim();
+      if (!href || href === "#" || href === "http://#" || href === "https://#") {
+        href = "/p/materi.html?lvl=" + encodeURIComponent(code);
+      }
+      list.push({ name, code, desc, color, href });
+    });
+    if (!list.length) {
+      return [
+        { name: "SD", code: "sd", desc: "Kelas 1 – 6 · Konsep dasar berhitung & logika", color: "gold", href: "/p/materi.html?lvl=sd" },
+        { name: "SMP", code: "smp", desc: "Kelas 7 – 9 · Aljabar, Pythagoras & Persamaan Kuadrat", color: "teal", href: "/p/materi.html?lvl=smp" },
+        { name: "SMA", code: "sma", desc: "Kelas 10 – 12 · Eksponen, Logaritma, Fungsi & Peluang", color: "purple", href: "/p/materi.html?lvl=sma" },
+        { name: "Persiapan TKA", code: "tka", desc: "Penalaran Matematika, Strategi 90 Detik & Simulasi Timer", color: "orange", href: "/p/materi.html?lvl=tka" }
+      ];
+    }
+    return list;
+  }
+
+  function readQuickCardsRegistry() {
+    const links = document.querySelectorAll("#saku-quick-registry a");
+    const list = [];
+    const presets = {
+      pr:     { bg: "var(--accent-orange-soft)", fg: "var(--accent-orange)", badgeBg: "var(--zen-gold)", badgeFg: "#141416" },
+      bahas:  { bg: "var(--accent-green-soft)",  fg: "var(--accent-green)",  badgeBg: "var(--accent-green-soft)", badgeFg: "var(--accent-green)" },
+      tools:  { bg: "var(--accent-sky-soft)",    fg: "var(--accent-sky)",    badgeBg: "var(--accent-sky-soft)", badgeFg: "var(--accent-sky)" },
+      tryout: { bg: "var(--accent-purple-soft)", fg: "var(--accent-purple)", badgeBg: "var(--accent-purple-soft)", badgeFg: "var(--accent-purple)" }
+    };
+    links.forEach(a => {
+      const raw = (a.textContent || "").trim();
+      if (!raw) return;
+      const parts = raw.split("|").map(s => s.trim());
+      const title = parts[0] || raw;
+      const badge = parts[1] || "MENU";
+      const sub = parts[2] || "Buka halaman";
+      const icon = (parts[3] || "tools").toLowerCase();
+      const href = a.getAttribute("href") || "#";
+      const style = presets[icon] || { bg: "var(--zen-gold-soft)", fg: "var(--zen-gold)", badgeBg: "var(--zen-gold-soft)", badgeFg: "var(--zen-gold)" };
+      list.push({ title, badge, sub, icon, href, style });
+    });
+    return list;
+  }
+
+  const TOOL_COLORS = {
+    generator:  { bg: "var(--zen-gold-soft)", fg: "var(--zen-gold)", icon: "generator" },
+    converter:  { bg: "var(--accent-teal-soft)", fg: "var(--accent-teal)", icon: "converter" },
+    kalkulator: { bg: "var(--accent-sky-soft)", fg: "var(--accent-sky)", icon: "kalkulator" },
+    ujian:      { bg: "var(--accent-purple-soft)", fg: "var(--accent-purple)", icon: "ujian" },
+    edukasi:    { bg: "var(--accent-orange-soft)", fg: "var(--accent-orange)", icon: "edukasi" },
+    umum:       { bg: "var(--accent-green-soft)", fg: "var(--accent-green)", icon: "umum" }
+  };
+
+  function readToolsRegistry() {
+    const links = document.querySelectorAll("#saku-tools-registry a");
+    const list = [];
+    links.forEach(a => {
+      const raw = (a.textContent || "").trim();
+      const href = a.getAttribute("href") || "#";
+      if (!raw) return;
+      const parts = raw.split("|").map(s => s.trim());
+      const name = parts[0] || raw;
+      const category = parts[1] || "Umum";
+      const desc = parts[2] || "Buka halaman tool interaktif Saku Math.";
+      const key = category.toLowerCase();
+      const style = TOOL_COLORS[key] || TOOL_COLORS.umum;
+      list.push({ name, category, desc, href, style });
+    });
+    return list;
+  }
+
+  function readMarqueeRegistry() {
+    const links = document.querySelectorAll("#saku-marquee-registry a");
+    const colorMap = {
+      gold: "var(--zen-gold)", teal: "var(--accent-teal)", purple: "var(--accent-purple)",
+      orange: "var(--accent-orange)", sky: "var(--accent-sky)", rose: "var(--accent-rose)", green: "var(--accent-green)"
+    };
+    const list = [];
+    links.forEach(a => {
+      const raw = (a.textContent || "").trim();
+      if (!raw) return;
+      const parts = raw.split("|").map(s => s.trim());
+      list.push({
+        label: parts[0] || raw,
+        color: colorMap[(parts[1] || "gold").toLowerCase()] || "var(--zen-gold)",
+        href: a.getAttribute("href") || "/search?q=" + encodeURIComponent(parts[0] || raw)
+      });
+    });
+    return list;
+  }
+
+  const HERO_CFG = readHeroConfig();
+  const JENJANG_LIST = readJenjangRegistry();
+  const QUICK_CARDS = readQuickCardsRegistry();
+  const TOOLS_LIST = readToolsRegistry();
+  const MARQUEE_LIST = readMarqueeRegistry();
+
+  /* -------------------------------------------------------------------
+     UTILITIES & LAZY LOADERS
+     ------------------------------------------------------------------- */
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -1669,11 +1917,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     return new Promise((resolve, reject) => {
       if (document.getElementById(id)) { resolve(); return; }
       const s = document.createElement("script");
-      s.id = id;
-      s.src = src;
-      s.defer = true;
-      s.onload = resolve;
-      s.onerror = reject;
+      s.id = id; s.src = src; s.defer = true;
+      s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
   }
@@ -1681,9 +1926,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   function loadCssOnce(id, href) {
     if (document.getElementById(id)) return;
     const l = document.createElement("link");
-    l.id = id;
-    l.rel = "stylesheet";
-    l.href = href;
+    l.id = id; l.rel = "stylesheet"; l.href = href;
     document.head.appendChild(l);
   }
 
@@ -1722,13 +1965,10 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     } catch (e) {}
   }
 
-  /* -------------------------------------------------------------------
-     EDITORIAL FALLBACK THUMBNAILS (UNTUK POST TANPA GAMBAR)
-     ------------------------------------------------------------------- */
   function makeEditorialThumb(variant) {
     const v = (variant || "").toLowerCase();
-    if (v.includes("tka")) {
-      return `<svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#18181b"/><stop offset="50%" stop-color="#3b0764"/><stop offset="100%" stop-color="#9a3412"/></linearGradient></defs><rect width="640" height="360" fill="url(#tg2)"/><path d="M70 290 Q 210 60, 350 220 T 580 95" stroke="#facc15" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="358" y="88" width="218" height="148" rx="22" fill="rgba(18,18,22,0.72)" stroke="rgba(250,204,21,0.5)" stroke-width="2"/><text x="384" y="132" fill="#facc15" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="800">STRATEGI 90 DETIK</text><text x="384" y="176" fill="#ffffff" font-family="Plus Jakarta Sans,sans-serif" font-size="36" font-weight="800">TKA</text></svg>`;
+    if (v.includes("tka") || v.includes("utbk")) {
+      return `<svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg2" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#18181b"/><stop offset="50%" stop-color="#3b0764"/><stop offset="100%" stop-color="#9a3412"/></linearGradient></defs><rect width="640" height="360" fill="url(#tg2)"/><path d="M70 290 Q 210 60, 350 220 T 580 95" stroke="#facc15" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="358" y="88" width="218" height="148" rx="22" fill="rgba(18,18,22,0.72)" stroke="rgba(250,204,21,0.5)" stroke-width="2"/><text x="384" y="132" fill="#facc15" font-family="Plus Jakarta Sans,sans-serif" font-size="14" font-weight="800">STRATEGI CEPAT</text><text x="384" y="176" fill="#ffffff" font-family="Plus Jakarta Sans,sans-serif" font-size="34" font-weight="800">${v.includes("utbk") ? "UTBK" : "TKA"}</text></svg>`;
     }
     if (v.includes("pr") || v.includes("info") || v.includes("update")) {
       return `<svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="640" height="360" fill="url(#tg3)"/><rect x="145" y="56" width="350" height="248" rx="24" fill="rgba(15,23,42,0.68)" stroke="rgba(255,255,255,0.22)" stroke-width="2"/><rect x="255" y="40" width="130" height="32" rx="16" fill="#facc15"/><text x="320" y="61" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="800">SAKU MATH</text><circle cx="195" cy="140" r="14" fill="#22c55e"/><rect x="226" y="132" width="215" height="16" rx="8" fill="rgba(255,255,255,0.82)"/><circle cx="195" cy="200" r="14" fill="#facc15"/><rect x="226" y="192" width="175" height="16" rx="8" fill="rgba(255,255,255,0.55)"/></svg>`;
@@ -1740,21 +1980,33 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     el.innerHTML = makeEditorialThumb(el.dataset.cat || "");
   });
 
-  /* -------------------------------------------------------------------
-     ADSENSE SLOT MOVER (AUTO-COLLAPSE 0PX WHEN EMPTY)
-     ------------------------------------------------------------------- */
+  const errIcon = document.getElementById("err-404-icon");
+  if (errIcon) errIcon.innerHTML = flatIcon("search", 52);
+  const emptyArcIcon = document.getElementById("archive-empty-icon");
+  if (emptyArcIcon) emptyArcIcon.innerHTML = flatIcon("bahas", 42);
+
   function mountAd(slotId, targetSel) {
     const src = document.getElementById(slotId);
     const dst = document.querySelector(targetSel);
     if (!src || !dst) return;
     const widgets = src.querySelectorAll(".widget-content");
     const hasContent = Array.from(widgets).some(w => w.innerHTML.replace(/<!--[\s\S]*?-->/g, "").trim().length > 0);
-    if (!hasContent) {
-      dst.classList.add("is-empty");
-      return;
-    }
+    if (!hasContent) { dst.classList.add("is-empty"); return; }
     dst.classList.remove("is-empty");
     dst.appendChild(src);
+  }
+
+  function renderToolCardHtml(tool) {
+    return `
+      <a class="tool-card" href="${escHtml(tool.href)}">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background:${tool.style.bg};">${flatIcon(tool.style.icon, 26)}</span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:${tool.style.bg};color:${tool.style.fg};">${escHtml(tool.category)}</span>
+        </div>
+        <div class="text-[15px] font-extrabold leading-snug mb-1">${escHtml(tool.name)}</div>
+        <p class="text-xs leading-relaxed m-0 mb-3 flex-1" style="color:var(--text-sub);">${escHtml(tool.desc)}</p>
+        <div class="text-xs font-extrabold flex items-center gap-1" style="color:var(--zen-gold);">Buka Tool <span>›</span></div>
+      </a>`;
   }
 
   /* -------------------------------------------------------------------
@@ -1766,8 +2018,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
     const btn = document.getElementById("btn-theme-toggle");
     if (btn) {
       btn.innerHTML = t === "dark"
-        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
-        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#facc15"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke="#fb923c" stroke-width="2.1" stroke-linecap="round"/></svg>`
+        : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.5 6.5 0 0 0 10 10z" fill="#6366f1"/></svg>`;
     }
     saveState();
   }
@@ -1812,59 +2064,13 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   });
 
   /* -------------------------------------------------------------------
-     TOOLS REGISTRY PARSER (DARI WIDGET LINKLIST DI TATA LETAK BLOGGER)
-     Format: "Nama Tool | Kategori | Deskripsi Singkat"
-     ------------------------------------------------------------------- */
-  const TOOL_COLORS = {
-    generator: { bg: "var(--zen-gold-soft)", fg: "var(--zen-gold)", icon: "✨" },
-    converter: { bg: "var(--accent-teal-soft)", fg: "var(--accent-teal)", icon: "🔄" },
-    kalkulator: { bg: "var(--accent-sky-soft)", fg: "var(--accent-sky)", icon: "🧮" },
-    ujian: { bg: "var(--accent-purple-soft)", fg: "var(--accent-purple)", icon: "⚡" },
-    edukasi: { bg: "var(--accent-orange-soft)", fg: "var(--accent-orange)", icon: "📘" },
-    umum: { bg: "var(--accent-green-soft)", fg: "var(--accent-green)", icon: "🛠️" }
-  };
-
-  function readToolsRegistry() {
-    const links = document.querySelectorAll("#saku-tools-registry a");
-    const list = [];
-    links.forEach(a => {
-      const raw = (a.textContent || "").trim();
-      const href = a.getAttribute("href") || "#";
-      if (!raw) return;
-      const parts = raw.split("|").map(s => s.trim());
-      const name = parts[0] || raw;
-      const category = parts[1] || "Umum";
-      const desc = parts[2] || "Buka halaman tool interaktif Saku Math.";
-      const key = category.toLowerCase();
-      const style = TOOL_COLORS[key] || TOOL_COLORS.umum;
-      list.push({ name, category, desc, href, style });
-    });
-    return list;
-  }
-
-  const TOOLS_LIST = readToolsRegistry();
-
-  function renderToolCardHtml(tool) {
-    return `
-      <a class="tool-card" href="${escHtml(tool.href)}">
-        <div class="flex items-center justify-between gap-2 mb-3">
-          <span class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:${tool.style.bg};color:${tool.style.fg};">${tool.style.icon}</span>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background:${tool.style.bg};color:${tool.style.fg};">${escHtml(tool.category)}</span>
-        </div>
-        <div class="text-[15px] font-extrabold leading-snug mb-1">${escHtml(tool.name)}</div>
-        <p class="text-xs leading-relaxed m-0 mb-3 flex-1" style="color:var(--text-sub);">${escHtml(tool.desc)}</p>
-        <div class="text-xs font-extrabold flex items-center gap-1" style="color:var(--zen-gold);">Buka Tool <span>›</span></div>
-      </a>`;
-  }
-
-  /* -------------------------------------------------------------------
-     ON-DEMAND SEARCH SHEET (RINGAN — TIDAK FETCH SEBELUM USER MENCARI)
+     ON-DEMAND SEARCH SHEET
      ------------------------------------------------------------------- */
   let searchTimer = null;
   document.getElementById("btn-open-search")?.addEventListener("click", () => {
     openSheet("Cari Materi, PR, Artikel & Tools", `
       <form action="/search" method="get" class="mb-3">
-        <input id="sheet-search-inp" name="q" type="search" autocomplete="off" placeholder="Ketik topik, kelas, atau nama tool..." class="w-full px-4 py-3 rounded-2xl text-sm outline-none" style="background:var(--bg-app);border:1.5px solid var(--border);color:var(--text-main);" />
+        <input id="sheet-search-inp" name="q" type="search" autocomplete="off" placeholder="Ketik topik, jenjang, atau nama tool..." class="w-full px-4 py-3 rounded-2xl text-sm outline-none" style="background:var(--bg-app);border:1.5px solid var(--border);color:var(--text-main);" />
       </form>
       <div id="sheet-search-results" class="flex flex-col gap-2"></div>
     `);
@@ -1876,9 +2082,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       box.innerHTML = `
         <div class="text-[11px] font-extrabold uppercase tracking-wider mb-1" style="color:var(--text-muted);">Tools &amp; Pintasan Cepat</div>
         ${TOOLS_LIST.slice(0, 4).map(t => `
-          <a href="${escHtml(t.href)}" class="block p-3 rounded-xl border no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
-            <div class="text-[10px] font-bold mb-0.5" style="color:${t.style.fg};">Tools · ${escHtml(t.category)}</div>
-            <div class="text-sm font-bold">${escHtml(t.name)}</div>
+          <a href="${escHtml(t.href)}" class="flex items-center gap-3 p-3 rounded-xl border no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
+            <span class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${t.style.bg};">${flatIcon(t.style.icon, 20)}</span>
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold mb-0.5" style="color:${t.style.fg};">Tools · ${escHtml(t.category)}</div>
+              <div class="text-sm font-bold truncate">${escHtml(t.name)}</div>
+            </div>
           </a>`).join("")}`;
     }
 
@@ -1907,7 +2116,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
         let html = "";
         toolHits.forEach(t => {
-          html += `<a href="${escHtml(t.href)}" class="block p-3 rounded-xl border no-underline" style="background:var(--bg-card);border-color:var(--zen-gold-border);color:var(--text-main);"><div class="text-[10px] font-bold mb-0.5" style="color:var(--accent-sky);">Tools · ${escHtml(t.category)}</div><div class="text-sm font-bold">${escHtml(t.name)}</div></a>`;
+          html += `<a href="${escHtml(t.href)}" class="flex items-center gap-3 p-3 rounded-xl border no-underline" style="background:var(--bg-card);border-color:var(--zen-gold-border);color:var(--text-main);"><span class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background:${t.style.bg};">${flatIcon(t.style.icon, 20)}</span><div><div class="text-[10px] font-bold mb-0.5" style="color:var(--accent-sky);">Tools · ${escHtml(t.category)}</div><div class="text-sm font-bold">${escHtml(t.name)}</div></div></a>`;
         });
         postHits.forEach(p => {
           html += `<a href="${escHtml(p.url)}" class="block p-3 rounded-xl border no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);"><div class="text-[10px] font-bold mb-0.5" style="color:var(--zen-gold);">${escHtml(p.label)}</div><div class="text-sm font-bold">${escHtml(p.title)}</div></a>`;
@@ -1921,45 +2130,113 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   });
 
   /* -------------------------------------------------------------------
-     FLOATING QUICK ACCESS SHEET
+     FLOATING QUICK ACCESS SHEET (FLAT COLORFUL ICONS)
      ------------------------------------------------------------------- */
   document.getElementById("fab-guru")?.addEventListener("click", () => {
     openSheet("Akses Cepat & Tools Lab", `
       <div class="rounded-2xl p-4 mb-3" style="background:var(--zen-gold-soft);border:1.5px solid var(--zen-gold-border);">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:var(--zen-gold);">Tools &amp; Pages Penting</div>
+        <div class="flex items-center gap-2 mb-1">
+          ${flatIcon("tools", 18)}
+          <span class="text-[10px] font-extrabold uppercase tracking-wider" style="color:var(--zen-gold);">Tools &amp; Pages Penting</span>
+        </div>
         <div class="text-sm font-extrabold mb-1">Generator, Converter &amp; Utilitas</div>
-        <p class="text-xs m-0 mb-3" style="color:var(--text-sub);">Semua aplikasi mini berjalan di halaman terpisah agar tidak membebani blog utama.</p>
+        <p class="text-xs m-0 mb-3" style="color:var(--text-sub);">Semua aplikasi mini berjalan di halaman terpisah agar blog utama tetap super cepat.</p>
         <a href="/p/tools.html" class="btn-zen w-full py-2.5 text-xs">Buka Semua Tools (${TOOLS_LIST.length}) ›</a>
       </div>
       <div class="flex flex-col gap-2">
-        <a href="/search/label/PR" class="block p-3.5 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">📝 Daftar PR Kelas Aktif</a>
-        <a href="/search/label/PR-Dibahas" class="block p-3.5 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">📖 Pembahasan PR &amp; Rumus Saku</a>
-        <a href="/p/tryout.html" class="block p-3.5 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">⚡ Simulasi Tryout TKA Ber-Timer</a>
-        <a href="/p/bookmark.html" class="block p-3.5 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">🔖 Bookmark Tersimpan (${state.bookmarks.length})</a>
+        <a href="/search/label/PR" class="flex items-center gap-3 p-3 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-orange-soft);">${flatIcon("pr", 21)}</span>
+          <span>Daftar PR Kelas Aktif</span>
+        </a>
+        <a href="/search/label/PR-Dibahas" class="flex items-center gap-3 p-3 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-green-soft);">${flatIcon("bahas", 21)}</span>
+          <span>Pembahasan PR &amp; Rumus Saku</span>
+        </a>
+        <a href="/p/tryout.html" class="flex items-center gap-3 p-3 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-purple-soft);">${flatIcon("tryout", 21)}</span>
+          <span>Simulasi Tryout Ber-Timer</span>
+        </a>
+        <a href="/p/bookmark.html" class="flex items-center gap-3 p-3 rounded-xl border font-bold text-sm no-underline" style="background:var(--bg-card);border-color:var(--border);color:var(--text-main);">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:var(--accent-rose-soft);">${flatIcon("bookmark", 21)}</span>
+          <span>Bookmark Tersimpan (${state.bookmarks.length})</span>
+        </a>
       </div>
     `);
   });
 
   /* -------------------------------------------------------------------
-     HOMEPAGE ENHANCEMENTS (ROTATING WORD, TOOLS SPOTLIGHT, REVEAL & GSAP)
+     HOMEPAGE RENDERER (TERHUBUNG PENUH DENGAN TATA LETAK BLOGGER)
      ------------------------------------------------------------------- */
   if (IS_HOME) {
-    mountAd("ad-slot-home", "#mount-ad-home");
+    // 1. Terapkan konfigurasi Hero & Footer dari Tata Letak
+    if (HERO_CFG.badge) { const e = document.getElementById("hero-badge-text"); if (e) e.textContent = HERO_CFG.badge; }
+    if (HERO_CFG.judul) { const e = document.getElementById("hero-title-text"); if (e) e.textContent = HERO_CFG.judul; }
+    if (HERO_CFG.deskripsi) { const e = document.getElementById("hero-desc-text"); if (e) e.textContent = HERO_CFG.deskripsi; }
+    if (HERO_CFG.tombol1_teks) { const e = document.getElementById("hero-btn1-text"); if (e) e.textContent = HERO_CFG.tombol1_teks; }
+    if (HERO_CFG.tombol1_url) { const e = document.getElementById("hero-btn1"); if (e) e.setAttribute("href", HERO_CFG.tombol1_url); }
+    if (HERO_CFG.tombol2_teks) { const e = document.getElementById("hero-btn2-text"); if (e) e.textContent = HERO_CFG.tombol2_teks; }
+    if (HERO_CFG.tombol2_url) { const e = document.getElementById("hero-btn2"); if (e) e.setAttribute("href", HERO_CFG.tombol2_url); }
+    if (HERO_CFG.footer) { const e = document.getElementById("site-footer-text"); if (e) e.textContent = HERO_CFG.footer; }
 
+    // 2. Render Kartu Akses Cepat dari Tata Letak
+    const quickWrap = document.getElementById("home-quick-cards");
+    if (quickWrap && QUICK_CARDS.length) {
+      quickWrap.innerHTML = QUICK_CARDS.map(c => `
+        <a class="block text-left rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 no-underline" href="${escHtml(c.href)}" style="background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:${c.style.bg};">${flatIcon(c.icon, 23)}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:${c.style.badgeBg};color:${c.style.badgeFg};">${escHtml(c.badge)}</span>
+          </div>
+          <div class="text-sm font-extrabold">${escHtml(c.title)}</div>
+          <div class="text-[11px] mt-0.5" style="color:var(--text-muted);">${escHtml(c.sub)}</div>
+        </a>`).join("");
+    }
+
+    // 3. Render Topik Berjalan (Marquee) dari Tata Letak
+    const mRow1 = document.getElementById("marquee-row-1");
+    const mRow2 = document.getElementById("marquee-row-2");
+    if (mRow1 && mRow2 && MARQUEE_LIST.length) {
+      const half = Math.ceil(MARQUEE_LIST.length / 2);
+      const r1 = MARQUEE_LIST.slice(0, half);
+      const r2 = MARQUEE_LIST.slice(half).length ? MARQUEE_LIST.slice(half) : r1;
+      const pill = it => `<a class="topic-pill" href="${escHtml(it.href)}"><span style="color:${it.color}">●</span>${escHtml(it.label)}</a>`;
+      mRow1.innerHTML = [...r1, ...r1].map(pill).join("");
+      mRow2.innerHTML = [...r2, ...r2].map(pill).join("");
+    }
+
+    // 4. Render Eksplor Materi per Jenjang dari Tata Letak (Colorful Flat Folders!)
+    const jenjangWrap = document.getElementById("home-jenjang-list");
+    if (jenjangWrap) {
+      jenjangWrap.innerHTML = JENJANG_LIST.map(j => `
+        <a class="folder-row" href="${escHtml(j.href)}">
+          <span class="folder-icon-wrap">${makeFlatFolder(j.color)}</span>
+          <span class="flex-1 min-w-0">
+            <span class="block text-[15px] font-bold">${escHtml(j.name)}</span>
+            <span class="block text-xs mt-0.5" style="color:var(--text-muted);">${escHtml(j.desc)}</span>
+          </span>
+          ${CHEVRON_SVG}
+        </a>`).join("");
+    }
+
+    // 5. Render Preview Tools Hub dari Tata Letak
     const previewBox = document.getElementById("home-tools-preview");
     if (previewBox) {
       previewBox.innerHTML = TOOLS_LIST.slice(0, 4).map(renderToolCardHtml).join("");
     }
 
+    // 6. Mount AdSense Beranda
+    mountAd("ad-slot-home", "#mount-ad-home");
+
+    // 7. Journey 5 Langkah
     const journeyBtns = document.getElementById("home-journey-btns");
     const journeyDetail = document.getElementById("home-journey-detail");
     if (journeyBtns && journeyDetail) {
       const jSteps = [
-        { num: 1, label: "Pilih Jenjang", title: "Pilih jenjang &amp; kelasmu", desc: "Mulai dari SD, SMP, SMA, hingga persiapan TKA. Semua tersusun rapi seperti folder di aplikasi." },
-        { num: 2, label: "Buka Folder", title: "Masuk ke bab yang mau dipelajari", desc: "Struktur folder kuning minimalis bikin fokus — tiap halaman dimuat terpisah sehingga super cepat." },
+        { num: 1, label: "Pilih Jenjang", title: "Pilih jenjang &amp; kelasmu", desc: "Mulai dari SD, SMP, SMA, TKA, hingga UTBK. Semua tersusun rapi seperti folder di aplikasi." },
+        { num: 2, label: "Buka Folder", title: "Masuk ke bab yang mau dipelajari", desc: "Struktur folder warna-warni minimalis bikin fokus — tiap halaman dimuat terpisah sehingga super cepat." },
         { num: 3, label: "Pahami Konsep", title: "Pelajari akar konsepnya", desc: "Penjelasan santai, rumus KaTeX tajam, dan pembahasan buka-tutup agar otak aktif berpikir dulu." },
         { num: 4, label: "Cek PR &amp; Bahas", title: "Kerjakan PR &amp; pelajari pembahasannya", desc: "Semua PR aktif terpisah rapi per kelas, dan setelah dibahas guru otomatis pindah ke arsip Bahas." },
-        { num: 5, label: "Pakai Tools", title: "Manfaatkan Tools &amp; Tryout TKA", desc: "Buka generator soal, converter, thumbnail maker, atau simulasi ujian ber-timer kapan saja." }
+        { num: 5, label: "Pakai Tools", title: "Manfaatkan Tools &amp; Tryout", desc: "Buka generator soal, converter, thumbnail maker, atau simulasi ujian ber-timer kapan saja." }
       ];
       let curJ = 0;
       function drawJourney() {
@@ -1971,17 +2248,24 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       drawJourney();
     }
 
-    const words = ["mikir", "bernalar", "jago TKA", "paham konsep"];
-    let wi = 0;
-    setInterval(() => {
-      const el = document.getElementById("hero-word");
-      if (!el) return;
-      wi = (wi + 1) % words.length;
-      el.style.animation = "none";
-      void el.offsetWidth;
-      el.textContent = words[wi];
-      el.style.animation = "wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both";
-    }, 2600);
+    // 8. Rotating Word Hero (Mengikuti pengaturan Tata Letak)
+    const words = HERO_CFG.kata_berputar
+      ? HERO_CFG.kata_berputar.split(",").map(s => s.trim()).filter(Boolean)
+      : ["mikir", "bernalar", "jago TKA", "lolos UTBK"];
+    const wordEl = document.getElementById("hero-word");
+    if (wordEl && words.length) {
+      wordEl.textContent = words[0];
+      let wi = 0;
+      if (words.length > 1) {
+        setInterval(() => {
+          wi = (wi + 1) % words.length;
+          wordEl.style.animation = "none";
+          void wordEl.offsetWidth;
+          wordEl.textContent = words[wi];
+          wordEl.style.animation = "wordFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both";
+        }, 2600);
+      }
+    }
 
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -2012,7 +2296,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   }
 
   /* -------------------------------------------------------------------
-     INTERACTIVE QUIZ ENGINE (UNTUK POSTINGAN BERKUIS & /p/tryout.html)
+     INTERACTIVE QUIZ ENGINE (FLAT COLORFUL ICONS)
      ------------------------------------------------------------------- */
   function mountQuizEngine(container, title, questions, postId) {
     const qList = Array.isArray(questions) && questions.length ? questions : DEFAULT_QUIZ;
@@ -2036,7 +2320,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       draw();
       if (score >= 60) {
         fireConfettiLazy();
-        showToast(score >= 80 ? `Keren! Skor kamu ${score} 🎉` : `Bagus! Skor kamu ${score} ✓`);
+        showToast(score >= 80 ? `Keren! Skor kamu ${score}` : `Bagus! Skor kamu ${score}`);
       } else {
         showToast(`Skor ${score}. Cek pembahasan & coba lagi!`);
       }
@@ -2047,14 +2331,14 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
         const mins = Math.round(qState.seconds / 60);
         container.innerHTML = `
           <div class="rounded-3xl p-5 sm:p-7 text-center mb-4" style="background:linear-gradient(155deg, var(--accent-purple-soft), var(--bg-card));border:1.5px solid var(--zen-gold-border);">
-            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3" style="background:var(--zen-gold-soft);color:var(--zen-gold);">⚡ Kuis Interaktif</div>
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-3" style="background:var(--zen-gold-soft);color:var(--zen-gold);">${flatIcon("tryout", 15)} Kuis Interaktif</div>
             <h2 class="text-xl sm:text-2xl font-extrabold m-0 mb-2">${escHtml(title)}</h2>
             <p class="text-xs sm:text-sm leading-relaxed m-0 mb-5 mx-auto" style="color:var(--text-sub);max-width:440px;">Terdiri dari <strong>${qList.length} soal</strong> lengkap dengan timer, skor otomatis, dan pembahasan langkah demi langkah.</p>
             <div class="seg-tabs mb-5 max-w-md mx-auto">
-              <button data-qm="exam" class="seg-btn ${qState.mode === "exam" ? "is-active" : ""}" type="button">⏱ Mode Ujian (${mins} mnt)</button>
-              <button data-qm="practice" class="seg-btn ${qState.mode === "practice" ? "is-active" : ""}" type="button">💡 Mode Latihan</button>
+              <button data-qm="exam" class="seg-btn ${qState.mode === "exam" ? "is-active" : ""}" type="button">${flatIcon("tryout", 16)} Mode Ujian (${mins} mnt)</button>
+              <button data-qm="practice" class="seg-btn ${qState.mode === "practice" ? "is-active" : ""}" type="button">${flatIcon("bulb", 16)} Mode Latihan</button>
             </div>
-            <button id="btn-qz-go" class="btn-zen w-full max-w-md py-3.5 text-sm" type="button">Mulai Kerjakan Sekarang 🚀</button>
+            <button id="btn-qz-go" class="btn-zen w-full max-w-md py-3.5 text-sm" type="button">${flatIcon("rocket", 18)} Mulai Kerjakan Sekarang</button>
           </div>`;
         container.querySelectorAll("[data-qm]").forEach(b => b.addEventListener("click", () => { qState.mode = b.dataset.qm; draw(); }));
         container.querySelector("#btn-qz-go").addEventListener("click", () => {
@@ -2083,7 +2367,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
           <div class="rounded-2xl p-4 sm:p-5 mb-4" style="background:var(--bg-card);border:1.5px solid var(--border);">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="text-xs font-extrabold" style="color:var(--zen-gold);">Soal ${idx + 1} dari ${qList.length}</span>
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--bg-app);border:1px solid var(--border);">${qState.mode === "exam" ? `⏱ <span id="qz-t">${fmt(qState.seconds)}</span>` : "💡 Latihan"}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--bg-app);border:1px solid var(--border);">${qState.mode === "exam" ? `${flatIcon("tryout", 15)} <span id="qz-t">${fmt(qState.seconds)}</span>` : `${flatIcon("bulb", 15)} Latihan`}</span>
             </div>
             <div class="w-full h-2 rounded-full overflow-hidden mb-4" style="background:var(--bg-app);"><div class="h-full rounded-full" style="width:${pct}%;background:var(--zen-gold);transition:width 0.25s;"></div></div>
             <div class="text-[15px] sm:text-base font-bold leading-relaxed mb-4">${item.q}</div>
@@ -2098,10 +2382,10 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
                 return `<button data-qo="${oi}" class="w-full flex items-center gap-3 p-3.5 rounded-2xl text-left border cursor-pointer" style="background:${bg};border-color:${bc};color:var(--text-main);" type="button"><span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold flex-shrink-0" style="background:var(--bg-card);color:var(--zen-gold);">${l}</span><span class="text-sm font-semibold">${opt}</span></button>`;
               }).join("")}
             </div>
-            ${showInst ? `<div class="rounded-2xl p-4 mb-4 text-xs sm:text-sm leading-relaxed" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);"><div class="font-extrabold mb-1" style="color:var(--zen-gold);">${chosen === item.correct ? "✓ Tepat Sekali!" : "✕ Pembahasan:"}</div><div>${item.explain}</div></div>` : ""}
+            ${showInst ? `<div class="rounded-2xl p-4 mb-4 text-xs sm:text-sm leading-relaxed" style="background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);"><div class="flex items-center gap-1.5 font-extrabold mb-1" style="color:var(--zen-gold);">${chosen === item.correct ? `${flatIcon("check", 16)} Tepat Sekali!` : `${flatIcon("cross", 16)} Pembahasan:`}</div><div>${item.explain}</div></div>` : ""}
             <div class="flex items-center gap-2.5">
               <button id="qz-prev" class="btn-outline-zen px-4 py-3 text-xs ${idx === 0 ? "opacity-40" : ""}" ${idx === 0 ? "disabled" : ""} type="button">‹ Sebelumnya</button>
-              ${idx < qList.length - 1 ? `<button id="qz-next" class="btn-zen flex-1 py-3 text-xs" type="button">Soal Berikutnya ›</button>` : `<button id="qz-fin" class="btn-zen flex-1 py-3 text-xs" type="button">Selesai &amp; Lihat Skor ✓</button>`}
+              ${idx < qList.length - 1 ? `<button id="qz-next" class="btn-zen flex-1 py-3 text-xs" type="button">Soal Berikutnya ›</button>` : `<button id="qz-fin" class="btn-zen flex-1 py-3 text-xs" type="button">Selesai &amp; Lihat Skor</button>`}
             </div>
           </div>`;
         renderMathIfNeeded(container);
@@ -2125,7 +2409,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
         <div class="flex flex-col gap-3">
           ${qList.map((it, i) => {
             const isOk = qState.answers[i] === it.correct;
-            return `<div class="rounded-2xl p-4" style="background:var(--bg-card);border:1px solid ${isOk ? "var(--accent-green)" : "var(--accent-red)"};"><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-extrabold">Soal #${i + 1}</span><span class="text-[11px] font-extrabold" style="color:${isOk ? "var(--accent-green)" : "var(--accent-red)"};">${isOk ? "✓ Benar" : "✕ Salah"}</span></div><div class="text-xs sm:text-sm font-bold mb-2">${it.q}</div><div class="text-[11px] mb-1.5" style="color:var(--text-muted);">Jawaban benar: <strong style="color:var(--accent-green);">${it.options[it.correct]}</strong></div><div class="text-xs leading-relaxed pt-2" style="border-top:1px dashed var(--border);color:var(--text-sub);">${it.explain}</div></div>`;
+            return `<div class="rounded-2xl p-4" style="background:var(--bg-card);border:1px solid ${isOk ? "var(--accent-green)" : "var(--accent-red)"};"><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-extrabold">Soal #${i + 1}</span><span class="inline-flex items-center gap-1 text-[11px] font-extrabold" style="color:${isOk ? "var(--accent-green)" : "var(--accent-red)"};">${isOk ? `${flatIcon("check", 14)} Benar` : `${flatIcon("cross", 14)} Salah`}</span></div><div class="text-xs sm:text-sm font-bold mb-2">${it.q}</div><div class="text-[11px] mb-1.5" style="color:var(--text-muted);">Jawaban benar: <strong style="color:var(--accent-green);">${it.options[it.correct]}</strong></div><div class="text-xs leading-relaxed pt-2" style="border-top:1px dashed var(--border);color:var(--text-sub);">${it.explain}</div></div>`;
           }).join("")}
         </div>`;
       renderMathIfNeeded(container);
@@ -2136,7 +2420,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   }
 
   /* -------------------------------------------------------------------
-     SINGLE POST ENHANCER (PR SPLIT TABS, QUIZ, BOOKMARK, PROGRESS BAR)
+     SINGLE POST ENHANCER
      ------------------------------------------------------------------- */
   if (IS_POST) {
     const root = document.getElementById("ssr-post-root");
@@ -2148,9 +2432,10 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       const postTitle = root.dataset.postTitle || document.title;
       const postUrl = window.location.href;
 
+      const jenjangKeys = JENJANG_LIST.flatMap(j => [j.code.toLowerCase(), j.name.toLowerCase()]);
       const isPr = lower.includes("pr");
       const isDiscussed = lower.includes("pr-dibahas") || lower.includes("dibahas");
-      const isMateri = lower.some(l => ["sd", "smp", "sma", "tka", "persiapan tka"].includes(l));
+      const isMateri = lower.some(l => jenjangKeys.includes(l));
 
       const activeKey = isPr ? (isDiscussed ? "bahas" : "pr") : (isMateri ? "materi" : "blog");
       document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("is-active", b.dataset.nav === activeKey));
@@ -2175,12 +2460,12 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
           const soalHtml = bodyEl.innerHTML;
           bodyEl.innerHTML = `
             <div class="seg-tabs mb-4">
-              <button data-pt="soal" class="seg-btn is-active" type="button">📝 Soal &amp; Instruksi</button>
-              <button data-pt="bahas" class="seg-btn" type="button">${isDiscussed ? "📖 Pembahasan Guru" : "🔒 Pembahasan"}</button>
+              <button data-pt="soal" class="seg-btn is-active" type="button">${flatIcon("pr", 16)} Soal &amp; Instruksi</button>
+              <button data-pt="bahas" class="seg-btn" type="button">${isDiscussed ? `${flatIcon("bahas", 16)} Pembahasan Guru` : `${flatIcon("lock", 16)} Pembahasan`}</button>
             </div>
             <div id="ssr-tab-soal">${soalHtml}</div>
             <div id="ssr-tab-bahas" class="hidden">
-              ${isDiscussed ? solHtml : `<div class="rounded-2xl p-6 text-center" style="background:var(--bg-app);border:1px dashed var(--border);"><div class="text-3xl mb-2">🔒</div><div class="font-extrabold text-sm mb-1">Pembahasan Belum Dibuka Guru</div><p class="text-xs m-0">Pembahasan akan tampil otomatis setelah selesai dibahas di kelas.</p></div>`}
+              ${isDiscussed ? solHtml : `<div class="rounded-2xl p-6 text-center" style="background:var(--bg-app);border:1px dashed var(--border);"><div class="flex justify-center mb-2">${flatIcon("lock", 40)}</div><div class="font-extrabold text-sm mb-1">Pembahasan Belum Dibuka Guru</div><p class="text-xs m-0">Pembahasan akan tampil otomatis setelah selesai dibahas di kelas.</p></div>`}
             </div>`;
           bodyEl.querySelectorAll("[data-pt]").forEach(btn => {
             btn.addEventListener("click", () => {
@@ -2198,7 +2483,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       function syncBm() {
         if (!bmBtn) return;
         const on = state.bookmarks.some(b => b.id === postId);
-        bmBtn.textContent = on ? "★ Tersimpan" : "☆ Simpan";
+        bmBtn.innerHTML = on ? `${flatIcon("bookmark", 15)} Tersimpan` : `${flatIcon("bookmarkOff", 15)} Simpan`;
         bmBtn.style.borderColor = on ? "var(--zen-gold)" : "";
         bmBtn.style.background = on ? "var(--zen-gold-soft)" : "";
         bmBtn.style.color = on ? "var(--zen-gold)" : "";
@@ -2217,11 +2502,17 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
         syncBm();
       });
 
+      const copyBtn = document.getElementById("btn-ssr-copy");
+      if (copyBtn) {
+        copyBtn.innerHTML = `${flatIcon("copy", 15)} Salin Tautan`;
+        copyBtn.addEventListener("click", () => copyText(postUrl, "Tautan disalin!"));
+      }
+
       const doneBtn = document.getElementById("btn-ssr-done");
       function syncDone() {
         if (!doneBtn) return;
         const on = state.doneIds.includes(postId);
-        doneBtn.textContent = on ? "✓ Selesai" : "✓ Tandai Selesai";
+        doneBtn.innerHTML = `${flatIcon("check", 15)} ${on ? "Selesai" : "Tandai Selesai"}`;
         doneBtn.style.borderColor = on ? "var(--accent-green)" : "";
         doneBtn.style.background = on ? "var(--accent-green-soft)" : "";
         doneBtn.style.color = on ? "var(--accent-green)" : "";
@@ -2233,13 +2524,11 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
           showToast("Tanda selesai dibatalkan");
         } else {
           state.doneIds.push(postId);
-          showToast("Mantap! Ditandai selesai ✓");
+          showToast("Mantap! Ditandai selesai");
         }
         saveState();
         syncDone();
       });
-
-      document.getElementById("btn-ssr-copy")?.addEventListener("click", () => copyText(postUrl, "Tautan disalin!"));
 
       mountAd("ad-slot-post-top", "#ssr-ad-top");
       mountAd("ad-slot-post-bottom", "#ssr-ad-bottom");
@@ -2256,7 +2545,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   }
 
   /* -------------------------------------------------------------------
-     ARCHIVE / LABEL ENHANCER (PR FILTER, BAHAS RUMUS, IN-FEED ADS)
+     ARCHIVE / LABEL ENHANCER
      ------------------------------------------------------------------- */
   const archiveRoot = document.getElementById("saku-archive-root");
   if (archiveRoot) {
@@ -2275,8 +2564,8 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       const done = state.doneIds.includes(card.dataset.id);
       const statusEl = card.querySelector(".saku-card-status");
       if (statusEl) {
-        if (discussed) { statusEl.textContent = "✓ Sudah Dibahas"; statusEl.style.color = "var(--accent-green)"; }
-        else if (done) { statusEl.textContent = "✓ Sudah Selesai"; statusEl.style.color = "var(--accent-teal)"; }
+        if (discussed) { statusEl.innerHTML = `<span class="inline-flex items-center gap-1">${flatIcon("check", 13)} Sudah Dibahas</span>`; statusEl.style.color = "var(--accent-green)"; }
+        else if (done) { statusEl.innerHTML = `<span class="inline-flex items-center gap-1">${flatIcon("check", 13)} Sudah Selesai</span>`; statusEl.style.color = "var(--accent-teal)"; }
       }
       return { card, lbls, kelas, discussed, done };
     });
@@ -2351,7 +2640,6 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
   /* -------------------------------------------------------------------
      SYSTEM VIRTUAL PAGES (/p/tools.html, /p/materi.html, /p/tryout.html, /p/bookmark.html)
-     + TOOL APP MODE (WIDE WORKSPACE UNTUK CUSTOM PAGES SEPERTI THUMBNAIL GENERATOR)
      ------------------------------------------------------------------- */
   function renderToolsHubPage(mount) {
     document.body.classList.add("is-wide-shell");
@@ -2373,7 +2661,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
         <div class="px-4 sm:px-6 pt-5 pb-10 anim-in">
           <div class="rounded-3xl p-5 sm:p-7 mb-5" style="background:linear-gradient(145deg, var(--accent-sky-soft), var(--bg-card));border:1.5px solid var(--border);">
             <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2.5" style="background:var(--zen-gold-soft);color:var(--zen-gold);border:1px solid var(--zen-gold-border);">
-              Tools Lab · Multi-Page Ringan
+              ${flatIcon("tools", 14)} Tools Lab · Multi-Page Ringan
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold m-0 mb-1.5">Tools &amp; Pages Penting</h1>
             <p class="text-xs sm:text-sm m-0 mb-4" style="color:var(--text-sub);max-width:600px;">
@@ -2388,7 +2676,7 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
 
           ${filtered.length === 0 ? `
             <div class="rounded-2xl p-8 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
-              <div class="text-3xl mb-2">🛠️</div>
+              <div class="flex justify-center mb-2">${flatIcon("tools", 40)}</div>
               <div class="text-sm font-extrabold mb-1">Tool tidak ditemukan</div>
               <p class="text-xs m-0" style="color:var(--text-muted);">Tambahkan halaman tool baru lewat menu <strong>Tata Letak › Daftar Tools</strong> di Blogger.</p>
             </div>
@@ -2440,21 +2728,29 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       } catch (e) {}
     }
 
-    const reserved = new Set(["sd", "smp", "sma", "tka", "persiapan tka", "pr", "pr-dibahas", "blog", "materi", "konsep", "latihan", "kuis", "rumus", "tryout"]);
-    const buckets = { sd: {}, smp: {}, sma: {}, tka: {} };
+    // Bangun folder dinamis mengikuti SEMUA jenjang yang diatur di Tata Letak Blogger (termasuk UTBK, Olimpiade, dll!)
+    const reserved = new Set(["pr", "pr-dibahas", "blog", "materi", "konsep", "latihan", "kuis", "rumus", "tryout"]);
+    const buckets = {};
+    JENJANG_LIST.forEach(j => {
+      buckets[j.code] = {};
+      reserved.add(j.code.toLowerCase());
+      reserved.add(j.name.toLowerCase());
+    });
 
     summaries.forEach(p => {
       const low = p.labels.map(l => l.toLowerCase().trim());
       if (low.includes("pr") || low.includes("blog")) return;
-      let lvl = null;
-      if (low.some(l => l === "tka" || l === "persiapan tka")) lvl = "tka";
-      else if (low.includes("sd")) lvl = "sd";
-      else if (low.includes("smp")) lvl = "smp";
-      else if (low.includes("sma")) lvl = "sma";
-      if (!lvl) return;
 
+      const matchedJenjang = JENJANG_LIST.find(j => {
+        const c = j.code.toLowerCase();
+        const n = j.name.toLowerCase();
+        return low.some(l => l === c || l === n || l.replace(/[^a-z0-9]+/g, "-") === c);
+      });
+      if (!matchedJenjang) return;
+
+      const lvl = matchedJenjang.code;
       const clsMatch = p.labels.map(l => l.match(/kelas[\s\-_]?(\d+[a-z]?)/i)).find(Boolean);
-      const cls = clsMatch ? "Kelas " + clsMatch[1].toUpperCase() : (lvl === "tka" ? "Paket Penalaran TKA" : "Materi Umum");
+      const cls = clsMatch ? "Kelas " + clsMatch[1].toUpperCase() : "Paket " + matchedJenjang.name;
       const chap = p.labels.find(l => !reserved.has(l.toLowerCase().trim()) && !/^kelas[\s\-_]?\d+/i.test(l)) || "Pembahasan Utama";
 
       if (!buckets[lvl][cls]) buckets[lvl][cls] = {};
@@ -2462,24 +2758,27 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
       buckets[lvl][cls][chap].push(p);
     });
 
-    const tree = ["sd", "smp", "sma", "tka"].map(k => ({
-      id: k,
-      name: LEVEL_META[k].name,
-      desc: LEVEL_META[k].desc,
-      children: Object.keys(buckets[k]).sort().map(cls => ({
-        id: `${k}-${cls}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    const tree = JENJANG_LIST.map(j => ({
+      id: j.code,
+      name: j.name,
+      desc: j.desc,
+      color: j.color,
+      children: Object.keys(buckets[j.code] || {}).sort().map(cls => ({
+        id: `${j.code}-${cls}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         name: cls,
-        children: Object.keys(buckets[k][cls]).map(chap => ({
-          id: `${k}-${cls}-${chap}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        color: j.color,
+        children: Object.keys(buckets[j.code][cls]).map(chap => ({
+          id: `${j.code}-${cls}-${chap}`.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
           name: chap,
-          lessons: buckets[k][cls][chap]
+          color: j.color,
+          lessons: buckets[j.code][cls][chap]
         }))
       }))
     }));
 
     const params = new URLSearchParams(window.location.search);
     const initLvl = (params.get("lvl") || "").toLowerCase();
-    let path = ["sd", "smp", "sma", "tka"].includes(initLvl) ? [initLvl] : [];
+    let path = tree.some(t => t.id === initLvl) ? [initLvl] : [];
 
     function findNode() {
       let cur = tree, trail = [];
@@ -2510,17 +2809,18 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
               return `<a class="lesson-ep-row" href="${escHtml(ep.url)}">
                 <span class="font-extrabold text-sm" style="color:var(--text-muted);width:26px;">${String(idx + 1).padStart(2, "0")}</span>
                 <span class="flex-1 text-sm font-extrabold leading-snug">${escHtml(ep.title)}</span>
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${done ? "var(--accent-green-soft)" : "var(--zen-gold-soft)"};color:${done ? "var(--accent-green)" : "var(--zen-gold)"};">${done ? "✓ Selesai" : "Buka ›"}</span>
+                <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:${done ? "var(--accent-green-soft)" : "var(--zen-gold-soft)"};color:${done ? "var(--accent-green)" : "var(--zen-gold)"};">${done ? `${flatIcon("check", 13)} Selesai` : "Buka ›"}</span>
               </a>`;
             }).join("")}
           </div>
         </div>`;
       } else if (!items.length) {
-        body = `<div class="px-4 sm:px-6 py-8 text-center"><div class="rounded-2xl p-6" style="background:var(--bg-card);border:1px solid var(--border);"><div class="text-3xl mb-2">📂</div><div class="text-sm font-extrabold mb-1">Folder masih kosong</div><p class="text-xs m-0" style="color:var(--text-muted);">Tambahkan postingan dengan label jenjang (SD/SMP/SMA/TKA), kelas, dan nama bab.</p></div></div>`;
+        const curLabel = curNode ? curNode.id.toUpperCase() : "JENJANG";
+        body = `<div class="px-4 sm:px-6 py-8 text-center"><div class="rounded-2xl p-6" style="background:var(--bg-card);border:1px solid var(--border);"><div class="flex justify-center mb-2">${makeFlatFolder(curNode ? curNode.color : "gold")}</div><div class="text-sm font-extrabold mb-1">Folder masih kosong</div><p class="text-xs m-0" style="color:var(--text-muted);">Publikasikan postingan dengan label <strong>${escHtml(curLabel)}</strong> (dan label nama bab/kelas) agar otomatis muncul di sini.</p></div></div>`;
       } else {
         body = `<div class="folder-list">${items.map(it => `
           <button class="folder-row" data-fid="${escHtml(it.id)}" type="button">
-            <span class="folder-icon-wrap">${FOLDER_SVG}</span>
+            <span class="folder-icon-wrap">${makeFlatFolder(it.color)}</span>
             <span class="flex-1 min-w-0">
               <span class="block text-[15px] font-bold">${escHtml(it.name)}</span>
               <span class="block text-xs mt-0.5" style="color:var(--text-muted);">${escHtml(it.desc || (it.lessons ? it.lessons.length + " modul" : it.children.length + " folder"))}</span>
@@ -2555,9 +2855,9 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
           <p class="text-xs m-0 mb-4" style="color:var(--text-muted);">Materi, PR, dan artikel favoritmu tersimpan lokal di browser ini.</p>
           ${state.bookmarks.length === 0 ? `
             <div class="rounded-2xl p-7 text-center" style="background:var(--bg-card);border:1px solid var(--border);">
-              <div class="text-2xl mb-2">🔖</div>
+              <div class="flex justify-center mb-2">${flatIcon("bookmark", 40)}</div>
               <div class="text-sm font-extrabold mb-1">Belum ada item tersimpan</div>
-              <p class="text-xs m-0" style="color:var(--text-muted);">Ketuk tombol <strong>☆ Simpan</strong> di halaman artikel atau PR untuk menyimpannya di sini.</p>
+              <p class="text-xs m-0" style="color:var(--text-muted);">Ketuk tombol <strong>Simpan</strong> di halaman artikel atau PR untuk menyimpannya di sini.</p>
             </div>
           ` : `
             <div class="flex flex-col gap-2.5">
@@ -2584,9 +2884,9 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
   }
 
   function renderTryoutPage(mount) {
-    document.title = "Simulasi Tryout TKA — " + (DS.blogTitle || "Saku Math");
+    document.title = "Simulasi Tryout — " + (DS.blogTitle || "Saku Math");
     mount.innerHTML = `<div class="px-4 sm:px-6 pt-5 pb-10 anim-in" id="tryout-page-host"></div>`;
-    mountQuizEngine(mount.querySelector("#tryout-page-host"), "Tryout Mini TKA Matematika", DEFAULT_QUIZ, null);
+    mountQuizEngine(mount.querySelector("#tryout-page-host"), "Tryout Mini Matematika", DEFAULT_QUIZ, null);
   }
 
   function handleSystemOrToolPage() {
@@ -2618,7 +2918,6 @@ article:hover .blog-thumb-wrap img, article:hover .blog-thumb-wrap svg { transfo
         return;
       }
 
-      // Deteksi otomatis halaman Tool kustom (.saku-tool-app) -> Aktifkan App Mode Lebar!
       if (IS_PAGE && pageArticle) {
         const toolApp = pageArticle.querySelector(".saku-tool-app");
         if (toolApp) {
