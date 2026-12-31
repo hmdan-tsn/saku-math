@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Konten & Kuis — Saku Math Blogger Studio</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX CDN for Live Math Preview -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (MATCHING SAKU MATH ZENIUS DARK & SOFT LIGHT)
+       ========================================================================= */
+    :root {
+      --bg-outer: #0b0c10;
+      --bg-app: #121216;
+      --bg-card: #1b1b21;
+      --bg-input: #141419;
+      --border: #2a2a33;
+      --border-soft: #22222a;
+      --text-main: #f4f4f6;
+      --text-sub: #b6b6c4;
+      --text-muted: #7f7f91;
+      --zen-gold: #facc15;
+      --zen-gold-deep: #eab308;
+      --zen-gold-soft: rgba(250, 204, 21, 0.14);
+      --zen-gold-border: rgba(250, 204, 21, 0.38);
+      --accent-green: #22c55e;
+      --accent-green-soft: rgba(34, 197, 94, 0.14);
+      --accent-teal: #14b8a6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.14);
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: rgba(139, 92, 246, 0.15);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.14);
+    }
+
+    [data-theme="light"] {
+      --bg-outer: #eef1f7;
+      --bg-app: #f7f8fc;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --border: #dfe3ee;
+      --border-soft: #ebeef7;
+      --text-main: #181a25;
+      --text-sub: #474d66;
+      --text-muted: #6e7590;
+      --zen-gold: #f5b700;
+      --zen-gold-deep: #d99f00;
+      --zen-gold-soft: #fff8db;
+      --zen-gold-border: #fcd34d;
+      --accent-green: #16a34a;
+      --accent-green-soft: #e9f9ef;
+      --accent-teal: #0d9488;
+      --accent-teal-soft: #e6f9f6;
+      --accent-purple: #6d28d9;
+      --accent-purple-soft: #f3efff;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Custom Inputs & Cards */
+    .sm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .sm-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sm-field:focus {
+      border-color: var(--zen-gold);
+      box-shadow: 0 0 0 3px var(--zen-gold-soft);
+    }
+
+    .sm-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .btn-zen {
+      background: var(--zen-gold);
+      color: #141416;
+      font-weight: 800;
+      border: 0;
+      border-bottom: 3px solid var(--zen-gold-deep);
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-zen:hover { filter: brightness(1.04); }
+    .btn-zen:active { transform: translateY(1px); border-bottom-width: 1px; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--zen-gold-border);
+      background: var(--zen-gold-soft);
+    }
+
+    .mode-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .mode-tab.is-active {
+      background: var(--zen-gold);
+      border-color: var(--zen-gold);
+      color: #141416;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.22);
+    }
+
+    .math-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .math-chip:hover {
+      border-color: var(--zen-gold);
+      color: var(--zen-gold);
+      background: var(--zen-gold-soft);
+    }
+
+    /* Live Preview Prose (Matches Saku Math Blogger Style) */
+    .preview-prose h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 1.25em 0 0.5em;
+      padding-left: 10px;
+      border-left: 3.5px solid var(--zen-gold);
+    }
+    .preview-prose h2:first-child { margin-top: 0; }
+    .preview-prose p, .preview-prose li {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-sub);
+    }
+    .preview-prose p { margin: 0 0 0.85em; }
+    .preview-prose ul { padding-left: 1.25rem; margin: 0 0 0.9em; list-style: disc; }
+    .preview-prose blockquote {
+      margin: 1em 0;
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      border-left: 4px solid var(--zen-gold);
+      background: var(--zen-gold-soft);
+      color: var(--text-main);
+    }
+    .preview-prose details {
+      margin: 0.9em 0;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+    }
+    .preview-prose summary {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--zen-gold);
+      cursor: pointer;
+    }
+    .katex-display {
+      overflow-x: auto;
+      padding: 4px 2px;
+      margin: 0.6em 0 !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      background: #facc15;
+      color: #141416;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP STICKY HEADER
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-md" style="background:rgba(18,18,22,0.88);border-bottom:1px solid var(--border);" id="top-header">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" class="flex-shrink-0">
+          <path d="M18 3C10.268 3 4 9.044 4 16.5c0 4.02 1.823 7.632 4.716 10.105-.093 2.09-.985 4.492-2.208 5.95 2.75-.324 5.612-1.463 7.456-2.976A14.43 14.43 0 0 0 18 30c7.732 0 14-6.044 14-13.5S25.732 3 18 3Z" fill="var(--zen-gold)" stroke="#141416" stroke-width="1.8"/>
+          <text x="18" y="21.5" text-anchor="middle" fill="#141416" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16">S</text>
+        </svg>
+        <div class="min-w-0">
+          <div class="font-extrabold text-base leading-tight truncate">saku<span style="color:var(--zen-gold);">math</span> <span class="text-xs font-bold px-2 py-0.5 rounded-full ml-1" style="background:var(--zen-gold-soft);color:var(--zen-gold);">Content Studio</span></div>
+          <div class="text-[11px] truncate" style="color:var(--text-muted);">Generator HTML &amp; Kuis JSON siap tempel ke Blogger</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button id="btn-load-sample" class="btn-outline px-3 py-2 text-xs" type="button">✨ Muat Contoh</button>
+        <button id="btn-theme" class="btn-outline px-3 py-2 text-xs" type="button" aria-label="Ganti Tema">☀️ Terang</button>
+      </div>
+    </div>
+
+    <!-- MODE SWITCHER + KATEX QUICK-INSERT BAR -->
+    <div class="max-w-6xl mx-auto px-4 pb-3 flex flex-col gap-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist">
+        <button class="mode-tab is-active" data-mode="quiz" type="button">⚡ Kuis Interaktif (JSON)</button>
+        <button class="mode-tab" data-mode="pr" type="button">📝 PR 2-in-1 (Soal + Bahas)</button>
+        <button class="mode-tab" data-mode="materi" type="button">📁 Modul Materi Folder</button>
+        <button class="mode-tab" data-mode="blog" type="button">📰 Blog SEO + Auto-TOC</button>
+      </div>
+
+      <!-- KaTeX Toolbar (Klik untuk menyisipkan rumus ke kolom yang sedang aktif) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1" style="border-top:1px dashed var(--border-soft);">
+        <span class="text-[11px] font-extrabold flex-shrink-0 mr-1" style="color:var(--zen-gold);">Sisip Rumus:</span>
+        <button class="math-chip" data-snippet="$\\frac{a}{b}$" type="button">Pecahan a/b</button>
+        <button class="math-chip" data-snippet="$x^2$" type="button">Pangkat x²</button>
+        <button class="math-chip" data-snippet="$\\sqrt{x}$" type="button">Akar √x</button>
+        <button class="math-chip" data-snippet="$\\times$" type="button">Kali ×</button>
+        <button class="math-chip" data-snippet="$\\div$" type="button">Bagi ÷</button>
+        <button class="math-chip" data-snippet="$\\pm$" type="button">±</button>
+        <button class="math-chip" data-snippet="$90^\\circ$" type="button">Derajat °</button>
+        <button class="math-chip" data-snippet="$\\leq$" type="button">≤</button>
+        <button class="math-chip" data-snippet="$\\geq$" type="button">≥</button>
+        <button class="math-chip" data-snippet="$\\implies$" type="button">Panah ⇒</button>
+        <button class="math-chip" data-snippet="${}^{2}\\log 8$" type="button">Logaritma</button>
+        <button class="math-chip" data-snippet="$$a^2 + b^2 = c^2$$" type="button">Rumus Tengah $$</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN 2-COLUMN WORKSPACE (FORM KIRI · LIVE PREVIEW & OUTPUT KANAN)
+       ========================================================================= -->
+  <main class="max-w-6xl mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- KOLOM KIRI: FORM EDITOR DINAMIS -->
+    <section class="lg:col-span-7 flex flex-col gap-4" id="editor-root"></section>
+
+    <!-- KOLOM KANAN: PENGATURAN PANEL BLOGGER + LIVE PREVIEW + KODE HTML SIAP TEMPEL -->
+    <aside class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- 1. Ringkasan Setelan Panel Kanan Blogger -->
+      <div class="sm-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold m-0">📌 Setelan Panel Kanan Blogger</h2>
+          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full" style="background:var(--accent-teal-soft);color:var(--accent-teal);">Otomatis</span>
+        </div>
+        <div class="flex flex-col gap-2.5 text-xs">
+          <div class="p-2.5 rounded-xl flex items-center justify-between gap-2" style="background:var(--bg-input);border:1px solid var(--border-soft);">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase" style="color:var(--text-muted);">Label Wajib</div>
+              <div id="meta-labels" class="font-extrabold truncate" style="color:var(--zen-gold);">PR, PR-Kelas-7</div>
+            </div>
+            <button data-copy-target="meta-labels" class="btn-outline px-2.5 py-1.5 text-[11px] flex-shrink-0" type="button">Salin</button>
+          </div>
+          <div class="p-2.5 rounded-xl flex items-center justify-between gap-2" style="background:var(--bg-input);border:1px solid var(--border-soft);">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase" style="color:var(--text-muted);">Saran Permalink Kustom</div>
+              <div id="meta-slug" class="font-bold truncate">pr-aljabar-kelas-7</div>
+            </div>
+            <button data-copy-target="meta-slug" class="btn-outline px-2.5 py-1.5 text-[11px] flex-shrink-0" type="button">Salin</button>
+          </div>
+          <div id="meta-extra-note" class="text-[11px] leading-relaxed" style="color:var(--text-sub);"></div>
+        </div>
+      </div>
+
+      <!-- 2. Output Kode HTML Siap Tempel -->
+      <div class="sm-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div>
+            <h2 class="text-sm font-extrabold m-0">📋 Kode HTML Siap Tempel</h2>
+            <div class="text-[11px]" style="color:var(--text-muted);">Tempel di <strong>Tampilan HTML</strong> editor Blogger</div>
+          </div>
+          <button id="btn-copy-html" class="btn-zen px-3.5 py-2 text-xs" type="button">Salin Kode</button>
+        </div>
+        <textarea id="output-html" readonly rows="10" class="sm-field font-mono text-[11px] leading-relaxed" style="resize:vertical;"></textarea>
+      </div>
+
+      <!-- 3. Live Preview KaTeX -->
+      <div class="sm-card p-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-sm font-extrabold m-0">👁️ Pratinjau Langsung (KaTeX)</h2>
+          <div id="preview-sub-controls" class="flex items-center gap-1.5"></div>
+        </div>
+        <div id="live-preview" class="preview-prose rounded-xl p-4" style="background:var(--bg-app);border:1px solid var(--border-soft);min-height:140px;"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- =========================================================================
+       APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------------------------------------
+         1. DEFAULT DATA & STATE (AUTO-SAVED TO LOCALSTORAGE)
+         ----------------------------------------------------------------------- */
+      const STORE_KEY = "sakumath_studio_draft_v1";
+
+      function getSampleData() {
+        return {
+          mode: "quiz",
+          theme: "dark",
+          quiz: {
+            title: "PR #04 Aljabar & PLSV (Kelas 7)",
+            kelas: "Kelas-7",
+            isPR: true,
+            duration: 10,
+            waGuru: "6281234567890",
+            intro: "Kerjakan soal pilihan ganda berikut secara mandiri. Isi Nama & Kelas sebelum mulai agar Kartu Bukti Skor bisa dikirim ke WhatsApp Guru.",
+            kkmNote: "Target KKM minimal skor 80. Ulangi latihan jika masih di bawah 80.",
+            questions: [
+              {
+                q: "Sederhanakan bentuk aljabar berikut: $3(2x - 4) + 5x + 7 = \\dots$",
+                options: ["$11x - 5$", "$11x + 5$", "$11x - 19$", "$6x - 5$"],
+                correct: 0,
+                explain: "Kalikan $3$ ke dalam kurung: $3(2x - 4) = 6x - 12$. Jumlahkan suku sejenis: $(6x + 5x) + (-12 + 7) = 11x - 5$."
+              },
+              {
+                q: "Jika $4x - 9 = 15$, maka nilai $2x + 1$ adalah $\\dots$",
+                options: ["$6$", "$12$", "$13$", "$15$"],
+                correct: 2,
+                explain: "Dari $4x - 9 = 15 \\implies 4x = 24 \\implies x = 6$. Maka $2x + 1 = 2(6) + 1 = 13$."
+              }
+            ]
+          },
+          pr: {
+            title: "PR #03 Kelas 8 — Penerapan Teorema Pythagoras",
+            kelas: "Kelas-8",
+            intro: "Halo anak-anak Kelas 8! Kerjakan soal berikut di buku latihan Matematika lengkap dengan langkah rapi, dikumpulkan saat jam pelajaran hari Kamis.",
+            rule: "Tulis soal singkat, gambar sketsa segitiga siku-sikunya, lalu tuliskan langkah perhitungan dengan jelas.",
+            gformUrl: "https://forms.gle/CONTOH-LINK-GFORM",
+            gformLabel: "📤 Upload Foto Tugas ke Google Form",
+            teacherNote: "Hati-hati membedakan total jarak tempuh dengan jarak terpendek (perpindahan sisi miring).",
+            items: [
+              {
+                soal: "Sebuah tiang bendera tingginya $8\\text{ m}$ diikat kawat dari puncak ke tanah sejauh $6\\text{ m}$ dari dasar tiang. Berapa panjang kawat minimal yang dibutuhkan?",
+                bahas: "Kawat adalah sisi miring ($c$) dengan sisi siku-siku $a = 8\\text{ m}$ dan $b = 6\\text{ m}$: $$c = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10\\text{ m}$$"
+              },
+              {
+                soal: "Kapal berlayar ke utara sejauh $12\\text{ km}$, lalu belok ke timur sejauh $5\\text{ km}$. Tentukan jarak terpendek kapal dari titik awal!",
+                bahas: "Arah utara dan timur tegak lurus ($90^\\circ$), maka: $$d = \\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13\\text{ km}$$"
+              }
+            ]
+          },
+          materi: {
+            title: "Teorema Pythagoras: Pembuktian & Tripel Cepat",
+            jenjang: "SMP",
+            kelasBab: "Kelas-8, Pythagoras",
+            intro: "Pernah lihat tangga yang disandarkan ke tembok? Di balik bentuk segitiga siku-siku itu, ada aturan terkenal bernama Teorema Pythagoras.",
+            formulaTitle: "Rumus Inti Teorema Pythagoras",
+            formulaBody: "Pada segitiga siku-siku dengan sisi siku-siku $a, b$ dan sisi miring $c$ berlaku: $$a^2 + b^2 = c^2$$",
+            sections: [
+              {
+                heading: "1. Mengenal Sisi Miring (Hipotenusa)",
+                body: "Sisi miring selalu berada tepat di depan sudut siku-siku ($90^\\circ$) dan ukurannya selalu paling panjang."
+              },
+              {
+                heading: "2. Tripel Pythagoras Wajib Hafal",
+                body: "Hafalkan pasangan $(3,4,5)$, $(5,12,13)$, $(7,24,25)$, dan $(8,15,17)$ beserta kelipatannya agar hitungan 3x lebih cepat."
+              }
+            ],
+            exampleQ: "Sebuah tangga sepanjang $13\\text{ m}$ bersandar pada dinding dengan jarak kaki tangga $5\\text{ m}$. Berapa tinggi dinding yang dicapai ujung tangga?",
+            exampleA: "Diketahui $c = 13$ dan $a = 5$, maka: $$b = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12\\text{ m}$$"
+          },
+          blog: {
+            title: "5 Cara Belajar Matematika Anti-Blank Saat Ujian",
+            category: "Tips Belajar",
+            intro: "Sering lupa rumus saat duduk di ruang ujian? Masalahnya bukan di otakmu, melainkan pada metode belajar yang terlalu mengandalkan hafalan semata.",
+            quote: "Hafalan punya tanggal kedaluwarsa, sedangkan pemahaman konsep bertahan lama dan kebal terhadap soal variasi.",
+            sections: [
+              {
+                heading: "1. Selalu Tanyakan Asal-Usul Rumus",
+                body: "Misalnya luas segitiga $L = \\frac{1}{2} \\times a \\times t$ berasal dari persegi panjang yang dibelah dua sama besar."
+              },
+              {
+                heading: "2. Terapkan Aturan Tutup Pembahasan 3 Menit",
+                body: "Cobalah mencoret-coret ide awal selama 3 menit sebelum melirik kunci jawaban agar otak aktif membangun pola."
+              },
+              {
+                heading: "3. Rutin 15 Menit Harian Lebih Baik dari SKS",
+                body: "Pengulangan ringan setiap sore jauh lebih efektif menyimpan rumus ke memori jangka panjang dibanding belajar 3 jam sekaligus."
+              }
+            ],
+            faqs: [
+              {
+                q: "Apakah rumus cepat tidak boleh dipakai saat ujian?",
+                a: "Boleh banget, asalkan kamu sudah paham konsep dasarnya agar tahu kapan rumus cepat tersebut berlaku."
+              },
+              {
+                q: "Berapa soal ideal yang dikerjakan per hari?",
+                a: "Cukup 3 sampai 5 soal bertingkat: 2 soal dasar, 2 soal tipe ulangan, dan 1 soal cerita penalaran."
+              }
+            ]
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return getSampleData();
+          const parsed = JSON.parse(raw);
+          return Object.assign(getSampleData(), parsed);
+        } catch (e) {
+          return getSampleData();
+        }
+      }
+
+      let state = loadState();
+      let prPreviewTab = "soal";
+      let lastFocusedField = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         2. HELPERS: ESCAPE HTML, SLUGIFY, TOAST, COPY, KATEX
+         ----------------------------------------------------------------------- */
+      const editorRoot = document.getElementById("editor-root");
+      const outputHtmlEl = document.getElementById("output-html");
+      const livePreviewEl = document.getElementById("live-preview");
+      const previewSubControls = document.getElementById("preview-sub-controls");
+      const metaLabelsEl = document.getElementById("meta-labels");
+      const metaSlugEl = document.getElementById("meta-slug");
+      const metaExtraNoteEl = document.getElementById("meta-extra-note");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2200);
+      }
+
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function slugify(str) {
+        return String(str || "postingan-saku-math")
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .slice(0, 56);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg || "Berhasil disalin!");
+        } catch (e) {
+          showToast("Gagal menyalin otomatis, silakan salin manual.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function renderMath(el) {
+        if (!el || typeof window.renderMathInElement !== "function") return;
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+
+      // Track last focused input/textarea for KaTeX Quick-Insert toolbar
+      document.addEventListener("focusin", (e) => {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") && !e.target.readOnly) {
+          lastFocusedField = e.target;
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. THEME SWITCHER
+         ----------------------------------------------------------------------- */
+      function applyTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        const topHeader = document.getElementById("top-header");
+        topHeader.style.background = t === "dark" ? "rgba(18,18,22,0.9)" : "rgba(255,255,255,0.92)";
+        document.getElementById("btn-theme").textContent = t === "dark" ? "☀️ Terang" : "🌙 Gelap";
+        saveState();
+      }
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+
+      /* -----------------------------------------------------------------------
+         4. HTML OUTPUT & LIVE PREVIEW GENERATORS
+         ----------------------------------------------------------------------- */
+      function buildQuizOutput() {
+        const d = state.quiz;
+        const payload = {
+          title: d.title || "Latihan Soal Interaktif",
+          durationMinutes: Math.max(1, parseInt(d.duration, 10) || 10),
+          waGuru: (d.waGuru || "").replace(/[^0-9]/g, ""),
+          questions: d.questions.map(q => ({
+            q: q.q || "",
+            options: [q.options[0] || "", q.options[1] || "", q.options[2] || "", q.options[3] || ""],
+            correct: parseInt(q.correct, 10) || 0,
+            explain: q.explain || ""
+          }))
+        };
+
+        // JSON.stringify otomatis meng-escape backslash tunggal menjadi ganda (\\frac, \\sqrt) secara aman!
+        const safeJson = JSON.stringify(payload, null, 2).replace(/<\//g, "<\\/");
+
+        let html = "";
+        if (d.intro.trim()) html += `<p>${escHtml(d.intro.trim())}</p>\n\n`;
+        if (d.kkmNote.trim()) {
+          html += `<blockquote>\n  <strong>Catatan:</strong> ${escHtml(d.kkmNote.trim())}\n</blockquote>\n\n`;
+        }
+        html += `<script type="application/json" class="sm-quiz-data">\n${safeJson}\n</` + `script>`;
+
+        const labels = d.isPR
+          ? `PR, PR-${(d.kelas || "Kelas-7").replace(/^PR-/i, "")}`
+          : `Materi, TKA`;
+
+        metaLabelsEl.textContent = labels;
+        metaSlugEl.textContent = slugify(d.title);
+        metaExtraNoteEl.innerHTML =
+          `✅ <strong>Auto-Escape Aktif:</strong> Semua rumus KaTeX seperti <code>\\frac</code> otomatis diubah menjadi JSON valid sehingga tidak akan pernah error di Blogger.`;
+
+        // Preview HTML
+        previewSubControls.innerHTML = `<span class="text-[11px] font-bold" style="color:var(--zen-gold);">${payload.questions.length} Soal · ${payload.durationMinutes} mnt</span>`;
+        const previewHtml = `
+          ${d.intro.trim() ? `<p>${escHtml(d.intro.trim())}</p>` : ""}
+          ${d.kkmNote.trim() ? `<blockquote><strong>Catatan:</strong> ${escHtml(d.kkmNote.trim())}</blockquote>` : ""}
+          <div class="rounded-xl p-3.5 mt-3" style="background:var(--bg-card);border:1.5px solid var(--zen-gold-border);">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider mb-1" style="color:var(--zen-gold);">Pratinjau Kuis Interaktif</div>
+            <div class="font-extrabold text-sm mb-3">${escHtml(payload.title)}</div>
+            ${payload.questions.map((item, idx) => `
+              <div class="p-3 rounded-xl mb-2.5" style="background:var(--bg-input);border:1px solid var(--border);">
+                <div class="text-xs font-extrabold mb-1.5" style="color:var(--zen-gold);">Soal #${idx + 1}</div>
+                <div class="text-xs font-bold mb-2">${escHtml(item.q)}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-2">
+                  ${item.options.map((opt, oi) => `
+                    <div class="px-2.5 py-1.5 rounded-lg text-xs" style="background:${oi === item.correct ? "var(--accent-green-soft)" : "var(--bg-card)"};border:1px solid ${oi === item.correct ? "var(--accent-green)" : "var(--border)"};">
+                      <strong>${String.fromCharCode(65 + oi)}.</strong> ${escHtml(opt)} ${oi === item.correct ? "✓" : ""}
+                    </div>
+                  `).join("")}
+                </div>
+                ${item.explain ? `<div class="text-[11px] pt-1.5" style="border-top:1px dashed var(--border);color:var(--text-sub);"><strong>Bahas:</strong> ${escHtml(item.explain)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        return { html, previewHtml };
+      }
+
+      function buildPrOutput() {
+        const d = state.pr;
+        const soalListHtml = d.items.map((it, i) =>
+          `  <p><strong>${i + 1}.</strong> ${escHtml(it.soal)}</p>`
+        ).join("\n");
+
+        const gformHtml = d.gformUrl.trim()
+          ? `\n  <p style="margin-top:16px;">\n    <a class="btn-zen btn-full" href="${escHtml(d.gformUrl.trim())}" target="_blank" rel="noopener">${escHtml(d.gformLabel.trim() || "Upload Tugas")}</a>\n  </p>`
+          : "";
+
+        const bahasListHtml = d.items.map((it, i) =>
+          `  <h2>Pembahasan Soal No. ${i + 1}</h2>\n  <p>${escHtml(it.bahas)}</p>`
+        ).join("\n\n");
+
+        const noteHtml = d.teacherNote.trim()
+          ? `\n\n  <details open="open">\n    <summary>Catatan Guru</summary>\n    <p>${escHtml(d.teacherNote.trim())}</p>\n  </details>`
+          : "";
+
+        const html =
+`<!-- BAGIAN 1: SOAL & INSTRUKSI -->
+<div class="sm-pr-soal">
+  <p>${escHtml(d.intro)}</p>
+${d.rule.trim() ? `\n  <blockquote>\n    <strong>Ketentuan Pengumpulan:</strong> ${escHtml(d.rule.trim())}\n  </blockquote>\n` : ""}
+  <h2>Daftar Soal PR</h2>
+${soalListHtml}${gformHtml}
+</div>
+
+<!-- BAGIAN 2: PEMBAHASAN GURU (TERKUNCI SAMPAI LABEL PR-Dibahas DIPASANG) -->
+<div class="sm-pr-bahas">
+${bahasListHtml}${noteHtml}
+</div>`;
+
+        const cls = (d.kelas || "Kelas-8").replace(/^PR-/i, "");
+        metaLabelsEl.textContent = `PR, PR-${cls}`;
+        metaSlugEl.textContent = slugify(d.title);
+        metaExtraNoteEl.innerHTML =
+          `💡 <strong>Setelah selesai dibahas di kelas:</strong> Cukup tambahkan label <code>PR-Dibahas</code> pada postingan yang sama → otomatis pindah ke tab <strong>Bahas</strong>!`;
+
+        previewSubControls.innerHTML = `
+          <button id="prev-pr-soal" class="btn-outline px-2.5 py-1 text-[11px]" style="${prPreviewTab === "soal" ? "background:var(--zen-gold);color:#141416;border-color:var(--zen-gold);" : ""}" type="button">📝 Soal</button>
+          <button id="prev-pr-bahas" class="btn-outline px-2.5 py-1 text-[11px]" style="${prPreviewTab === "bahas" ? "background:var(--zen-gold);color:#141416;border-color:var(--zen-gold);" : ""}" type="button">📖 Bahas</button>
+        `;
+
+        const previewHtml = prPreviewTab === "soal"
+          ? `<p>${escHtml(d.intro)}</p>
+             ${d.rule.trim() ? `<blockquote><strong>Ketentuan Pengumpulan:</strong> ${escHtml(d.rule.trim())}</blockquote>` : ""}
+             <h2>Daftar Soal PR</h2>
+             ${d.items.map((it, i) => `<p><strong>${i + 1}.</strong> ${escHtml(it.soal)}</p>`).join("")}
+             ${d.gformUrl.trim() ? `<div class="mt-3"><span class="btn-zen px-4 py-2 text-xs">${escHtml(d.gformLabel || "Upload Tugas")}</span></div>` : ""}`
+          : `<div class="inline-block text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-2" style="background:var(--accent-green-soft);color:var(--accent-green);">✓ Tampil saat label PR-Dibahas aktif</div>
+             ${d.items.map((it, i) => `<h2>Pembahasan Soal No. ${i + 1}</h2><p>${escHtml(it.bahas)}</p>`).join("")}
+             ${d.teacherNote.trim() ? `<details open><summary>Catatan Guru</summary><p class="mt-2">${escHtml(d.teacherNote.trim())}</p></details>` : ""}`;
+
+        return { html, previewHtml };
+      }
+
+      function buildMateriOutput() {
+        const d = state.materi;
+        const secHtml = d.sections.map(s =>
+          `<h2>${escHtml(s.heading)}</h2>\n<p>${escHtml(s.body)}</p>`
+        ).join("\n\n");
+
+        const exHtml = d.exampleQ.trim()
+          ? `\n\n<h2>Contoh Soal</h2>\n<p>${escHtml(d.exampleQ.trim())}</p>\n\n<details>\n  <summary>Coba hitung dulu, lalu ketuk untuk buka pembahasan</summary>\n  <p>${escHtml(d.exampleA.trim())}</p>\n</details>`
+          : "";
+
+        const html =
+`<p>${escHtml(d.intro)}</p>
+
+<blockquote>
+  <strong>${escHtml(d.formulaTitle || "Rumus Inti")}:</strong><br/>
+  ${escHtml(d.formulaBody)}
+</blockquote>
+
+${secHtml}${exHtml}`;
+
+        const extra = d.kelasBab.trim() ? `, ${d.kelasBab.trim()}` : "";
+        metaLabelsEl.textContent = `Materi, ${d.jenjang}${extra}`;
+        metaSlugEl.textContent = slugify(d.title);
+        metaExtraNoteEl.innerHTML =
+          `📁 Gunakan koma pada kolom <strong>Kelas &amp; Bab</strong> (contoh: <code>Kelas-8, Pythagoras</code>) agar materi masuk ke folder yang tepat.`;
+
+        previewSubControls.innerHTML = `<span class="text-[11px] font-bold" style="color:var(--zen-gold);">Modul ${escHtml(d.jenjang)}</span>`;
+        return { html, previewHtml: html };
+      }
+
+      function buildBlogOutput() {
+        const d = state.blog;
+        const secHtml = d.sections.map(s =>
+          `<h2>${escHtml(s.heading)}</h2>\n<p>${escHtml(s.body)}</p>`
+        ).join("\n\n");
+
+        const faqHtml = d.faqs.length
+          ? `\n\n<h2>Pertanyaan yang Sering Ditanyakan (FAQ)</h2>\n` +
+            d.faqs.map(f =>
+              `<details>\n  <summary>${escHtml(f.q)}</summary>\n  <p>${escHtml(f.a)}</p>\n</details>`
+            ).join("\n\n")
+          : "";
+
+        const html =
+`<p>${escHtml(d.intro)}</p>
+${d.quote.trim() ? `\n<blockquote>\n  <strong>Inti Utama:</strong> ${escHtml(d.quote.trim())}\n</blockquote>\n` : ""}
+${secHtml}${faqHtml}`;
+
+        const totalH2 = d.sections.length + (d.faqs.length ? 1 : 0);
+        const wordCount = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+
+        metaLabelsEl.textContent = `Blog, ${d.category || "Tips Belajar"}`;
+        metaSlugEl.textContent = slugify(d.title);
+        metaExtraNoteEl.innerHTML =
+          `🔎 <strong>Cek SEO:</strong> ${wordCount} kata · ${totalH2} subjudul H2 (${totalH2 >= 3 ? '<span style="color:var(--accent-green);font-weight:700;">Auto-TOC otomatis aktif ✓</span>' : 'tambah hingga 3 H2 agar Auto-TOC aktif'}). Jangan lupa pasang 1 gambar 16:9 di bagian paling atas!`;
+
+        previewSubControls.innerHTML = `<span class="text-[11px] font-bold" style="color:var(--accent-teal);">${totalH2 >= 3 ? "Auto-TOC Aktif ✓" : "Blog SEO"}</span>`;
+        const tocMock = totalH2 >= 3
+          ? `<details class="mb-3"><summary>📑 Daftar Isi Artikel (${totalH2} Bagian)</summary><ul class="mt-2">${d.sections.map(s => `<li>${escHtml(s.heading)}</li>`).join("")}${d.faqs.length ? "<li>Pertanyaan yang Sering Ditanyakan (FAQ)</li>" : ""}</ul></details>`
+          : "";
+
+        return { html, previewHtml: tocMock + html };
+      }
+
+      function refreshOutputs() {
+        saveState();
+        let res;
+        if (state.mode === "quiz") res = buildQuizOutput();
+        else if (state.mode === "pr") res = buildPrOutput();
+        else if (state.mode === "materi") res = buildMateriOutput();
+        else res = buildBlogOutput();
+
+        outputHtmlEl.value = res.html;
+        livePreviewEl.innerHTML = res.previewHtml;
+        renderMath(livePreviewEl);
+
+        // Bind PR preview sub-tab toggles if present
+        const btnPS = document.getElementById("prev-pr-soal");
+        const btnPB = document.getElementById("prev-pr-bahas");
+        if (btnPS) btnPS.addEventListener("click", () => { prPreviewTab = "soal"; refreshOutputs(); });
+        if (btnPB) btnPB.addEventListener("click", () => { prPreviewTab = "bahas"; refreshOutputs(); });
+      }
+
+      /* -----------------------------------------------------------------------
+         5. RENDER DYNAMIC FORM EDITORS (LEFT COLUMN)
+         ----------------------------------------------------------------------- */
+      function renderEditor() {
+        document.querySelectorAll(".mode-tab").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.mode === state.mode);
+        });
+
+        if (state.mode === "quiz") renderQuizEditor();
+        else if (state.mode === "pr") renderPrEditor();
+        else if (state.mode === "materi") renderMateriEditor();
+        else renderBlogEditor();
+
+        refreshOutputs();
+      }
+
+      /* --- 5A. QUIZ EDITOR --- */
+      function renderQuizEditor() {
+        const d = state.quiz;
+        editorRoot.innerHTML = `
+          <div class="sm-card p-4">
+            <h2 class="text-sm font-extrabold m-0 mb-3">⚙️ Informasi Kuis / Tryout</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div class="sm:col-span-2">
+                <label class="sm-label">Judul Kuis</label>
+                <input id="q-title" class="sm-field" type="text" value="${escHtml(d.title)}" placeholder="Contoh: PR #04 Aljabar Kelas 7" />
+              </div>
+              <div>
+                <label class="sm-label">Jenis Postingan</label>
+                <select id="q-ispr" class="sm-field">
+                  <option value="1" ${d.isPR ? "selected" : ""}>PR Kelas (Label PR)</option>
+                  <option value="0" ${!d.isPR ? "selected" : ""}>Tryout / Latihan TKA</option>
+                </select>
+              </div>
+              <div>
+                <label class="sm-label">Kelas (Jika PR)</label>
+                <input id="q-kelas" class="sm-field" type="text" value="${escHtml(d.kelas)}" placeholder="Kelas-7" />
+              </div>
+              <div>
+                <label class="sm-label">Durasi Mode Ujian (Menit)</label>
+                <input id="q-dur" class="sm-field" type="number" min="1" max="120" value="${escHtml(d.duration)}" />
+              </div>
+              <div>
+                <label class="sm-label">No. WA Guru (Format 628..., opsional)</label>
+                <input id="q-wa" class="sm-field" type="text" value="${escHtml(d.waGuru)}" placeholder="6281234567890" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Pengantar Singkat (Di atas kotak kuis)</label>
+                <textarea id="q-intro" rows="2" class="sm-field">${escHtml(d.intro)}</textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Catatan / Target KKM (Opsional)</label>
+                <input id="q-kkm" class="sm-field" type="text" value="${escHtml(d.kkmNote)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold m-0">📚 Daftar Soal (${d.questions.length} Soal)</h2>
+            <button id="btn-add-q" class="btn-zen px-3.5 py-2 text-xs" type="button">+ Tambah Soal</button>
+          </div>
+
+          <div id="quiz-q-list" class="flex flex-col gap-3">
+            ${d.questions.map((item, idx) => `
+              <div class="sm-card p-4" data-q-card="${idx}">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--zen-gold-soft);color:var(--zen-gold);">Soal #${idx + 1}</span>
+                  ${d.questions.length > 1 ? `<button data-del-q="${idx}" class="btn-outline px-2.5 py-1 text-[11px]" style="color:var(--accent-red);" type="button">Hapus</button>` : ""}
+                </div>
+                <div class="mb-2.5">
+                  <label class="sm-label">Pertanyaan (Tulis rumus pakai $...$ seperti biasa)</label>
+                  <textarea data-q-field="q" data-q-idx="${idx}" rows="2" class="sm-field">${escHtml(item.q)}</textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2.5">
+                  ${[0, 1, 2, 3].map(oi => `
+                    <div>
+                      <label class="sm-label">Opsi ${String.fromCharCode(65 + oi)}</label>
+                      <input data-q-opt="${oi}" data-q-idx="${idx}" class="sm-field" type="text" value="${escHtml(item.options[oi] || "")}" />
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="sm-label">Kunci Benar</label>
+                    <select data-q-field="correct" data-q-idx="${idx}" class="sm-field">
+                      ${[0, 1, 2, 3].map(oi => `<option value="${oi}" ${item.correct == oi ? "selected" : ""}>Opsi ${String.fromCharCode(65 + oi)}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="sm-label">Pembahasan Langkah demi Langkah</label>
+                    <input data-q-field="explain" data-q-idx="${idx}" class="sm-field" type="text" value="${escHtml(item.explain)}" />
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // Bind meta fields
+        const bind = (id, key, transform) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            d[key] = transform ? transform(e.target.value) : e.target.value;
+            refreshOutputs();
+          });
+        };
+        bind("q-title", "title");
+        bind("q-ispr", "isPR", v => v === "1");
+        bind("q-kelas", "kelas");
+        bind("q-dur", "duration");
+        bind("q-wa", "waGuru");
+        bind("q-intro", "intro");
+        bind("q-kkm", "kkmNote");
+
+        // Bind question fields
+        editorRoot.querySelectorAll("[data-q-field]").forEach(el => {
+          el.addEventListener("input", () => {
+            const idx = parseInt(el.dataset.qIdx, 10);
+            const f = el.dataset.qField;
+            d.questions[idx][f] = f === "correct" ? parseInt(el.value, 10) : el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-q-opt]").forEach(el => {
+          el.addEventListener("input", () => {
+            const idx = parseInt(el.dataset.qIdx, 10);
+            const oi = parseInt(el.dataset.qOpt, 10);
+            d.questions[idx].options[oi] = el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-del-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            d.questions.splice(parseInt(btn.dataset.delQ, 10), 1);
+            renderEditor();
+            showToast("Soal dihapus");
+          });
+        });
+        document.getElementById("btn-add-q").addEventListener("click", () => {
+          d.questions.push({ q: "", options: ["", "", "", ""], correct: 0, explain: "" });
+          renderEditor();
+          showToast("Soal baru ditambahkan");
+        });
+      }
+
+      /* --- 5B. PR 2-IN-1 EDITOR --- */
+      function renderPrEditor() {
+        const d = state.pr;
+        editorRoot.innerHTML = `
+          <div class="sm-card p-4">
+            <h2 class="text-sm font-extrabold m-0 mb-3">📝 Detail PR Multi-Kelas (2-in-1)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="sm-label">Judul Postingan PR</label>
+                <input id="pr-title" class="sm-field" type="text" value="${escHtml(d.title)}" />
+              </div>
+              <div>
+                <label class="sm-label">Target Kelas (Misal: Kelas-7 / Kelas-8)</label>
+                <input id="pr-kelas" class="sm-field" type="text" value="${escHtml(d.kelas)}" />
+              </div>
+              <div>
+                <label class="sm-label">Link Kumpul Tugas (Google Form, opsional)</label>
+                <input id="pr-gform" class="sm-field" type="url" value="${escHtml(d.gformUrl)}" placeholder="https://forms.gle/..." />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Instruksi Pembuka</label>
+                <textarea id="pr-intro" rows="2" class="sm-field">${escHtml(d.intro)}</textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Ketentuan Pengumpulan (Kotak Sorotan)</label>
+                <input id="pr-rule" class="sm-field" type="text" value="${escHtml(d.rule)}" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Catatan Guru di Bagian Pembahasan (Opsional)</label>
+                <input id="pr-note" class="sm-field" type="text" value="${escHtml(d.teacherNote)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold m-0">✏️ Pasangan Soal &amp; Pembahasan (${d.items.length} Nomor)</h2>
+            <button id="btn-add-pr-item" class="btn-zen px-3.5 py-2 text-xs" type="button">+ Tambah Nomor</button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            ${d.items.map((it, idx) => `
+              <div class="sm-card p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full" style="background:var(--accent-purple-soft);color:var(--accent-purple);">Nomor ${idx + 1}</span>
+                  ${d.items.length > 1 ? `<button data-del-pr="${idx}" class="btn-outline px-2.5 py-1 text-[11px]" style="color:var(--accent-red);" type="button">Hapus</button>` : ""}
+                </div>
+                <div class="mb-2.5">
+                  <label class="sm-label">Teks Soal (Masuk ke tab Soal)</label>
+                  <textarea data-pr-f="soal" data-pr-i="${idx}" rows="2" class="sm-field">${escHtml(it.soal)}</textarea>
+                </div>
+                <div>
+                  <label class="sm-label">Pembahasan Resmi Guru (Otomatis terkunci sampai label PR-Dibahas dipasang)</label>
+                  <textarea data-pr-f="bahas" data-pr-i="${idx}" rows="2" class="sm-field">${escHtml(it.bahas)}</textarea>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const bind = (id, key) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            d[key] = e.target.value;
+            refreshOutputs();
+          });
+        };
+        bind("pr-title", "title");
+        bind("pr-kelas", "kelas");
+        bind("pr-gform", "gformUrl");
+        bind("pr-intro", "intro");
+        bind("pr-rule", "rule");
+        bind("pr-note", "teacherNote");
+
+        editorRoot.querySelectorAll("[data-pr-f]").forEach(el => {
+          el.addEventListener("input", () => {
+            d.items[parseInt(el.dataset.prI, 10)][el.dataset.prF] = el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-del-pr]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            d.items.splice(parseInt(btn.dataset.delPr, 10), 1);
+            renderEditor();
+          });
+        });
+        document.getElementById("btn-add-pr-item").addEventListener("click", () => {
+          d.items.push({ soal: "", bahas: "" });
+          renderEditor();
+        });
+      }
+
+      /* --- 5C. MATERI FOLDER EDITOR --- */
+      function renderMateriEditor() {
+        const d = state.materi;
+        editorRoot.innerHTML = `
+          <div class="sm-card p-4">
+            <h2 class="text-sm font-extrabold m-0 mb-3">📁 Detail Modul Materi Folder</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="sm-label">Judul Modul Materi</label>
+                <input id="m-title" class="sm-field" type="text" value="${escHtml(d.title)}" />
+              </div>
+              <div>
+                <label class="sm-label">Jenjang Utama</label>
+                <select id="m-jenjang" class="sm-field">
+                  ${["SD", "SMP", "SMA", "TKA"].map(j => `<option value="${j}" ${d.jenjang === j ? "selected" : ""}>${j}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="sm-label">Label Kelas &amp; Bab (Pisah koma)</label>
+                <input id="m-kb" class="sm-field" type="text" value="${escHtml(d.kelasBab)}" placeholder="Kelas-8, Pythagoras" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Paragraf Pengantar Konsep</label>
+                <textarea id="m-intro" rows="2" class="sm-field">${escHtml(d.intro)}</textarea>
+              </div>
+              <div>
+                <label class="sm-label">Judul Kotak Rumus Inti</label>
+                <input id="m-ftitle" class="sm-field" type="text" value="${escHtml(d.formulaTitle)}" />
+              </div>
+              <div>
+                <label class="sm-label">Isi Rumus Inti (Support KaTeX)</label>
+                <input id="m-fbody" class="sm-field" type="text" value="${escHtml(d.formulaBody)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold m-0">📖 Sub-Bagian Penjelasan (${d.sections.length})</h2>
+            <button id="btn-add-msec" class="btn-zen px-3.5 py-2 text-xs" type="button">+ Tambah Bagian</button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            ${d.sections.map((s, idx) => `
+              <div class="sm-card p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold" style="color:var(--zen-gold);">Bagian #${idx + 1}</span>
+                  ${d.sections.length > 1 ? `<button data-del-msec="${idx}" class="btn-outline px-2.5 py-1 text-[11px]" style="color:var(--accent-red);" type="button">Hapus</button>` : ""}
+                </div>
+                <input data-ms-f="heading" data-ms-i="${idx}" class="sm-field mb-2" type="text" value="${escHtml(s.heading)}" placeholder="Subjudul H2" />
+                <textarea data-ms-f="body" data-ms-i="${idx}" rows="2" class="sm-field" placeholder="Penjelasan konsep...">${escHtml(s.body)}</textarea>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="sm-card p-4">
+            <h2 class="text-sm font-extrabold m-0 mb-2.5">💡 Contoh Soal + Pembahasan Lipat (&lt;details&gt;)</h2>
+            <label class="sm-label">Contoh Soal</label>
+            <textarea id="m-exq" rows="2" class="sm-field mb-2.5">${escHtml(d.exampleQ)}</textarea>
+            <label class="sm-label">Pembahasan (Otomatis terlipat agar siswa berpikir dulu)</label>
+            <textarea id="m-exa" rows="2" class="sm-field">${escHtml(d.exampleA)}</textarea>
+          </div>
+        `;
+
+        const bind = (id, key) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            d[key] = e.target.value;
+            refreshOutputs();
+          });
+        };
+        bind("m-title", "title");
+        bind("m-jenjang", "jenjang");
+        bind("m-kb", "kelasBab");
+        bind("m-intro", "intro");
+        bind("m-ftitle", "formulaTitle");
+        bind("m-fbody", "formulaBody");
+        bind("m-exq", "exampleQ");
+        bind("m-exa", "exampleA");
+
+        editorRoot.querySelectorAll("[data-ms-f]").forEach(el => {
+          el.addEventListener("input", () => {
+            d.sections[parseInt(el.dataset.msI, 10)][el.dataset.msF] = el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-del-msec]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            d.sections.splice(parseInt(btn.dataset.delMsec, 10), 1);
+            renderEditor();
+          });
+        });
+        document.getElementById("btn-add-msec").addEventListener("click", () => {
+          d.sections.push({ heading: "", body: "" });
+          renderEditor();
+        });
+      }
+
+      /* --- 5D. BLOG SEO EDITOR --- */
+      function renderBlogEditor() {
+        const d = state.blog;
+        editorRoot.innerHTML = `
+          <div class="sm-card p-4">
+            <h2 class="text-sm font-extrabold m-0 mb-3">📰 Artikel Blog SEO-Friendly</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="sm-label">Judul Artikel SEO (Ideal 50–65 karakter)</label>
+                <input id="b-title" class="sm-field" type="text" value="${escHtml(d.title)}" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Kategori Blog</label>
+                <select id="b-cat" class="sm-field">
+                  ${["Tips Belajar", "Info TKA", "Update Kelas", "Motivasi"].map(c => `<option value="${c}" ${d.category === c ? "selected" : ""}>${c}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Paragraf Pembuka</label>
+                <textarea id="b-intro" rows="2" class="sm-field">${escHtml(d.intro)}</textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="sm-label">Kutipan Sorotan (Blockquote, opsional)</label>
+                <input id="b-quote" class="sm-field" type="text" value="${escHtml(d.quote)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold m-0">📑 Subjudul H2 (Minimal 3 agar Auto-TOC aktif)</h2>
+            <button id="btn-add-bsec" class="btn-zen px-3.5 py-2 text-xs" type="button">+ Tambah H2</button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            ${d.sections.map((s, idx) => `
+              <div class="sm-card p-4">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold" style="color:var(--accent-teal);">Subjudul #${idx + 1}</span>
+                  ${d.sections.length > 1 ? `<button data-del-bsec="${idx}" class="btn-outline px-2.5 py-1 text-[11px]" style="color:var(--accent-red);" type="button">Hapus</button>` : ""}
+                </div>
+                <input data-bs-f="heading" data-bs-i="${idx}" class="sm-field mb-2" type="text" value="${escHtml(s.heading)}" />
+                <textarea data-bs-f="body" data-bs-i="${idx}" rows="2" class="sm-field">${escHtml(s.body)}</textarea>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold m-0">❓ Bagian FAQ Lipat (${d.faqs.length})</h2>
+            <button id="btn-add-faq" class="btn-outline px-3 py-1.5 text-xs" type="button">+ Tambah FAQ</button>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            ${d.faqs.map((f, idx) => `
+              <div class="sm-card p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold" style="color:var(--zen-gold);">FAQ #${idx + 1}</span>
+                  <button data-del-faq="${idx}" class="btn-outline px-2 py-0.5 text-[11px]" style="color:var(--accent-red);" type="button">Hapus</button>
+                </div>
+                <input data-faq-f="q" data-faq-i="${idx}" class="sm-field mb-2" type="text" value="${escHtml(f.q)}" placeholder="Pertanyaan..." />
+                <textarea data-faq-f="a" data-faq-i="${idx}" rows="2" class="sm-field" placeholder="Jawaban...">${escHtml(f.a)}</textarea>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const bind = (id, key) => {
+          document.getElementById(id).addEventListener("input", (e) => {
+            d[key] = e.target.value;
+            refreshOutputs();
+          });
+        };
+        bind("b-title", "title");
+        bind("b-cat", "category");
+        bind("b-intro", "intro");
+        bind("b-quote", "quote");
+
+        editorRoot.querySelectorAll("[data-bs-f]").forEach(el => {
+          el.addEventListener("input", () => {
+            d.sections[parseInt(el.dataset.bsI, 10)][el.dataset.bsF] = el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-del-bsec]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            d.sections.splice(parseInt(btn.dataset.delBsec, 10), 1);
+            renderEditor();
+          });
+        });
+        document.getElementById("btn-add-bsec").addEventListener("click", () => {
+          d.sections.push({ heading: "", body: "" });
+          renderEditor();
+        });
+        editorRoot.querySelectorAll("[data-faq-f]").forEach(el => {
+          el.addEventListener("input", () => {
+            d.faqs[parseInt(el.dataset.faqI, 10)][el.dataset.faqF] = el.value;
+            refreshOutputs();
+          });
+        });
+        editorRoot.querySelectorAll("[data-del-faq]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            d.faqs.splice(parseInt(btn.dataset.delFaq, 10), 1);
+            renderEditor();
+          });
+        });
+        document.getElementById("btn-add-faq").addEventListener("click", () => {
+          d.faqs.push({ q: "", a: "" });
+          renderEditor();
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         6. GLOBAL BUTTONS (MODE TABS, KATEX INSERT, COPY, SAMPLE RESET)
+         ----------------------------------------------------------------------- */
+      document.querySelectorAll(".mode-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mode = btn.dataset.mode;
+          renderEditor();
+        });
+      });
+
+      // KaTeX Quick-Insert toolbar: sisip langsung di kursor atau salin jika belum klik kolom
+      document.querySelectorAll(".math-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const snip = chip.dataset.snippet;
+          if (lastFocusedField && document.body.contains(lastFocusedField)) {
+            const start = lastFocusedField.selectionStart || 0;
+            const end = lastFocusedField.selectionEnd || 0;
+            const val = lastFocusedField.value;
+            lastFocusedField.value = val.slice(0, start) + snip + val.slice(end);
+            lastFocusedField.focus();
+            lastFocusedField.setSelectionRange(start + snip.length, start + snip.length);
+            lastFocusedField.dispatchEvent(new Event("input", { bubbles: true }));
+            showToast("Rumus disisipkan ✓");
+          } else {
+            copyText(snip, "Rumus disalin ke clipboard ✓");
+          }
+        });
+      });
+
+      document.getElementById("btn-copy-html").addEventListener("click", () => {
+        copyText(outputHtmlEl.value, "Kode HTML siap ditempel di Blogger ✓");
+      });
+
+      document.querySelectorAll("[data-copy-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          if (el) copyText(el.textContent.trim(), "Berhasil disalin ✓");
+        });
+      });
+
+      document.getElementById("btn-load-sample").addEventListener("click", () => {
+        const curMode = state.mode;
+        const curTheme = state.theme;
+        state = getSampleData();
+        state.mode = curMode;
+        state.theme = curTheme;
+        renderEditor();
+        showToast("Contoh bawaan dimuat ulang ✓");
+      });
+
+      // Boot
+      applyTheme(state.theme || "dark");
+      renderEditor();
+      window.addEventListener("load", () => renderMath(livePreviewEl));
+    })();
+  </script>
+</body>
+</html>
