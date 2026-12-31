@@ -21,7 +21,7 @@
     <meta expr:content='data:view.description.escaped' name='description'/>
   </b:if>
 
-  <!-- Kontrol Indeks Anti-Duplikat (Fokus Google ke Homepage, Postingan & Halaman) -->
+  <!-- Kontrol Indeks Anti-Duplikat -->
   <b:if cond='data:view.isSearch or data:view.isArchive or data:view.isError'>
     <meta content='noindex, follow' name='robots'/>
   <b:else/>
@@ -65,7 +65,7 @@
   <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap' rel='stylesheet'/>
 
   <!-- [GANTI 1/3] Tautan CSS Utama dari GitHub + jsDelivr -->
-  <link href='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/css/style.css' rel='stylesheet'/>
+  <link href='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/css/style.css' rel='stylesheet'/>
 
   <!-- Critical CSS Minimal (Wajib ada tag b:skin di Blogger) -->
   <b:skin><![CDATA[
@@ -169,14 +169,14 @@
                 <b:if cond='data:view.isHomepage'>
                   <h1 class='brand-title'>
                     <a expr:href='data:blog.homepageUrl'>
-                      <span class='brand-dot'/>
+                      <span class='brand-dot'></span>
                       <span><data:title/></span>
                     </a>
                   </h1>
                 <b:else/>
                   <div class='brand-title'>
                     <a expr:href='data:blog.homepageUrl'>
-                      <span class='brand-dot'/>
+                      <span class='brand-dot'></span>
                       <span><data:title/></span>
                     </a>
                   </div>
@@ -188,23 +188,19 @@
       </div>
 
       <div class='header-actions'>
-        <!-- Tombol Pencarian -->
         <button aria-expanded='false' aria-label='Cari materi atau soal' class='icon-btn' id='btn-search' type='button'>
           <svg viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg>
         </button>
 
-        <!-- Tombol Light/Dark Mode -->
         <button aria-label='Ganti Mode Gelap atau Terang' class='icon-btn' id='btn-theme' type='button'>
           <svg viewBox='0 0 24 24'><path d='M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'/></svg>
         </button>
 
-        <!-- Tombol Simpanan Siswa -->
         <button aria-label='Buka daftar bookmark dan progres' class='icon-btn' data-open-drawer='saved' type='button'>
           <svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
-          <span class='count-dot' id='saved-count-dot'/>
+          <span class='count-dot' id='saved-count-dot'></span>
         </button>
 
-        <!-- Tombol Menu Laci -->
         <button aria-label='Buka menu halaman' class='icon-btn' data-open-drawer='menu' type='button'>
           <svg viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg>
         </button>
@@ -213,7 +209,7 @@
 
     <!-- Panel Pencarian Cepat -->
     <div class='search-panel' id='search-panel'>
-      <form expr:action='data:blog.searchUrl' class='search-form' method='get' role='search'>
+      <form class='search-form' expr:action='data:blog.searchUrl' method='get' role='search'>
         <input aria-label='Kata kunci pencarian' name='q' placeholder='Cari materi, rumus, atau latihan TKA...' required='required' type='search'/>
         <button class='search-submit' type='submit'>Cari</button>
       </form>
@@ -226,11 +222,11 @@
       <b:if cond='data:view.isMultipleItems'>
         <div class='home-slots'>
 
-          <!-- SLOT 1: PAPAN PR / TUGAS AKTIF (Bisa di-hide saat libur dari Tata Letak) -->
+          <!-- SLOT 1: PAPAN PR / TUGAS AKTIF -->
           <b:section class='pr-section' cond='data:view.isHomepage' id='papan-pr' name='Slot 1: Papan PR / Tugas Aktif' showaddelement='yes'>
             <b:widget id='HTML1' locked='false' title='PR AKTIF MINGGU INI' type='HTML' version='2' visible='true'>
               <b:widget-settings>
-                <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Tugas Kelas:&lt;/strong&gt; Silakan edit kotak ini dari menu &lt;strong&gt;Tata Letak &amp;rarr; Slot 1: Papan PR&lt;/strong&gt; untuk menyematkan PR terbaru dan tenggat waktunya.&lt;/p&gt;</b:widget-setting>
+                <b:widget-setting name='content'>&lt;p&gt;&lt;strong&gt;Tugas Kelas:&lt;/strong&gt; Silakan edit kotak ini dari menu &lt;strong&gt;Tata Letak &#8594; Slot 1: Papan PR&lt;/strong&gt; untuk menyematkan PR terbaru dan tenggat waktunya.&lt;/p&gt;</b:widget-setting>
               </b:widget-settings>
               <b:includable id='main'>
                 <b:if cond='data:title != ""'>
@@ -261,7 +257,7 @@
             </b:widget>
           </b:section>
 
-          <!-- SLOT 3: PIN MATERI / SOROTAN UTAMA (Widget FeaturedPost Blogger) -->
+          <!-- SLOT 3: PIN MATERI / SOROTAN UTAMA -->
           <b:section class='pinned-section' cond='data:view.isHomepage' id='pin-materi' maxwidgets='1' name='Slot 3: Pin Materi / Sorotan Utama' showaddelement='yes'>
             <b:widget id='FeaturedPost1' locked='false' title='DISOROT / PINNED' type='FeaturedPost' version='2' visible='true'>
               <b:includable id='main'>
@@ -286,7 +282,7 @@
                           <b:eval expr='snippet(data:post.snippets.short, { length: 135 })'/>
                         </p>
                       </b:if>
-                      <a class='pinned-cta' expr:href='data:post.url'>Pelajari Sekarang &rarr;</a>
+                      <a class='pinned-cta' expr:href='data:post.url'>Pelajari Sekarang &#8594;</a>
                     </div>
                   </div>
                 </b:loop>
@@ -312,10 +308,9 @@
               </div>
             </b:if>
 
-            <!-- TAMPILAN DAFTAR ARTIKEL (BERANDA, LABEL, PENCARIAN, ARSIP) -->
+            <!-- TAMPILAN DAFTAR ARTIKEL -->
             <b:if cond='data:view.isMultipleItems'>
 
-              <!-- Banner Status Filter / Pencarian -->
               <b:if cond='data:view.isLabelSearch'>
                 <div class='status-banner'>
                   <span>Kategori: <strong><data:view.search.label/></strong></span>
@@ -337,7 +332,6 @@
                 </div>
               </b:if>
 
-              <!-- Jika Kosong -->
               <b:if cond='data:posts.empty'>
                 <div class='entry-card' style='text-align:center;padding:34px 18px;'>
                   <p style='margin:0;color:var(--text-muted);'>Belum ada materi atau postingan yang cocok dengan pencarian ini.</p>
@@ -380,23 +374,23 @@
 
                       <div class='post-card-foot'>
                         <span><data:post.date/></span>
-                        <a expr:href='data:post.url' style='font-weight:700;'>Buka &rarr;</a>
+                        <a expr:href='data:post.url' style='font-weight:700;'>Buka &#8594;</a>
                       </div>
 
                     </article>
                   </b:loop>
                 </div>
 
-                <!-- Navigasi Halaman Berikutnya / Sebelumnya -->
+                <!-- Navigasi Halaman -->
                 <b:if cond='data:newerPageUrl or data:olderPageUrl'>
                   <nav aria-label='Navigasi halaman' class='blog-pager'>
                     <b:if cond='data:newerPageUrl'>
-                      <a class='pager-link' expr:href='data:newerPageUrl'>&larr; Lebih Baru</a>
+                      <a class='pager-link' expr:href='data:newerPageUrl'>&#8592; Lebih Baru</a>
                     <b:else/>
-                      <span/>
+                      <span></span>
                     </b:if>
                     <b:if cond='data:olderPageUrl'>
-                      <a class='pager-link' expr:href='data:olderPageUrl'>Lebih Lama &rarr;</a>
+                      <a class='pager-link' expr:href='data:olderPageUrl'>Lebih Lama &#8594;</a>
                     </b:if>
                   </nav>
                 </b:if>
@@ -404,13 +398,12 @@
 
             </b:if>
 
-            <!-- TAMPILAN SINGLE POST & HALAMAN STATIS (PAGE) -->
+            <!-- TAMPILAN SINGLE POST & HALAMAN STATIS -->
             <b:if cond='data:view.isSingleItem'>
               <b:loop values='data:posts' var='post'>
 
                 <article class='entry-card'>
 
-                  <!-- Breadcrumb & Badge Khusus Postingan -->
                   <b:if cond='data:view.isPost'>
                     <nav aria-label='Breadcrumb' class='breadcrumbs'>
                       <a expr:href='data:blog.homepageUrl'>Beranda</a>
@@ -431,21 +424,18 @@
                     </b:if>
                   </b:if>
 
-                  <!-- Judul H1 Semantis -->
                   <h1 class='entry-title'><data:post.title/></h1>
 
-                  <!-- Meta Penulis & Tanggal (Hanya di Postingan, Halaman Statis Bersih ala Layar App) -->
                   <b:if cond='data:view.isPost'>
                     <div class='entry-meta'>
                       <b:if cond='data:post.author'>
                         <span>Oleh <strong><data:post.author.name/></strong></span>
-                        <span>&middot;</span>
+                        <span>&#183;</span>
                       </b:if>
                       <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
                     </div>
                   </b:if>
 
-                  <!-- Toolbar Belajar Siswa (Bookmark & Tandai Sudah Paham) -->
                   <div class='entry-toolbar'>
                     <button class='pill-btn' expr:data-title='data:post.title' expr:data-url='data:post.url' id='btn-bookmark' type='button'>
                       <svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg>
@@ -460,14 +450,13 @@
                     </b:if>
                   </div>
 
-                  <!-- Isi Postingan / Halaman -->
                   <div class='post-body'>
                     <data:post.body/>
                   </div>
 
                 </article>
 
-                <!-- JSON-LD Article & BreadcrumbList (SEO Google) -->
+                <!-- JSON-LD Article & BreadcrumbList -->
                 <b:if cond='data:view.isPost'>
                   <script type='application/ld+json'>
                   {
@@ -522,11 +511,11 @@
                   </script>
                 </b:if>
 
-                <!-- PEMUATAN KONDISIONAL KATEX (Hanya di Halaman Statis & Post Berlabel Matematika/TKA/PR) -->
+                <!-- PEMUATAN KONDISIONAL KATEX -->
                 <b:if cond='data:view.isPage or (data:post.labels and (data:post.labels any (l =&gt; l.name in ["Materi","materi","TKA","tka","Quiz","quiz","Kuis","kuis","Rumus","rumus","Latihan","latihan","PR","pr"] or l.name contains "Materi" or l.name contains "TKA" or l.name contains "Rumus" or l.name contains "Soal" or l.name contains "Quiz" or l.name contains "Kuis")))'>
                   <link crossorigin='anonymous' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css' rel='stylesheet'/>
-                  <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'/>
-                  <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'/>
+                  <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script>
+                  <script crossorigin='anonymous' defer='defer' src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'></script>
                   <script>//<![CDATA[
                   window.addEventListener('load', function () {
                     if (typeof window.renderMathInElement === 'function') {
@@ -544,27 +533,27 @@
                   //]]></script>
                 </b:if>
 
-                <!-- PEMUATAN KONDISIONAL MESIN KUIS TKA (Hanya di Halaman Statis & Post TKA/Quiz/Latihan/PR) -->
+                <!-- PEMUATAN KONDISIONAL MESIN KUIS TKA -->
                 <b:if cond='data:view.isPage or (data:post.labels and (data:post.labels any (l =&gt; l.name in ["TKA","tka","Quiz","quiz","Kuis","kuis","Latihan","latihan","PR","pr"] or l.name contains "TKA" or l.name contains "Quiz" or l.name contains "Kuis" or l.name contains "Latihan")))'>
                   <!-- [GANTI 2/3] Tautan quiz.js dari GitHub + jsDelivr -->
-                  <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/quiz.js'/>
+                  <script defer='defer' src='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/js/quiz.js'></script>
                 </b:if>
 
                 <!-- Navigasi Post Sebelumnya / Berikutnya -->
                 <b:if cond='data:view.isPost and (data:newerPageUrl or data:olderPageUrl)'>
                   <nav aria-label='Artikel terkait' class='blog-pager'>
                     <b:if cond='data:newerPageUrl'>
-                      <a class='pager-link' expr:href='data:newerPageUrl'>&larr; Materi Lebih Baru</a>
+                      <a class='pager-link' expr:href='data:newerPageUrl'>&#8592; Materi Lebih Baru</a>
                     <b:else/>
-                      <span/>
+                      <span></span>
                     </b:if>
                     <b:if cond='data:olderPageUrl'>
-                      <a class='pager-link' expr:href='data:olderPageUrl'>Materi Sebelumnya &rarr;</a>
+                      <a class='pager-link' expr:href='data:olderPageUrl'>Materi Sebelumnya &#8594;</a>
                     </b:if>
                   </nav>
                 </b:if>
 
-                <!-- Kotak Diskusi & Komentar Blogger (Mengikuti Setting Komentar per Post/Page) -->
+                <!-- Kotak Diskusi & Komentar -->
                 <b:if cond='data:post.allowComments'>
                   <section class='comments-wrap' id='comments'>
                     <h3>Diskusi &amp; Tanya Jawab (<data:post.numberOfComments/>)</h3>
@@ -586,7 +575,7 @@
                     </b:if>
 
                     <b:if cond='data:post.allowNewComments'>
-                      <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='250' id='comment-editor' name='comment-editor' style='width:100%;border:0;' title='Formulir Komentar'/>
+                      <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:src='data:post.commentFormIframeSrc' frameborder='0' height='250' id='comment-editor' name='comment-editor' style='width:100%;border:0;' title='Formulir Komentar'></iframe>
                     </b:if>
                   </section>
                 </b:if>
@@ -598,7 +587,7 @@
         </b:widget>
       </b:section>
 
-      <!-- SLOT WIDGET TAMBAHAN (Bisa diisi Artikel Populer / Info dari Tata Letak) -->
+      <!-- SLOT WIDGET TAMBAHAN -->
       <b:section class='extra-widgets' id='extra-widgets' name='Slot Tambahan (Artikel Populer / Info)' showaddelement='yes'>
         <b:widget id='PopularPosts1' locked='false' title='Paling Sering Dipelajari' type='PopularPosts' version='2' visible='true'>
           <b:widget-settings>
@@ -634,7 +623,7 @@
             <b:widget-setting name='content'>Ruang belajar matematika &amp; persiapan TKA.</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
-            <div>&copy; <span id='footer-year'/> <strong><data:blog.title/></strong> &middot; <data:content/></div>
+            <div>&#169; <span id='footer-year'></span> <strong><data:blog.title/></strong> &#183; <data:content/></div>
           </b:includable>
         </b:widget>
       </b:section>
@@ -673,8 +662,8 @@
 
   </div><!-- /.app-shell -->
 
-  <!-- ==================== SLIDE-OVER DRAWER (HALAMAN & BOOKMARK SISWA) ==================== -->
-  <div class='drawer-backdrop' id='drawer-backdrop'/>
+  <!-- ==================== SLIDE-OVER DRAWER ==================== -->
+  <div class='drawer-backdrop' id='drawer-backdrop'></div>
   <aside aria-label='Menu dan Catatan Siswa' class='app-drawer' id='app-drawer'>
     <div class='drawer-head'>
       <h2 class='drawer-title'>Menu &amp; Catatan</h2>
@@ -707,7 +696,7 @@
 
       <div class='drawer-pane' data-pane='saved'>
         <div class='saved-summary' id='saved-progress-summary'>Progres belajar: 0 materi ditandai Sudah Paham</div>
-        <div class='saved-list' id='saved-bookmark-list'/>
+        <div class='saved-list' id='saved-bookmark-list'></div>
       </div>
     </div>
   </aside>
@@ -721,6 +710,6 @@
   //]]></script>
 
   <!-- [GANTI 3/3] Tautan app.js Utama dari GitHub + jsDelivr -->
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/hmdan-tsn/saku-math@v1.0.1/js/app.js'/>
+  <script defer='defer' src='https://cdn.jsdelivr.net/gh/USERNAME_GITHUB/NAMA_REPO@v1.0.0/js/app.js'></script>
 </body>
 </html>
