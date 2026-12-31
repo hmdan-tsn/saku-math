@@ -1,4 +1,3 @@
-```javascript
 /* ============================================================================
    SAKU MATH — INTERACTIVE QUIZ & TRYOUT ENGINE (LAZY-LOADED)
    Upload file ini ke repo GitHub (misal: sakumath-theme/quiz.js)
