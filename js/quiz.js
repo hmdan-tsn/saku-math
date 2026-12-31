@@ -1,386 +1,426 @@
-/* ==========================================================================
-   Saku Math v2.0 - Mesin Kuis TKA Interaktif (KaTeX + Progress Sync)
-   Mode: "exam" (Simulasi TKA + Timer) | "instant" (Latihan Cek Langsung)
-   ========================================================================== */
+```javascript
+/* ============================================================================
+   SAKU MATH — INTERACTIVE QUIZ & TRYOUT ENGINE (LAZY-LOADED)
+   Upload file ini ke repo GitHub (misal: sakumath-theme/quiz.js)
+   Dimuat otomatis oleh app.js HANYA pada postingan yang mengandung:
+   <script type="application/json" class="sm-quiz-data">{ ... }</script>
+
+   Fitur:
+   - Mode Ujian (Timer) & Mode Latihan (Pembahasan Instan)
+   - KaTeX Formula Support
+   - Konfeti saat skor >= 60
+   - Kartu Bukti Skor (Nama, Kelas, Jam, Kode Cek Unik) + Kirim ke WA Guru
+   ============================================================================ */
 
 (function () {
   "use strict";
 
-  var LETTERS = ["A", "B", "C", "D", "E", "F"];
-  var QUIZ_STATS_KEY = "saku_quiz_stats_v1";
+  var STUDENT_KEY = "sakumath_student_profile_v1";
 
-  function qsa(sel, ctx) {
-    return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
-  }
-
-  function normPath(url) {
+  function loadStudent() {
     try {
-      return new URL(url, window.location.origin).pathname.replace(/\/+$/, "") || "/";
-    } catch (e) {
-      return (url || "").split("?")[0];
-    }
-  }
-
-  function readStats() {
-    try {
-      var raw = localStorage.getItem(QUIZ_STATS_KEY);
-      return raw ? JSON.parse(raw) : {};
+      return JSON.parse(localStorage.getItem(STUDENT_KEY) || "{}") || {};
     } catch (e) {
       return {};
     }
   }
-
-  function saveQuizStat(quizId, title, score, correct, total) {
-    var stats = readStats();
-    var prev = stats[quizId];
-    stats[quizId] = {
-      title: title,
-      bestScore: prev ? Math.max(prev.bestScore, score) : score,
-      lastScore: score,
-      correct: correct,
-      total: total,
-      attempts: prev ? prev.attempts + 1 : 1,
-      updatedAt: Date.now()
-    };
+  function saveStudent(obj) {
     try {
-      localStorage.setItem(QUIZ_STATS_KEY, JSON.stringify(stats));
+      localStorage.setItem(STUDENT_KEY, JSON.stringify(obj));
     } catch (e) {}
-    window.dispatchEvent(new CustomEvent("saku:quiz-done"));
   }
 
-  function formatTime(sec) {
-    var s = Math.max(0, Math.floor(sec));
-    var m = Math.floor(s / 60);
-    var r = s % 60;
-    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  function shuffleArray(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
+  function formatTimer(sec) {
+    var m = String(Math.floor(sec / 60)).padStart(2, "0");
+    var s = String(sec % 60).padStart(2, "0");
+    return m + ":" + s;
+  }
+
+  function fireConfetti() {
+    var canvas = document.getElementById("confetti-canvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    var colors = ["#facc15", "#8b5cf6", "#14b8a6", "#f97316", "#38bdf8", "#f472b6"];
+    var pieces = [];
+    for (var i = 0; i < 100; i++) {
+      pieces.push({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 80,
+        y: canvas.height * 0.42,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -14 - 4,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        alpha: 1
+      });
     }
-    return copy;
+    var frames = 0;
+    function tick() {
+      frames++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var alive = false;
+      pieces.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.36;
+        p.rot += p.vrot;
+        p.alpha -= 0.0085;
+        if (p.alpha > 0 && p.y < canvas.height + 20) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+      });
+      if (alive && frames < 180) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(tick);
   }
 
-  function notify(msg) {
-    if (typeof window.AppToast === "function") window.AppToast(msg);
+  function makeVerifyCode(name, score) {
+    var seed = (name || "SM") + "|" + score + "|" + new Date().toISOString().slice(0, 16);
+    var hash = 0;
+    for (var i = 0; i < seed.length; i++) {
+      hash = (hash * 31 + seed.charCodeAt(i)) % 999983;
+    }
+    return "SM-" + String(Math.abs(hash)).padStart(6, "0");
   }
 
-  function renderMath(el) {
-    if (!el || typeof window.renderMathInElement !== "function") return;
+  function mountQuiz(scriptTag) {
+    var data;
     try {
-      window.renderMathInElement(el, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "\\[", right: "\\]", display: true },
-          { left: "$", right: "$", display: false },
-          { left: "\\(", right: "\\)", display: false }
-        ],
-        throwOnError: false
-      });
-    } catch (e) {}
-  }
+      data = JSON.parse(scriptTag.textContent.trim());
+    } catch (e) {
+      return;
+    }
+    if (!data || !Array.isArray(data.questions) || !data.questions.length) return;
 
-  function parseQuestions(root) {
-    var items = qsa(".q-item", root);
-    var list = [];
-    items.forEach(function (item) {
-      var textEl = item.querySelector(".q-text");
-      var optEls = qsa(".q-opt", item);
-      var expEl = item.querySelector(".q-exp");
-      if (!textEl || !optEls.length) return;
+    var host = document.createElement("div");
+    host.className = "sm-quiz-box";
+    scriptTag.parentNode.insertBefore(host, scriptTag.nextSibling);
 
-      var options = optEls.map(function (o) {
-        var flag = (o.getAttribute("data-correct") || "").toLowerCase();
-        var isCorrect = flag === "true" || flag === "1" || flag === "ya" || o.hasAttribute("data-benar");
-        return { html: o.innerHTML.trim(), correct: isCorrect };
-      });
-
-      list.push({
-        questionHtml: textEl.innerHTML.trim(),
-        options: options,
-        explainHtml: expEl ? expEl.innerHTML.trim() : ""
-      });
-    });
-    return list;
-  }
-
-  function mountQuiz(root, idxOnPage) {
-    var rawQuestions = parseQuestions(root);
-    if (!rawQuestions.length) return;
-
-    var quizId = normPath(window.location.href) + "::" + idxOnPage;
-    var config = {
-      title: root.getAttribute("data-title") || "Latihan Soal & Kuis TKA",
-      minutes: parseInt(root.getAttribute("data-time") || "0", 10) || 0,
-      mode: (root.getAttribute("data-mode") || "exam").toLowerCase(),
-      shuffle: (root.getAttribute("data-shuffle") || "false").toLowerCase() === "true"
-    };
-
+    var student = loadStudent();
     var state = {
       phase: "start",
-      questions: [],
+      mode: "exam",
       index: 0,
-      answers: [],
-      secondsLeft: config.minutes * 60,
-      startedAt: 0,
-      elapsedSec: 0,
-      timerId: null,
-      confirmEmpty: false
+      answers: data.questions.map(function () { return null; }),
+      seconds: (data.durationMinutes || 10) * 60,
+      timer: null,
+      name: student.name || "",
+      kelas: student.kelas || "",
+      finishedAt: "",
+      verifyCode: ""
     };
 
     function stopTimer() {
-      if (state.timerId) {
-        clearInterval(state.timerId);
-        state.timerId = null;
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
       }
     }
 
-    function startTimer() {
+    function finish() {
       stopTimer();
-      state.startedAt = Date.now();
-      if (config.minutes <= 0) return;
-
-      state.secondsLeft = config.minutes * 60;
-      state.timerId = setInterval(function () {
-        state.secondsLeft -= 1;
-        var timerEl = root.querySelector(".quiz-timer");
-        if (timerEl) {
-          timerEl.textContent = formatTime(state.secondsLeft);
-          timerEl.classList.toggle("is-urgent", state.secondsLeft <= 60);
-        }
-        if (state.secondsLeft <= 0) {
-          stopTimer();
-          notify("Waktu habis! Jawaban otomatis dinilai.");
-          finishQuiz();
-        }
-      }, 1000);
-    }
-
-    function startQuiz() {
-      state.questions = config.shuffle ? shuffleArray(rawQuestions) : rawQuestions.slice();
-      state.answers = state.questions.map(function () { return null; });
-      state.index = 0;
-      state.confirmEmpty = false;
-      state.phase = "playing";
-      startTimer();
-      render();
-    }
-
-    function finishQuiz() {
-      stopTimer();
-      state.elapsedSec = state.startedAt
-        ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000))
-        : 0;
       state.phase = "result";
-      render();
-      root.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function countAnswered() {
-      return state.answers.filter(function (a) { return a !== null; }).length;
-    }
-
-    function renderStart() {
-      var prev = readStats()[quizId];
-      var modeLabel = config.mode === "instant" ? "Mode Latihan Langsung" : "Simulasi TKA";
-      var timeLabel = config.minutes > 0 ? config.minutes + " Menit" : "Tanpa Batas Waktu";
-      var bestBadge = prev
-        ? '<div style="margin-bottom:14px;"><span class="badge badge-done">Skor Terbaikmu: ' + prev.bestScore + " (" + prev.attempts + "x coba)</span></div>"
-        : "";
-
-      root.innerHTML =
-        '<div class="quiz-result-box">' +
-          '<div style="margin-bottom:10px;"><span class="badge cat-tka">' + modeLabel + "</span></div>" +
-          '<h3 style="margin:0 0 8px;font-size:1.2rem;line-height:1.35;">' + config.title + "</h3>" +
-          '<p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">' +
-            rawQuestions.length + " Soal Pilihan Ganda &middot; " + timeLabel +
-          "</p>" +
-          bestBadge +
-          '<button type="button" class="btn-primary" data-quiz-start>' + (prev ? "Coba Lagi" : "Mulai Kerjakan") + "</button>" +
-        "</div>";
-
-      var btnStart = root.querySelector("[data-quiz-start]");
-      if (btnStart) btnStart.addEventListener("click", startQuiz);
-      renderMath(root);
-    }
-
-    function renderQuestion() {
-      var q = state.questions[state.index];
-      var total = state.questions.length;
-      var chosen = state.answers[state.index];
-      var isInstantLocked = config.mode === "instant" && chosen !== null;
-      var progressPct = Math.round(((state.index + 1) / total) * 100);
-
-      var timerHtml = config.minutes > 0
-        ? '<span class="quiz-timer' + (state.secondsLeft <= 60 ? " is-urgent" : "") + '">' + formatTime(state.secondsLeft) + "</span>"
-        : '<span class="badge cat-materi">Latihan Santai</span>';
-
-      var optsHtml = q.options.map(function (opt, idx) {
-        var cls = "quiz-opt";
-        if (isInstantLocked) {
-          if (opt.correct) cls += " is-correct";
-          else if (chosen === idx && !opt.correct) cls += " is-wrong";
-        } else if (chosen === idx) {
-          cls += " is-selected";
-        }
-        return (
-          '<button type="button" class="' + cls + '" data-opt-idx="' + idx + '"' + (isInstantLocked ? " disabled" : "") + ">" +
-            '<span class="quiz-opt-key">' + (LETTERS[idx] || idx + 1) + "</span>" +
-            '<span class="quiz-opt-text">' + opt.html + "</span>" +
-          "</button>"
-        );
-      }).join("");
-
-      var instantExplainHtml = isInstantLocked && q.explainHtml
-        ? '<div class="quiz-explain" style="margin-bottom:16px;"><strong>Pembahasan:</strong><br/>' + q.explainHtml + "</div>"
-        : "";
-
-      var isFirst = state.index === 0;
-      var isLast = state.index === total - 1;
-
-      root.innerHTML =
-        '<div class="quiz-top">' +
-          '<span class="quiz-step-label">Soal ' + (state.index + 1) + " / " + total + " &middot; Terjawab " + countAnswered() + "</span>" +
-          timerHtml +
-        "</div>" +
-        '<div class="quiz-progress-track"><div class="quiz-progress-bar" style="width:' + progressPct + '%;"></div></div>' +
-        '<div class="quiz-question">' + q.questionHtml + "</div>" +
-        '<div class="quiz-options">' + optsHtml + "</div>" +
-        instantExplainHtml +
-        '<div class="quiz-nav">' +
-          '<button type="button" class="btn-soft" data-quiz-prev' + (isFirst ? ' disabled style="opacity:0.45;cursor:not-allowed;"' : "") + ">Sebelumnya</button>" +
-          (isLast
-            ? '<button type="button" class="btn-primary" data-quiz-finish>Selesai &amp; Nilai</button>'
-            : '<button type="button" class="btn-primary" data-quiz-next>Lanjut</button>') +
-        "</div>";
-
-      qsa(".quiz-opt", root).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          state.answers[state.index] = parseInt(btn.getAttribute("data-opt-idx"), 10);
-          state.confirmEmpty = false;
-          renderQuestion();
-        });
-      });
-
-      var btnPrev = root.querySelector("[data-quiz-prev]");
-      if (btnPrev && !isFirst) {
-        btnPrev.addEventListener("click", function () {
-          state.index -= 1;
-          state.confirmEmpty = false;
-          renderQuestion();
-        });
-      }
-
-      var btnNext = root.querySelector("[data-quiz-next]");
-      if (btnNext) {
-        btnNext.addEventListener("click", function () {
-          state.index += 1;
-          state.confirmEmpty = false;
-          renderQuestion();
-        });
-      }
-
-      var btnFinish = root.querySelector("[data-quiz-finish]");
-      if (btnFinish) {
-        btnFinish.addEventListener("click", function () {
-          var emptyCount = total - countAnswered();
-          if (emptyCount > 0 && !state.confirmEmpty) {
-            state.confirmEmpty = true;
-            btnFinish.textContent = "Yakin Selesai? (" + emptyCount + " kosong)";
-            notify("Masih ada " + emptyCount + " soal kosong. Klik sekali lagi untuk menilai.");
-            return;
-          }
-          finishQuiz();
-        });
-      }
-
-      renderMath(root);
-    }
-
-    function renderResult() {
-      var total = state.questions.length;
       var correctCount = 0;
-
-      var reviewHtml = state.questions.map(function (q, idx) {
-        var picked = state.answers[idx];
-        var correctIdx = -1;
-        for (var k = 0; k < q.options.length; k++) {
-          if (q.options[k].correct) { correctIdx = k; break; }
-        }
-        var isRight = picked !== null && picked === correctIdx;
-        if (isRight) correctCount += 1;
-
-        var statusBadge = isRight
-          ? '<span class="badge badge-done">Benar</span>'
-          : picked === null
-          ? '<span class="badge cat-pr">Kosong</span>'
-          : '<span class="badge" style="background:var(--err-bg);color:var(--err-fg);">Belum Tepat</span>';
-
-        var pickedText = picked !== null && q.options[picked]
-          ? "<strong>" + (LETTERS[picked] || picked + 1) + ".</strong> " + q.options[picked].html
-          : "<em>Tidak dijawab</em>";
-
-        var keyText = correctIdx !== -1
-          ? "<strong>" + (LETTERS[correctIdx] || correctIdx + 1) + ".</strong> " + q.options[correctIdx].html
-          : "<em>Kunci belum diatur</em>";
-
-        return (
-          '<div class="quiz-review-item">' +
-            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-              "<strong>Soal " + (idx + 1) + "</strong>" + statusBadge +
-            "</div>" +
-            '<div style="margin-bottom:10px;line-height:1.6;">' + q.questionHtml + "</div>" +
-            '<div style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:4px;">Jawabanmu: ' + pickedText + "</div>" +
-            (!isRight ? '<div style="font-size:0.86rem;color:var(--ok-fg);margin-bottom:4px;">Kunci Jawaban: ' + keyText + "</div>" : "") +
-            (q.explainHtml ? '<div class="quiz-explain"><strong>Pembahasan:</strong><br/>' + q.explainHtml + "</div>" : "") +
-          "</div>"
-        );
-      }).join("");
-
-      var score = Math.round((correctCount / total) * 100);
-      saveQuizStat(quizId, config.title, score, correctCount, total);
-      notify("Skor tersimpan ke progres belajarmu!");
-
-      var feedback =
-        score >= 85 ? "Luar biasa! Pemahamanmu sudah sangat mantap." :
-        score >= 70 ? "Bagus! Sedikit latihan lagi makin sempurna." :
-        score >= 50 ? "Cukup baik. Cek lagi pembahasan di bawah ya!" :
-        "Terus semangat! Pelajari pembahasannya lalu coba lagi.";
-
-      root.innerHTML =
-        '<div class="quiz-result-box">' +
-          '<div class="quiz-score-circle"><span>' + score + '</span><span style="font-size:0.7rem;font-weight:800;opacity:0.85;">SKOR</span></div>' +
-          '<h3 style="margin:0 0 6px;font-size:1.18rem;">Benar ' + correctCount + " dari " + total + " Soal</h3>" +
-          '<p style="margin:0 0 6px;font-size:0.9rem;color:var(--text-secondary);">' + feedback + "</p>" +
-          '<p style="margin:0 0 16px;font-size:0.82rem;color:var(--text-muted);">Durasi pengerjaan: ' + formatTime(state.elapsedSec) + "</p>" +
-          '<button type="button" class="btn-primary" data-quiz-retry>Ulangi Kuis</button>' +
-        "</div>" +
-        '<div style="margin-top:16px;">' +
-          '<div style="font-size:0.88rem;font-weight:800;color:var(--text-secondary);margin-bottom:4px;">Ulasan &amp; Pembahasan</div>' +
-          reviewHtml +
-        "</div>";
-
-      var btnRetry = root.querySelector("[data-quiz-retry]");
-      if (btnRetry) btnRetry.addEventListener("click", startQuiz);
-      renderMath(root);
+      data.questions.forEach(function (q, i) {
+        if (state.answers[i] === q.correct) correctCount++;
+      });
+      var score = Math.round((correctCount / data.questions.length) * 100);
+      state.finishedAt = new Date().toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      state.verifyCode = makeVerifyCode(state.name, score);
+      render();
+      if (score >= 60) fireConfetti();
+      if (typeof window.smShowToast === "function") {
+        window.smShowToast("Kuis selesai! Skor kamu: " + score);
+      }
     }
 
     function render() {
-      if (state.phase === "start") renderStart();
-      else if (state.phase === "playing") renderQuestion();
-      else renderResult();
+      if (state.phase === "start") {
+        host.innerHTML =
+          '<div style="text-align:center;">' +
+          '<span class="sm-chip sm-chip-gold" style="margin-bottom:8px;">⚡ Kuis Interaktif · ' +
+          data.questions.length +
+          " Soal</span>" +
+          '<h3 style="font-size:1.15rem;font-weight:800;margin:6px 0;">' +
+          esc(data.title || "Latihan Soal Interaktif") +
+          "</h3>" +
+          '<p style="font-size:0.78rem;color:var(--text-sub);margin:0 0 14px;">Isi nama &amp; kelas (opsional) untuk Kartu Bukti Skor di akhir kuis.</p>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">' +
+          '<input id="sm-q-name" class="sm-input" type="text" placeholder="Nama Lengkap" value="' +
+          esc(state.name) +
+          '"/>' +
+          '<input id="sm-q-kelas" class="sm-input" type="text" placeholder="Kelas (mis: 7A)" value="' +
+          esc(state.kelas) +
+          '"/>' +
+          "</div>" +
+          '<div class="seg-tabs">' +
+          '<button class="seg-btn ' +
+          (state.mode === "exam" ? "is-active" : "") +
+          '" data-qmode="exam" type="button">⏱ Mode Ujian (' +
+          (data.durationMinutes || 10) +
+          " mnt)</button>" +
+          '<button class="seg-btn ' +
+          (state.mode === "practice" ? "is-active" : "") +
+          '" data-qmode="practice" type="button">💡 Mode Latihan</button>' +
+          "</div>" +
+          '<button id="sm-q-start" class="btn-zen btn-full" type="button">Mulai Kerjakan Sekarang 🚀</button>' +
+          "</div>";
+
+        host.querySelectorAll("[data-qmode]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.mode = b.dataset.qmode;
+            render();
+          });
+        });
+
+        host.querySelector("#sm-q-start").addEventListener("click", function () {
+          state.name = (host.querySelector("#sm-q-name").value || "").trim();
+          state.kelas = (host.querySelector("#sm-q-kelas").value || "").trim();
+          saveStudent({ name: state.name, kelas: state.kelas });
+          state.phase = "running";
+          state.seconds = (data.durationMinutes || 10) * 60;
+          if (state.mode === "exam") {
+            state.timer = setInterval(function () {
+              state.seconds--;
+              var el = host.querySelector("#sm-q-timer");
+              if (el) el.textContent = formatTimer(Math.max(0, state.seconds));
+              if (state.seconds <= 0) finish();
+            }, 1000);
+          }
+          render();
+        });
+        return;
+      }
+
+      if (state.phase === "running") {
+        var idx = state.index;
+        var item = data.questions[idx];
+        var chosen = state.answers[idx];
+        var showInstant = state.mode === "practice" && chosen !== null;
+        var pct = Math.round(((idx + 1) / data.questions.length) * 100);
+
+        host.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+          '<span style="font-size:0.78rem;font-weight:800;color:var(--zen-gold);">Soal ' +
+          (idx + 1) +
+          " / " +
+          data.questions.length +
+          "</span>" +
+          '<span class="sm-chip sm-chip-purple">' +
+          (state.mode === "exam"
+            ? '⏱ <span id="sm-q-timer">' + formatTimer(state.seconds) + "</span>"
+            : "💡 Mode Latihan") +
+          "</span>" +
+          "</div>" +
+          '<div style="width:100%;height:7px;border-radius:999px;background:var(--bg-app);overflow:hidden;margin-bottom:14px;">' +
+          '<div style="height:100%;width:' +
+          pct +
+          '%;background:var(--zen-gold);transition:width 0.25s ease;"></div>' +
+          "</div>" +
+          '<div style="font-size:0.96rem;font-weight:700;line-height:1.6;margin-bottom:14px;">' +
+          item.q +
+          "</div>" +
+          "<div>" +
+          item.options
+            .map(function (opt, oi) {
+              var cls = "";
+              if (showInstant) {
+                if (oi === item.correct) cls = "is-correct";
+                else if (oi === chosen) cls = "is-wrong";
+              } else if (chosen === oi) {
+                cls = "is-picked";
+              }
+              return (
+                '<button class="sm-quiz-opt ' +
+                cls +
+                '" data-opt="' +
+                oi +
+                '" type="button">' +
+                '<span class="sm-quiz-letter">' +
+                String.fromCharCode(65 + oi) +
+                "</span>" +
+                "<span>" +
+                opt +
+                "</span>" +
+                "</button>"
+              );
+            })
+            .join("") +
+          "</div>" +
+          (showInstant && item.explain
+            ? '<div class="sm-card" style="background:var(--zen-gold-soft);border-color:var(--zen-gold-border);margin:10px 0 14px;font-size:0.8rem;">' +
+              '<div style="font-weight:800;color:var(--zen-gold);margin-bottom:4px;">' +
+              (chosen === item.correct ? "✓ Tepat Sekali!" : "✕ Belum Tepat — Pembahasan:") +
+              "</div>" +
+              "<div>" +
+              item.explain +
+              "</div></div>"
+            : "") +
+          '<div style="display:flex;gap:8px;margin-top:12px;">' +
+          '<button id="sm-q-prev" class="btn-outline-zen" ' +
+          (idx === 0 ? 'disabled="disabled" style="opacity:0.45;"' : "") +
+          ' type="button">‹ Sebelumnya</button>' +
+          (idx < data.questions.length - 1
+            ? '<button id="sm-q-next" class="btn-zen" style="flex:1;" type="button">Soal Berikutnya ›</button>'
+            : '<button id="sm-q-done" class="btn-zen" style="flex:1;" type="button">Selesai &amp; Lihat Skor ✓</button>') +
+          "</div>";
+
+        if (typeof window.smRenderMath === "function") window.smRenderMath(host);
+
+        host.querySelectorAll("[data-opt]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.answers[idx] = parseInt(btn.dataset.opt, 10);
+            render();
+          });
+        });
+        host.querySelector("#sm-q-prev").addEventListener("click", function () {
+          if (state.index > 0) {
+            state.index--;
+            render();
+          }
+        });
+        var bNext = host.querySelector("#sm-q-next");
+        if (bNext) {
+          bNext.addEventListener("click", function () {
+            state.index++;
+            render();
+          });
+        }
+        var bDone = host.querySelector("#sm-q-done");
+        if (bDone) bDone.addEventListener("click", finish);
+        return;
+      }
+
+      // RESULT PHASE + KARTU BUKTI SKOR
+      var correctCount = 0;
+      data.questions.forEach(function (q, i) {
+        if (state.answers[i] === q.correct) correctCount++;
+      });
+      var score = Math.round((correctCount / data.questions.length) * 100);
+      var waMsg =
+        "Halo Pak/Bu, saya sudah mengerjakan *" +
+        (data.title || document.title) +
+        "*\n" +
+        "Nama: " +
+        (state.name || "-") +
+        "\nKelas: " +
+        (state.kelas || "-") +
+        "\nSkor: *" +
+        score +
+        "* (" +
+        correctCount +
+        "/" +
+        data.questions.length +
+        " benar)\nWaktu: " +
+        state.finishedAt +
+        "\nKode Cek: " +
+        state.verifyCode;
+      var waLink =
+        "https://wa.me/" +
+        (data.waGuru || "") +
+        "?text=" +
+        encodeURIComponent(waMsg);
+
+      host.innerHTML =
+        '<div style="text-align:center;padding-bottom:16px;border-bottom:1px dashed var(--border);margin-bottom:16px;">' +
+        '<span class="sm-chip sm-chip-gold">Kartu Bukti Skor</span>' +
+        '<div style="font-size:3rem;font-weight:800;color:var(--zen-gold);line-height:1.1;margin:8px 0 4px;">' +
+        score +
+        "</div>" +
+        '<div style="font-size:0.82rem;color:var(--text-sub);margin-bottom:10px;">Benar <strong>' +
+        correctCount +
+        "</strong> dari <strong>" +
+        data.questions.length +
+        "</strong> soal</div>" +
+        '<div class="sm-card" style="text-align:left;font-size:0.76rem;background:var(--bg-app);margin-bottom:12px;">' +
+        "<div><strong>Nama:</strong> " +
+        esc(state.name || "Siswa Saku Math") +
+        " &nbsp;|&nbsp; <strong>Kelas:</strong> " +
+        esc(state.kelas || "-") +
+        "</div>" +
+        "<div><strong>Selesai:</strong> " +
+        esc(state.finishedAt) +
+        " &nbsp;|&nbsp; <strong>Kode:</strong> <code>" +
+        esc(state.verifyCode) +
+        "</code></div>" +
+        "</div>" +
+        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' +
+        '<a class="btn-zen btn-sm" href="' +
+        esc(waLink) +
+        '" target="_blank" rel="noopener">📤 Kirim Skor ke WA</a>' +
+        '<button id="sm-q-retry" class="btn-outline-zen btn-sm" type="button">🔄 Ulangi Kuis</button>' +
+        "</div>" +
+        "</div>" +
+        '<div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Pembahasan Lengkap</div>' +
+        data.questions
+          .map(function (q, i) {
+            var ok = state.answers[i] === q.correct;
+            return (
+              '<div class="sm-card" style="margin-bottom:10px;border-color:' +
+              (ok ? "var(--accent-green)" : "var(--accent-red)") +
+              ';">' +
+              '<div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:800;margin-bottom:6px;">' +
+              "<span>Soal #" +
+              (i + 1) +
+              "</span>" +
+              '<span style="color:' +
+              (ok ? "var(--accent-green)" : "var(--accent-red)") +
+              ';">' +
+              (ok ? "✓ Benar" : "✕ Salah") +
+              "</span></div>" +
+              '<div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">' +
+              q.q +
+              "</div>" +
+              '<div style="font-size:0.76rem;color:var(--text-muted);margin-bottom:6px;">Jawaban benar: <strong style="color:var(--accent-green);">' +
+              q.options[q.correct] +
+              "</strong></div>" +
+              (q.explain
+                ? '<div style="font-size:0.78rem;color:var(--text-sub);padding-top:6px;border-top:1px dashed var(--border);">' +
+                  q.explain +
+                  "</div>"
+                : "") +
+              "</div>"
+            );
+          })
+          .join("");
+
+      if (typeof window.smRenderMath === "function") window.smRenderMath(host);
+
+      host.querySelector("#sm-q-retry").addEventListener("click", function () {
+        state.phase = "start";
+        state.index = 0;
+        state.answers = data.questions.map(function () { return null; });
+        render();
+      });
     }
 
     render();
-    window.addEventListener("load", function () { renderMath(root); });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    qsa(".tka-quiz").forEach(function (el, idx) { mountQuiz(el, idx); });
-  });
+  document.querySelectorAll("script.sm-quiz-data").forEach(mountQuiz);
 })();
