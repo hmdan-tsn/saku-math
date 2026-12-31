@@ -44,7 +44,7 @@
 
   <b:skin><![CDATA[
 /* =====================================================================
-   SAKU MATH v3.1 — MULTI-PAGE + TATA LETAK DINAMIS + FLAT COLORFUL SVG
+   SAKU MATH v3.2 — MULTI-PAGE + TATA LETAK DINAMIS + LOGO + FLAT SVG
    ===================================================================== */
 :root {
   --bg-outer: #08090c;
@@ -851,6 +851,10 @@ body#layout .section h4 {
   font-weight: 800 !important;
   margin: 0 0 8px 0 !important;
 }
+body#layout #layout-logo-config {
+  background: #eff6ff !important;
+  border: 1.5px solid #3b82f6 !important;
+}
 body#layout #main-blog-section {
   background: #fffbeb !important;
   border: 2px solid #f59e0b !important;
@@ -870,23 +874,46 @@ body#layout .widget-content {
 
     <!-- BANNER PANDUAN KHUSUS HALAMAN TATA LETAK BLOGGER -->
     <div class='saku-layout-only-banner'>
-      PANEL PENGATURAN TAMPILAN SAKU MATH — Edit teks beranda, tambah jenjang materi (seperti UTBK), atur kartu cepat, daftar Tools, topik berjalan, dan slot iklan langsung dari widget di bawah tanpa edit HTML!
+      PANEL PENGATURAN TAMPILAN SAKU MATH — Upload logo, edit teks beranda, tambah jenjang materi (SD, SMP, SMA, TKA, UTBK, dll), atur kartu cepat, daftar Tools, topik berjalan, dan slot iklan langsung dari sini tanpa edit HTML.
     </div>
 
     <!-- =====================================================================
          PANEL KONFIGURASI TATA LETAK BLOGGER (TAMPIL RAPI DI TATA LETAK)
          ===================================================================== -->
     <div class='saku-config-stash' id='saku-config-panel'>
+
+      <!-- 0. UPLOAD LOGO HEADER WEBSITE (WIDGET HEADER RESMI BLOGGER — BEBAS ERROR) -->
+      <b:section id='layout-logo-config' name='0. Logo &amp; Header Website (Upload Logo di Sini)' showaddelement='no'>
+        <b:widget id='Header1' locked='false' title='Logo Header Website' type='Header' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'/>
+            <b:widget-setting name='displayHeight'>0</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>false</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>BEHIND</b:widget-setting>
+            <b:widget-setting name='displayWidth'>0</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div expr:data-placement='data:imagePlacement' expr:data-title='data:title' expr:data-use-image='data:useImage' id='saku-logo-config'>
+              <b:if cond='data:image'>
+                <img expr:alt='data:title' expr:src='data:image' id='saku-logo-img-el'/>
+              </b:if>
+            </div>
+          </b:includable>
+        </b:widget>
+      </b:section>
+
       <div class='saku-layout-grid'>
 
         <!-- 1. PENGATURAN TEKS HERO & FOOTER -->
         <b:section id='layout-hero-config' name='1. Pengaturan Teks Beranda &amp; Footer' showaddelement='no'>
           <b:widget id='HTML1' locked='false' title='Edit Teks Hero, Kata Berputar &amp; Footer' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'>badge = Gratis · SD, SMP, SMA, TKA &amp; Tools
+              <b:widget-setting name='content'>badge = Gratis · SD, SMP, SMA, TKA, UTBK &amp; Tools
 judul = Belajar yang ngasah cara kamu
 kata_berputar = mikir, bernalar, jago TKA, lolos UTBK
-deskripsi = Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
+deskripsi = Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA &amp; UTBK, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
 tombol1_teks = Lihat Folder Materi
 tombol1_url = /p/materi.html
 tombol2_teks = Buka Tools Lab
@@ -900,7 +927,7 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
         </b:section>
 
         <!-- 2. DAFTAR JENJANG MATERI (SD, SMP, SMA, TKA, UTBK, DLL) -->
-        <b:section id='layout-jenjang-config' name='2. Daftar Jenjang Materi (Tambah UTBK / Jenjang Baru di Sini)' showaddelement='no'>
+        <b:section id='layout-jenjang-config' name='2. Daftar Jenjang Materi (Tambah / Edit Jenjang di Sini)' showaddelement='no'>
           <b:widget id='LinkList2' locked='false' title='Jenjang Materi (Format: Nama | KodeLabel | Deskripsi | Warna)' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='shownum'>20</b:widget-setting>
@@ -913,6 +940,8 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
               <b:widget-setting name='link-2'>/p/materi.html?lvl=sma</b:widget-setting>
               <b:widget-setting name='text-3'>Persiapan TKA | tka | Penalaran Matematika, Strategi 90 Detik &amp; Simulasi Timer | orange</b:widget-setting>
               <b:widget-setting name='link-3'>/p/materi.html?lvl=tka</b:widget-setting>
+              <b:widget-setting name='text-4'>UTBK / SNBT | utbk | Penalaran Kuantitatif, PK &amp; PM siap lolos PTN | sky</b:widget-setting>
+              <b:widget-setting name='link-4'>/p/materi.html?lvl=utbk</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <ul id='saku-jenjang-registry'>
@@ -996,14 +1025,14 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
             <b:widget-setting name='link-5'>/search?q=Trigonometri</b:widget-setting>
             <b:widget-setting name='text-6'>Statistika | green</b:widget-setting>
             <b:widget-setting name='link-6'>/search?q=Statistika</b:widget-setting>
-            <b:widget-setting name='text-7'>TKA SMA | purple</b:widget-setting>
-            <b:widget-setting name='link-7'>/search/label/TKA</b:widget-setting>
-            <b:widget-setting name='text-8'>Barisan &amp; Deret | gold</b:widget-setting>
-            <b:widget-setting name='link-8'>/search?q=Barisan</b:widget-setting>
-            <b:widget-setting name='text-9'>Eksponen | orange</b:widget-setting>
-            <b:widget-setting name='link-9'>/search?q=Eksponen</b:widget-setting>
-            <b:widget-setting name='text-10'>Logaritma | sky</b:widget-setting>
-            <b:widget-setting name='link-10'>/search?q=Logaritma</b:widget-setting>
+            <b:widget-setting name='text-7'>UTBK / SNBT | sky</b:widget-setting>
+            <b:widget-setting name='link-7'>/p/materi.html?lvl=utbk</b:widget-setting>
+            <b:widget-setting name='text-8'>TKA SMA | purple</b:widget-setting>
+            <b:widget-setting name='link-8'>/p/materi.html?lvl=tka</b:widget-setting>
+            <b:widget-setting name='text-9'>Barisan &amp; Deret | gold</b:widget-setting>
+            <b:widget-setting name='link-9'>/search?q=Barisan</b:widget-setting>
+            <b:widget-setting name='text-10'>Eksponen &amp; Logaritma | orange</b:widget-setting>
+            <b:widget-setting name='link-10'>/search?q=Eksponen</b:widget-setting>
             <b:widget-setting name='text-11'>Tools &amp; Generator | teal</b:widget-setting>
             <b:widget-setting name='link-11'>/p/tools.html</b:widget-setting>
           </b:widget-settings>
@@ -1088,7 +1117,7 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
                 <div class='relative z-10 text-center'>
                   <div class='inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4' style='background:var(--zen-gold-soft);border:1px solid var(--zen-gold-border);color:var(--zen-gold);'>
                     <span class='pulse-dot'></span>
-                    <span id='hero-badge-text'>Gratis &#183; SD, SMP, SMA, TKA &amp; Tools</span>
+                    <span id='hero-badge-text'>Gratis &#183; SD, SMP, SMA, TKA, UTBK &amp; Tools</span>
                   </div>
 
                   <h1 class='text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight m-0 mb-3' style='letter-spacing:-0.03em;'>
@@ -1097,7 +1126,7 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
                   </h1>
 
                   <p class='text-sm sm:text-[15px] leading-relaxed m-0 mb-6 mx-auto' id='hero-desc-text' style='color:var(--text-sub);max-width:490px;'>
-                    Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
+                    Dari konsep dasar, PR kelas, pembahasan guru, persiapan TKA &amp; UTBK, sampai Tools &amp; Generator gratis — cepat &amp; ringan di HP maupun laptop.
                   </p>
 
                   <div class='flex items-center justify-center gap-2.5 flex-wrap'>
@@ -1128,7 +1157,7 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
                 </div>
               </section>
 
-              <!-- EKSPLOR FOLDER MATERI (DINAMIS DARI TATA LETAK — BISA TAMBAH UTBK/JENJANG LAIN) -->
+              <!-- EKSPLOR FOLDER MATERI (DINAMIS DARI TATA LETAK) -->
               <section class='pt-6 reveal'>
                 <div class='flex items-center justify-between px-4 sm:px-6 mb-2'>
                   <h2 class='text-base font-extrabold m-0'>Eksplor materi per jenjang</h2>
@@ -1763,6 +1792,26 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
     return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function applyCustomLogo() {
+    const cfg = document.getElementById("saku-logo-config");
+    const imgEl = document.getElementById("saku-logo-img-el");
+    if (!cfg || !imgEl) return;
+    const src = (imgEl.getAttribute("src") || "").trim();
+    if (!src) return;
+    const placement = (cfg.dataset.placement || "").toUpperCase();
+    const title = (cfg.dataset.title || DS.blogTitle || "Logo").trim();
+    const bubble = document.querySelector(".brand-bubble");
+    const wordmark = document.querySelector(".brand-wordmark");
+    if (bubble) {
+      bubble.style.width = "auto";
+      bubble.style.height = "34px";
+      bubble.innerHTML = `<img src="${escHtml(src)}" alt="${escHtml(title)}" style="height:34px;width:auto;max-width:170px;object-fit:contain;border-radius:8px;display:block;"/>`;
+    }
+    if (wordmark && placement === "REPLACE") {
+      wordmark.style.display = "none";
+    }
+  }
+
   function readHeroConfig() {
     const rawEl = document.getElementById("saku-hero-config-raw");
     const cfg = {};
@@ -1804,7 +1853,8 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
         { name: "SD", code: "sd", desc: "Kelas 1 – 6 · Konsep dasar berhitung & logika", color: "gold", href: "/p/materi.html?lvl=sd" },
         { name: "SMP", code: "smp", desc: "Kelas 7 – 9 · Aljabar, Pythagoras & Persamaan Kuadrat", color: "teal", href: "/p/materi.html?lvl=smp" },
         { name: "SMA", code: "sma", desc: "Kelas 10 – 12 · Eksponen, Logaritma, Fungsi & Peluang", color: "purple", href: "/p/materi.html?lvl=sma" },
-        { name: "Persiapan TKA", code: "tka", desc: "Penalaran Matematika, Strategi 90 Detik & Simulasi Timer", color: "orange", href: "/p/materi.html?lvl=tka" }
+        { name: "Persiapan TKA", code: "tka", desc: "Penalaran Matematika, Strategi 90 Detik & Simulasi Timer", color: "orange", href: "/p/materi.html?lvl=tka" },
+        { name: "UTBK / SNBT", code: "utbk", desc: "Penalaran Kuantitatif, PK & PM siap lolos PTN", color: "sky", href: "/p/materi.html?lvl=utbk" }
       ];
     }
     return list;
@@ -2168,7 +2218,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
      HOMEPAGE RENDERER (TERHUBUNG PENUH DENGAN TATA LETAK BLOGGER)
      ------------------------------------------------------------------- */
   if (IS_HOME) {
-    // 1. Terapkan konfigurasi Hero & Footer dari Tata Letak
     if (HERO_CFG.badge) { const e = document.getElementById("hero-badge-text"); if (e) e.textContent = HERO_CFG.badge; }
     if (HERO_CFG.judul) { const e = document.getElementById("hero-title-text"); if (e) e.textContent = HERO_CFG.judul; }
     if (HERO_CFG.deskripsi) { const e = document.getElementById("hero-desc-text"); if (e) e.textContent = HERO_CFG.deskripsi; }
@@ -2178,7 +2227,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
     if (HERO_CFG.tombol2_url) { const e = document.getElementById("hero-btn2"); if (e) e.setAttribute("href", HERO_CFG.tombol2_url); }
     if (HERO_CFG.footer) { const e = document.getElementById("site-footer-text"); if (e) e.textContent = HERO_CFG.footer; }
 
-    // 2. Render Kartu Akses Cepat dari Tata Letak
     const quickWrap = document.getElementById("home-quick-cards");
     if (quickWrap && QUICK_CARDS.length) {
       quickWrap.innerHTML = QUICK_CARDS.map(c => `
@@ -2192,7 +2240,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
         </a>`).join("");
     }
 
-    // 3. Render Topik Berjalan (Marquee) dari Tata Letak
     const mRow1 = document.getElementById("marquee-row-1");
     const mRow2 = document.getElementById("marquee-row-2");
     if (mRow1 && mRow2 && MARQUEE_LIST.length) {
@@ -2204,7 +2251,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
       mRow2.innerHTML = [...r2, ...r2].map(pill).join("");
     }
 
-    // 4. Render Eksplor Materi per Jenjang dari Tata Letak (Colorful Flat Folders!)
     const jenjangWrap = document.getElementById("home-jenjang-list");
     if (jenjangWrap) {
       jenjangWrap.innerHTML = JENJANG_LIST.map(j => `
@@ -2218,16 +2264,13 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
         </a>`).join("");
     }
 
-    // 5. Render Preview Tools Hub dari Tata Letak
     const previewBox = document.getElementById("home-tools-preview");
     if (previewBox) {
       previewBox.innerHTML = TOOLS_LIST.slice(0, 4).map(renderToolCardHtml).join("");
     }
 
-    // 6. Mount AdSense Beranda
     mountAd("ad-slot-home", "#mount-ad-home");
 
-    // 7. Journey 5 Langkah
     const journeyBtns = document.getElementById("home-journey-btns");
     const journeyDetail = document.getElementById("home-journey-detail");
     if (journeyBtns && journeyDetail) {
@@ -2248,7 +2291,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
       drawJourney();
     }
 
-    // 8. Rotating Word Hero (Mengikuti pengaturan Tata Letak)
     const words = HERO_CFG.kata_berputar
       ? HERO_CFG.kata_berputar.split(",").map(s => s.trim()).filter(Boolean)
       : ["mikir", "bernalar", "jago TKA", "lolos UTBK"];
@@ -2728,7 +2770,6 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
       } catch (e) {}
     }
 
-    // Bangun folder dinamis mengikuti SEMUA jenjang yang diatur di Tata Letak Blogger (termasuk UTBK, Olimpiade, dll!)
     const reserved = new Set(["pr", "pr-dibahas", "blog", "materi", "konsep", "latihan", "kuis", "rumus", "tryout"]);
     const buckets = {};
     JENJANG_LIST.forEach(j => {
@@ -2940,6 +2981,7 @@ footer = © Saku Math · Belajar Matematika &amp; Tools Interaktif Cepat.</b:wid
   /* -------------------------------------------------------------------
      BOOTSTRAP
      ------------------------------------------------------------------- */
+  applyCustomLogo();
   applyTheme(state.theme || "dark");
   updateBmBadge();
   handleSystemOrToolPage();
